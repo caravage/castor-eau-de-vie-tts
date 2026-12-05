@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.59",
+  "SaveName": "Castor et eau-de-vie v3.60",
   "EpochTime": 0,
   "Date": "12/5/2026 11:15:00 AM",
   "VersionNumber": "v13.2.2",
@@ -239,9 +239,9 @@
       "GUID": "830d8c",
       "Name": "Deck",
       "Transform": {
-        "posX": -21.35,
+        "posX": -30.5,
         "posY": 2.0,
-        "posZ": 38.195,
+        "posZ": 19.628,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 180,
@@ -251,7 +251,7 @@
       },
       "Nickname": "Rivière de recrutement",
       "Description": "",
-      "GMNotes": "{\"w\": 3.5, \"x\": -21.35, \"z\": 38.195, \"h\": 0.5, \"fz\": 180, \"d\": 4.85}",
+      "GMNotes": "{\"w\": 3.5, \"x\": -30.5, \"z\": 19.628, \"h\": 0.5, \"fz\": 180, \"d\": 4.85}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -25236,9 +25236,9 @@
       "GUID": "7ab368",
       "Name": "Custom_Tile",
       "Transform": {
-        "posX": -41.4,
+        "posX": -23.35,
         "posY": 2.0,
-        "posZ": 25.5,
+        "posZ": 36.32,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -25248,7 +25248,7 @@
       },
       "Nickname": "Aide de jeu (Événements du mois)",
       "Description": "",
-      "GMNotes": "{\"w\": 15.05, \"x\": -41.4, \"z\": 25.5, \"h\": 0.5, \"d\": 9.886}",
+      "GMNotes": "{\"w\": 15.05, \"x\": -23.35, \"z\": 36.32, \"h\": 0.5, \"d\": 9.886}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
