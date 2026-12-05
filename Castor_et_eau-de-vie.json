@@ -1,7 +1,7 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.57",
+  "SaveName": "Castor et eau-de-vie v3.58",
   "EpochTime": 0,
-  "Date": "12/5/2026 2:20:00 AM",
+  "Date": "12/5/2026 11:15:00 AM",
   "VersionNumber": "v13.2.2",
   "GameMode": "Castor et eau-de-vie",
   "GameType": "",
@@ -9788,7 +9788,7 @@
             "scaleY": 1.0,
             "scaleZ": 1.0
           },
-          "Nickname": "Rivière calme",
+          "Nickname": "Rivière calme ①",
           "Description": "",
           "GMNotes": "{\"w\": 2.0, \"d\": 2.0}",
           "ColorDiffuse": {
@@ -9803,7 +9803,7 @@
           "Hands": false,
           "HideWhenFaceDown": false,
           "CustomImage": {
-            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt53_calme.png",
+            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt58_calme_prix1.png",
             "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt53_back.png",
             "ImageScalar": 1.0,
             "WidthScale": 0.0,
@@ -9829,7 +9829,7 @@
             "scaleY": 1.0,
             "scaleZ": 1.0
           },
-          "Nickname": "Rivière calme",
+          "Nickname": "Rivière calme ②",
           "Description": "",
           "GMNotes": "{\"w\": 2.0, \"d\": 2.0}",
           "ColorDiffuse": {
@@ -9844,7 +9844,7 @@
           "Hands": false,
           "HideWhenFaceDown": false,
           "CustomImage": {
-            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt53_calme.png",
+            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt58_calme_prix2.png",
             "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt53_back.png",
             "ImageScalar": 1.0,
             "WidthScale": 0.0,
@@ -9870,7 +9870,7 @@
             "scaleY": 1.0,
             "scaleZ": 1.0
           },
-          "Nickname": "Rivière calme",
+          "Nickname": "Rivière calme ③",
           "Description": "",
           "GMNotes": "{\"w\": 2.0, \"d\": 2.0}",
           "ColorDiffuse": {
@@ -9885,7 +9885,7 @@
           "Hands": false,
           "HideWhenFaceDown": false,
           "CustomImage": {
-            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt53_calme.png",
+            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt58_calme_prix3.png",
             "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/evt53_back.png",
             "ImageScalar": 1.0,
             "WidthScale": 0.0,
@@ -25017,6 +25017,47 @@
         "CustomTile": {
           "Type": 3,
           "Thickness": 0.1,
+          "Stackable": false,
+          "Stretch": false
+        }
+      }
+    },
+    {
+      "GUID": "7ab368",
+      "Name": "Custom_Tile",
+      "Transform": {
+        "posX": -41.4,
+        "posY": 2.0,
+        "posZ": 25.5,
+        "rotX": 0,
+        "rotY": 180,
+        "rotZ": 0,
+        "scaleX": 7.525,
+        "scaleY": 1.0,
+        "scaleZ": 7.525
+      },
+      "Nickname": "Aide de jeu (Événements du mois)",
+      "Description": "",
+      "GMNotes": "{\"w\": 15.05, \"x\": -41.4, \"z\": 25.5, \"h\": 0.5, \"d\": 9.886}",
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "Locked": true,
+      "Grid": false,
+      "Snap": false,
+      "Tooltip": true,
+      "Hands": false,
+      "HideWhenFaceDown": false,
+      "CustomImage": {
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v58.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v58.png",
+        "ImageScalar": 1.0,
+        "WidthScale": 0.0,
+        "CustomTile": {
+          "Type": 3,
+          "Thickness": 0.05,
           "Stackable": false,
           "Stretch": false
         }
