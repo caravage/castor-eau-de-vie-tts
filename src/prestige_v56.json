@@ -1,0 +1,382 @@
+{
+ "gouverneur": [
+  {
+   "title": "Commission d’enseigne pour un fils",
+   "cat": "Fils officier",
+   "vp": "3",
+   "cout": "4 ₶",
+   "ent": "—",
+   "texte": "Fidélité : au printemps prochain, vous devez rejoindre le Parti du Gouverneur. Risque : si « Massacre de Lachine » sort, lancez 1 dé ; sur 1 ou 2, votre fils est tué : défaussez la carte."
+  },
+  {
+   "title": "Fille mariée à un capitaine",
+   "cat": "Fille",
+   "vp": "2",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "Alliance : si un autre joueur a une carte Fils officier, +2 VP pour vous et +1 VP pour lui."
+  },
+  {
+   "title": "Seigneurie de Longueuil",
+   "cat": "Seigneurie",
+   "vp": "4",
+   "cout": "4 ₶",
+   "ent": "3 ₶",
+   "texte": "—"
+  },
+  {
+   "title": "Société avec un commandant de poste",
+   "cat": "",
+   "vp": "3",
+   "cout": "5 ₶",
+   "ent": "2 ₶",
+   "texte": "Privilège : tant que vous êtes du Parti du Gouverneur, +1 dé quand vous troquez dans une zone avec un fort."
+  },
+  {
+   "title": "Capitaine de milice",
+   "cat": "",
+   "vp": "1",
+   "cout": "3 ₶",
+   "ent": "—",
+   "texte": "Raid : si un lieu est ravagé par un Raid iroquois, défaussez la carte."
+  },
+  {
+   "title": "Fils dans la marine du roi",
+   "cat": "Fils officier",
+   "vp": "4",
+   "cout": "4 ₶",
+   "ent": "2 ₶",
+   "texte": "Guerre : si « Guerre avec l’Angleterre » sort, posez 1 VP sur la carte. Risque : si une Tempête sort, lancez 1 dé ; sur 1, il périt en mer : défaussez la carte."
+  },
+  {
+   "title": "Mariage dans la vieille noblesse",
+   "cat": "",
+   "vp": "3",
+   "cout": "9 ₶",
+   "ent": "—",
+   "texte": "Réseau : +2 VP si vous avez aussi « Grande maison à la basse-ville » (Parti de l’Intendant)."
+  },
+  {
+   "title": "Bal au château Saint-Louis",
+   "cat": "",
+   "vp": "1",
+   "cout": "3 ₶",
+   "ent": "—",
+   "texte": "Fidélité : au printemps prochain, vous devez rejoindre le Parti du Gouverneur."
+  },
+  {
+   "title": "Stage d’un fils dans les postes de l’Ouest",
+   "cat": "Fils",
+   "vp": "3",
+   "cout": "5 ₶",
+   "ent": "—",
+   "texte": "Risque : si un Raid iroquois sort, lancez 1 dé ; sur 1, défaussez la carte."
+  },
+  {
+   "title": "Ambassade chez les Onontagués",
+   "cat": "",
+   "vp": "2",
+   "cout": "3 marchandises",
+   "ent": "—",
+   "texte": "Coût : 3 marchandises, en présents. Effet : la Force iroquoise baisse de 1. Paix : si « Grande Paix de Montréal » sort, +2 VP."
+  },
+  {
+   "title": "Compagnie pour un fils capitaine",
+   "cat": "Fils officier",
+   "vp": "4",
+   "cout": "5 ₶",
+   "ent": "2 ₶",
+   "texte": "Condition : 1 carte du Gouverneur devant vous. Risque : si « Ordonnance royale » sort, lancez 1 dé ; sur 1 ou 2, la compagnie est réformée : défaussez la carte."
+  },
+  {
+   "title": "Croix de Saint-Louis",
+   "cat": "",
+   "vp": "3",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "Condition : une carte Fils officier devant vous."
+  },
+  {
+   "title": "Fils commandant d’un fort",
+   "cat": "Fils officier",
+   "vp": "4",
+   "cout": "4 ₶",
+   "ent": "2 ₶",
+   "texte": "Condition : 1 carte du Gouverneur devant vous. Fort : si un fort français est retiré, lancez un dé. Sur 1, défaussez la carte."
+  },
+  {
+   "title": "Gouvernement de Trois-Rivières",
+   "cat": "",
+   "vp": "3",
+   "cout": "4 ₶",
+   "ent": "2 ₶",
+   "texte": "Condition : 1 carte du Gouverneur devant vous. Fidélité : au printemps prochain, vous devez rejoindre le Parti du Gouverneur."
+  },
+  {
+   "title": "Gouvernement de Montréal",
+   "cat": "",
+   "vp": "4",
+   "cout": "5 ₶",
+   "ent": "3 ₶",
+   "texte": "Condition : 1 carte du Gouverneur devant vous."
+  },
+  {
+   "title": "Lettres de noblesse",
+   "cat": "",
+   "vp": "5",
+   "cout": "12 ₶",
+   "ent": "—",
+   "texte": "Condition : 1 carte du Gouverneur devant vous."
+  },
+  {
+   "title": "Baronnie de Longueuil",
+   "cat": "Seigneurie",
+   "vp": "4",
+   "cout": "6 ₶",
+   "ent": "2 ₶",
+   "texte": "Condition : une Seigneurie devant vous."
+  },
+  {
+   "title": "Expédition de la baie d’Hudson",
+   "cat": "",
+   "vp": "5",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "Condition : une carte Fils officier et un navire à vous en rade de Québec. Effet : ce navire part pour la baie : il ne traverse pas cette année. Risque : lancez 1 dé ; sur 1, votre fils est tué : défaussez votre carte Fils officier."
+  },
+  {
+   "title": "Lettre de marque",
+   "cat": "",
+   "vp": "3",
+   "cout": "4 ₶",
+   "ent": "2 ₶",
+   "texte": "Effet : chaque été, un de vos navires peut partir en course au lieu de traverser, même sans « Guerre avec l’Angleterre » : 1 dé ; sur 1, il est coulé ; sur 4 à 6, +4 ₶."
+  },
+  {
+   "title": "Congés rachetés à des officiers",
+   "cat": "",
+   "vp": "3",
+   "cout": "4 ₶",
+   "ent": "—",
+   "texte": "Coût : en plus, défaussez 1 de vos congés."
+  },
+  {
+   "title": "Campagne des Îles pour un fils",
+   "cat": "Fils",
+   "vp": "4",
+   "cout": "7 ₶",
+   "ent": "—",
+   "texte": "Risque : à l’achat, lancez 1 dé ; sur 1, la fièvre l’emporte : défaussez la carte."
+  },
+  {
+   "title": "Créature au château",
+   "cat": "",
+   "vp": "3",
+   "cout": "4 ₶",
+   "ent": "2 ₶",
+   "texte": "Contrainte : au printemps, vous piochez 1 carte Manigance de moins."
+  }
+ ],
+ "intendant": [
+  {
+   "title": "Siège au Conseil souverain",
+   "cat": "",
+   "vp": "3",
+   "cout": "8 ₶",
+   "ent": "—",
+   "texte": "Condition : soupçon 3 ou moins. Probité : si votre soupçon dépasse 3, défaussez la carte. Réseau : +1 VP si vous avez aussi « Bibliothèque privée »."
+  },
+  {
+   "title": "Fille aux Ursulines",
+   "cat": "Fille",
+   "vp": "3",
+   "cout": "7 ₶",
+   "ent": "—",
+   "texte": "Secret : carte face cachée jusqu’à la fin de la partie."
+  },
+  {
+   "title": "Rentes sur les habitants",
+   "cat": "",
+   "vp": "3",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "Créance : fin de partie, lancez 1 dé ; sur 1, 2 ou 3, la carte vaut 0 VP."
+  },
+  {
+   "title": "Marguillier",
+   "cat": "",
+   "vp": "1",
+   "cout": "3 ₶",
+   "ent": "—",
+   "texte": "Réseau : +1 VP si vous avez aussi « Banc à Notre-Dame »."
+  },
+  {
+   "title": "Argenterie domestique",
+   "cat": "Maison",
+   "vp": "2",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "Gage : à l’hiver, vous pouvez défausser la carte pour rembourser 1 case de crédit."
+  },
+  {
+   "title": "Fournisseur du roi",
+   "cat": "",
+   "vp": "3",
+   "cout": "7 ₶",
+   "ent": "—",
+   "texte": "Marché : +1 VP par carte Fils officier chez tous les joueurs, vous compris (3 au plus). Probité : si votre soupçon dépasse 3, défaussez la carte."
+  },
+  {
+   "title": "Procureur du roi",
+   "cat": "",
+   "vp": "3",
+   "cout": "4 ₶",
+   "ent": "2 ₶",
+   "texte": "Condition : soupçon 3 ou moins. Effet : aux ventes à Albany, vous comptez toujours comme membre du Parti de l’Intendant. Probité : si votre soupçon dépasse 3, défaussez la carte."
+  },
+  {
+   "title": "Grande maison à la basse-ville",
+   "cat": "Maison",
+   "vp": "3",
+   "cout": "5 ₶",
+   "ent": "2 ₶",
+   "texte": "Incendie : si « Incendie de la basse-ville » sort, défaussez la carte."
+  },
+  {
+   "title": "Subdélégué de l’intendant",
+   "cat": "",
+   "vp": "2",
+   "cout": "5 ₶",
+   "ent": "—",
+   "texte": "Condition : soupçon 3 ou moins. Rivalité : +1 VP si un autre joueur a « Gouvernement de Montréal » ou « Gouvernement de Trois-Rivières »."
+  },
+  {
+   "title": "Banc à Notre-Dame",
+   "cat": "",
+   "vp": "1",
+   "cout": "3 ₶",
+   "ent": "—",
+   "texte": "Coût : payé à la caisse de la colonie."
+  },
+  {
+   "title": "Serviteurs et engagés",
+   "cat": "Maison",
+   "vp": "3",
+   "cout": "3 ₶",
+   "ent": "2 ₶",
+   "texte": "—"
+  },
+  {
+   "title": "Entrepreneur des fortifications",
+   "cat": "",
+   "vp": "3",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "Réseau : +2 VP si vous avez aussi « Fils commandant d’un fort » ou « Gouvernement de Montréal » (Parti du Gouverneur). Lachine : si « Massacre de Lachine » sort, +1 VP."
+  },
+  {
+   "title": "Prêt à l’évêque",
+   "cat": "",
+   "vp": "2",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "—"
+  },
+  {
+   "title": "Seigneurie de Rivière-du-Loup",
+   "cat": "Seigneurie",
+   "vp": "4",
+   "cout": "1 crédit",
+   "ent": "2 ₶",
+   "texte": "Coût : rien à payer en ₶ : vous vous endettez d’une case de crédit de plus."
+  },
+  {
+   "title": "Pêche de Blanc-Sablon",
+   "cat": "",
+   "vp": "3",
+   "cout": "4 ₶",
+   "ent": "2 ₶",
+   "texte": "Coût : payé à la caisse de la colonie."
+  },
+  {
+   "title": "Apprentissage d’un fils à La Rochelle",
+   "cat": "Fils",
+   "vp": "3",
+   "cout": "5 ₶",
+   "ent": "—",
+   "texte": "Risque : il revient par le prochain navire de la Commande : si ce navire coule, défaussez la carte."
+  },
+  {
+   "title": "Bibliothèque privée",
+   "cat": "Maison",
+   "vp": "2",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "—"
+  },
+  {
+   "title": "Sépulture dans l’église",
+   "cat": "",
+   "vp": "1",
+   "cout": "3 ₶",
+   "ent": "—",
+   "texte": "Secret : carte face cachée jusqu’à la fin de la partie."
+  },
+  {
+   "title": "Poêle en fer",
+   "cat": "Maison",
+   "vp": "1",
+   "cout": "3 ₶",
+   "ent": "—",
+   "texte": "Réseau : +1 VP si vous avez aussi « Grande maison à la basse-ville »."
+  },
+  {
+   "title": "Lettres de noblesse",
+   "cat": "",
+   "vp": "5",
+   "cout": "12 ₶",
+   "ent": "—",
+   "texte": "Condition : marqueur de crédit entre 0 et 2 ; soupçon 3 ou moins."
+  },
+  {
+   "title": "Part dans la Compagnie du Nord",
+   "cat": "",
+   "vp": "4",
+   "cout": "6 ₶",
+   "ent": "2 ₶",
+   "texte": "Anglais : tant qu’un fort anglais est sur la carte, cette carte vaut 2 VP de moins. Réseau : +2 VP si un joueur, vous ou un autre, a « Expédition de la baie d’Hudson »."
+  },
+  {
+   "title": "Mobilier raffiné",
+   "cat": "Maison",
+   "vp": "2",
+   "cout": "6 ₶",
+   "ent": "—",
+   "texte": "Réseau : +1 VP si vous avez aussi « Argenterie domestique »."
+  },
+  {
+   "title": "Chantier naval du roi",
+   "cat": "",
+   "vp": "3",
+   "cout": "5 ₶",
+   "ent": "2 ₶",
+   "texte": "Tempête : quand une Tempête sort, posez 1 VP sur la carte (2 au plus)."
+  },
+  {
+   "title": "Protecteur au ministère de la Marine",
+   "cat": "",
+   "vp": "3",
+   "cout": "5 ₶",
+   "ent": "2 ₶",
+   "texte": "Probité : si votre soupçon dépasse 3, défaussez la carte."
+  },
+  {
+   "title": "Réserve de numéraire",
+   "cat": "",
+   "vp": "3",
+   "cout": "9 ₶",
+   "ent": "—",
+   "texte": "—"
+  }
+ ]
+}

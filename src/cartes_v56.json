@@ -1,0 +1,337 @@
+{
+ "pers": [
+  {
+   "title": "Pierre Lestage, gros équipeur de Montréal",
+   "fx": "Chaque expédition que vous montez reçoit 1 marchandise gratuite.",
+   "raid": "Outaouais",
+   "prix": "▲"
+  },
+  {
+   "title": "Bouchard, Coton et Bigras, société de voyageurs",
+   "fx": "Les voyageurs d'une expédition chaque année ne coûtent rien au départ.",
+   "raid": "Outaouais",
+   "prix": "▼"
+  },
+  {
+   "title": "Jean-Jérôme Patron, bourgeois du congé",
+   "fx": "Vos congés coûtent 1 ₶ de moins à payer (minimum 1 ₶).",
+   "raid": "Saint-Laurent",
+   "prix": "▲"
+  },
+  {
+   "title": "Daniel Greysolon Dulhut, commerçant et diplomate",
+   "fx": "Troquer : avant d’échanger, piochez 1 tuile du sac Castor sec et posez-la dans la zone de traite.",
+   "raid": "Tortue",
+   "prix": "▲"
+  },
+  {
+   "title": "Jean-Baptiste Migeon, bailli et marchand",
+   "fx": "Chaque Hiver, transférez un soupçon d'un joueur à un autre.",
+   "raid": "Saint-Laurent",
+   "prix": "▼"
+  },
+  {
+   "title": "Tonty, homme de l'Ouest",
+   "fx": "Vos expéditions peuvent trafiquer dans les zones de traite fermées.",
+   "raid": "Tortue",
+   "prix": "▼"
+  },
+  {
+   "title": "François Hazeur, touche-à-tout",
+   "fx": "Chacune de vos parts de navire et de distillerie rapporte comme deux.",
+   "raid": "Saint-Laurent",
+   "prix": "—"
+  },
+  {
+   "title": "Madeleine de Roybon d'Allonne",
+   "fx": "Tant qu'il y a un fort dans une zone de traite (symbole serpent), vos expéditions peuvent partir de ce fort. Elles doivent revenir à Montréal.",
+   "raid": "Oniare",
+   "prix": "▲"
+  },
+  {
+   "title": "Madame Montour, interprète",
+   "fx": "Au troc, les résultats de 4 comptent comme un Accord",
+   "raid": "Tortue",
+   "prix": "—"
+  },
+  {
+   "title": "Pierre Le Sueur, traiteur chez les Sioux",
+   "fx": "Vous pouvez placer un marqueur de votre couleur dans une zone de traite ouverte : chaque printemps, la première tuile de ce lieu est réservée pour vous.",
+   "raid": "Tortue",
+   "prix": "▲"
+  },
+  {
+   "title": "Jacques de Noyon, coureur de bois",
+   "fx": "Vous pouvez lancer des expéditions de coureur des bois de taille moyenne.",
+   "raid": "Outaouais",
+   "prix": "—"
+  },
+  {
+   "title": "Pierre You de La Découverte",
+   "fx": "Quand l'eau-de-vie vous donne du soupçon, vous choisissez de le prendre ou non.",
+   "raid": "Oniare",
+   "prix": "▼"
+  },
+  {
+   "title": "Charles Juchereau de Saint-Denys, tanneur",
+   "fx": "Dans un Pays, chaque charge que vous troquez rapporte aussi 1 ₶.",
+   "raid": "Oniare",
+   "prix": "—"
+  },
+  {
+   "title": "Louis Jolliet, hydrographe",
+   "fx": "Vous ne lancez jamais de dé de frasil, ni pour vos canots ni pour vos navires.",
+   "raid": "Tortue",
+   "prix": "▼"
+  },
+  {
+   "title": "Martin de Lino, interprète des Anglais",
+   "fx": "À Albany, un seul dé de vérification est lancé contre vous au maximum. Sans effet pendant les guerres avec l'Angleterre.",
+   "raid": "Oniare",
+   "prix": "▲"
+  },
+  {
+   "title": "Interprète wendat",
+   "fx": "Un interprète offert dans chaque expédition.",
+   "raid": "Oniare",
+   "prix": "—"
+  },
+  {
+   "title": "Coureur des bois aguerri",
+   "fx": "Vos canots de coureur des bois portent 3 charges et ils ignorent le frasil.",
+   "raid": "Tortue",
+   "prix": "—"
+  },
+  {
+   "title": "Engagés de Lachine",
+   "fx": "Vos grands et moyens canots ont 1 place de voyageur de plus.",
+   "raid": "Oniare",
+   "prix": "▼"
+  },
+  {
+   "title": "Pilote du Saint-Laurent",
+   "fx": "Vos navires ignorent la tempête, ne paient pas de faux fret et ont +1 au dé.",
+   "raid": "Oniare",
+   "prix": "—"
+  }
+ ],
+ "riv": [
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Charles Aubert de La Chesnaye, financier",
+   "fx": "Vous pouvez prêter des ₶ à un rival : à l’hiver, ils vous reviennent d’office, pris sur ses lettres de change avant qu’il soit payé.",
+   "raid": "Tortue",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Jacques Le Ber, marchand de Montréal",
+   "fx": "Tant que Fort Frontenac a un fort, un rival doit vous donner 1 charge pour y troquer.",
+   "raid": "Oniare",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Chabert de Joncaire, « Sononchiez »",
+   "fx": "Les raids iroquois ne pillent jamais vos canots et vos canots franchissent les blocus.",
+   "raid": "Oniare",
+   "prix": "—"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Lamothe Cadillac, commandant",
+   "fx": "Dans une zone avec un fort, sur un accord, chacune de vos eaux-de-vie s’échange contre 2 tuiles.",
+   "raid": "Tortue",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Agathe de Saint-Père, manufacturière",
+   "fx": "Chaque printemps, recevez 2 marchandises.",
+   "raid": "Oniare",
+   "prix": "▼"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Père Étienne de Carheil, jésuite",
+   "fx": "Un rival qui utilise de l’eau-de-vie dans une zone où vous avez un canot prend 1 soupçon.",
+   "raid": "Saint-Laurent",
+   "prix": "—"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Robert Sanders, maire d’Albany",
+   "fx": "À Albany, 1 dé de vérification de moins contre vous. La carte est défaussée en cas de guerre contre l'Angleterre.",
+   "raid": "Tortue",
+   "prix": "▼"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Josias Boisseau, agent de la Ferme",
+   "fx": "Une fois par an, à votre tour : prenez 1 tuile dans l’Entrepôt de la Ferme, et +1 soupçon.",
+   "raid": "Oniare",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Louis Rouer de Villeray, conseiller",
+   "fx": "La Ferme achète toujours vos peaux, quelle que soit sa politique d’achat.",
+   "raid": "Saint-Laurent",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Louis de Louvigny, commandant",
+   "fx": "Une fois par an, montez une expédition sans congé vers une zone avec un fort : +1 soupçon.",
+   "raid": "Tortue",
+   "prix": "—"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Morel de La Durantaye, commandant",
+   "fx": "Une fois par an, à Montréal : échangez jusqu’à 2 charges contre 2 tuiles du sac de Castor sec.",
+   "raid": "Outaouais",
+   "prix": "▼"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Le chevalier de Troyes",
+   "fx": "Quand la tuile Baie d’Hudson sort, vous pouvez prendre les peaux qu’elle retire, puis défaussez cette carte.",
+   "raid": "Tortue",
+   "prix": "▼"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Pierre Bisaillon, coureur de bois",
+   "fx": "Vos coureurs des bois peuvent vendre à Albany depuis les Lacs d’en bas, sans rentrer à Montréal.",
+   "raid": "Saint-Laurent",
+   "prix": "▼"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Hivernants",
+   "fx": "Au printemps, chacun de vos canots qui a hiverné dans une zone de traite y prend 1 tuile contre 1 charge, avant tout le monde.",
+   "raid": "Oniare",
+   "prix": "—"
+  },
+  {
+   "cat": "Société de traite · Recrue",
+   "title": "Passeurs de Kahnawake",
+   "fx": "Si vous êtes pris à une vente à Albany, défaussez cette carte au lieu de perdre vos peaux.",
+   "raid": "Tortue",
+   "prix": "▼"
+  },
+  {
+   "cat": "Société de traite · Alliance",
+   "title": "Kinongé, « Le Brochet »",
+   "fx": "Aux Lacs d’en haut, la Tortue compte toujours comme alliée pour vous. Défaussez la carte si vous y subissez un Affront.",
+   "raid": "Tortue",
+   "prix": "—"
+  },
+  {
+   "cat": "Société de traite · Alliance",
+   "title": "Les Anishinaabeg du Sault",
+   "fx": "Au Lac Supérieur, le Lynx compte toujours comme allié pour vous. Défaussez la carte si vous y subissez un Affront.",
+   "raid": "Oniare",
+   "prix": "▼"
+  },
+  {
+   "cat": "Société de traite · Alliance",
+   "title": "Guides wendat de Lorette",
+   "fx": "Vos canots prennent les raccourcis sans jet.",
+   "raid": "Outaouais",
+   "prix": "—"
+  },
+  {
+   "cat": "Société de traite · Avantage",
+   "title": "Compagnie du Nord",
+   "fx": "Chaque printemps, prenez 1 tuile du sac Castor gras. Quand la tuile Baie d’Hudson sort : payez 2 ₶ ou défaussez la carte.",
+   "raid": "Tortue",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Avantage",
+   "title": "Actions de la Compagnie de la Colonie",
+   "fx": "Chaque hiver, recevez autant de ₶ que la Prospérité. Si la Ferme fait faillite : endettez-vous de 2 cases de crédit.",
+   "raid": "Oniare",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Avantage",
+   "title": "Cabaret de la basse-ville",
+   "fx": "Une fois par mois, achetez 1 eau-de-vie à la banque pour 2 ₶.",
+   "raid": "Saint-Laurent",
+   "prix": "▲"
+  },
+  {
+   "cat": "Affaire",
+   "title": "Vente après décès",
+   "fx": "Ajoutez 2 marchandises et 1 eau-de-vie à votre entrepôt.",
+   "raid": "Outaouais",
+   "prix": "▼"
+  },
+  {
+   "cat": "Affaire",
+   "title": "Créance recouvrée",
+   "fx": "Un rival de votre choix vous donne 1 tuile de peaux ou 3 ₶, à son choix.",
+   "raid": "Tortue",
+   "prix": "—"
+  },
+  {
+   "cat": "Affaire",
+   "title": "Brigade prête",
+   "fx": "Montez tout de suite une expédition, sans action, avec 1 grand canot offert.",
+   "raid": "Oniare",
+   "prix": "▲"
+  },
+  {
+   "cat": "Affaire",
+   "title": "Protection du gouverneur",
+   "fx": "Votre soupçon retombe à 0.",
+   "raid": "Saint-Laurent",
+   "prix": "—"
+  },
+  {
+   "cat": "Affaire",
+   "title": "Atermoiement",
+   "fx": "Remboursez 1 case de crédit sans payer.",
+   "raid": "Tortue",
+   "prix": "▼"
+  },
+  {
+   "cat": "Affaire",
+   "title": "Navire à l’encan",
+   "fx": "Prenez une carte de navire du chantier : il est à vous, en rade de La Rochelle.",
+   "raid": "Outaouais",
+   "prix": "▲"
+  },
+  {
+   "cat": "Société de traite · Avantage",
+   "title": "Prêt à la grosse aventure",
+   "fx": "Quand un de vos navires coule : remboursez 1 case de crédit sans payer.",
+   "raid": "Oniare",
+   "prix": "▼"
+  },
+  {
+   "cat": "Nouvelle",
+   "title": "Rumeurs des Pays d’en Haut",
+   "fx": "Quand cette carte entre dans la Rivière : piochez deux tuiles Événement à la fin du mois prochain (au lieu d'une)",
+   "raid": "Outaouais",
+   "prix": "—"
+  },
+  {
+   "cat": "Nouvelle",
+   "title": "Rumeurs des Pays d’en Haut",
+   "fx": "Quand cette carte entre dans la Rivière : piochez deux tuiles Événement à la fin du mois prochain (au lieu d'une)",
+   "raid": "Tortue",
+   "prix": "▲"
+  },
+  {
+   "cat": "Nouvelle",
+   "title": "Rumeurs des Pays d’en Haut",
+   "fx": "Quand cette carte entre dans la Rivière : piochez deux tuiles Événement à la fin du mois prochain (au lieu d'une)",
+   "raid": "Oniare",
+   "prix": "▼"
+  }
+ ]
+}

@@ -68,7 +68,7 @@ def parti(x0, x1, nom, col, sub, l1, l2, membre, zt, zin, znote):
 CUBE = ('<svg viewBox="0 0 100 110" style="width:30px;height:33px"><path d="M50 4 L94 28 L50 52 L6 28 Z" fill="#F7F1E2" stroke="#D6CBAE" stroke-width="3"/>'
         '<path d="M6 28 L50 52 L50 104 L6 80 Z" fill="#EFE7D3" stroke="#D6CBAE" stroke-width="3"/><path d="M94 28 L50 52 L50 104 L94 80 Z" fill="#E9E0C9" stroke="#D6CBAE" stroke-width="3"/></svg>')
 LIV = '<div style="font-size:40px;line-height:1;color:#E0D3B2;font-family:\'IM Fell English\',serif">₶</div>'
-H.append(parti(cL0, cL1, 'Parti du Gouverneur', CH_C, 'l’Épée · le gouverneur', 'Attribue le premier congé de chaque joueur.',
+H.append(parti(cL0, cL1, 'Parti du Gouverneur', CH_C, 'l’Épée · le gouverneur', 'Pioche 1 congé de plus et choisit en premier.',
                'Pour 1 ₶, ajoute un officier à son expédition.', '1 congé de plus est émis.', 'Milices', CUBE, '2 ₶ : ajoute une milice dans un fort.'))
 H.append(parti(cR0, cR1, 'Parti de l’Intendant', PA_C, 'la Robe · l’intendant', 'Attribue le budget de la colonie.',
                'Pour 1 ₶, ajoute un missionnaire à son expédition.', '+1 dé de vérification de la contrebande à Albany.', 'Caisse de la colonie', LIV, ''))

@@ -20,8 +20,8 @@ body{background:#E6DAB6}
 .s{background:#FBF7EA;border:2px solid #34302A;border-radius:12px;padding:9px 12px 10px 50px;position:relative}
 .s i{position:absolute;left:11px;top:10px;width:28px;height:28px;border-radius:50%;background:#22332E;color:#F1E7C9;font-style:normal;font-weight:700;font-size:17px;line-height:28px;text-align:center}
 .s b{display:block;font-family:'IM Fell English SC',serif;font-weight:400;font-size:26px;line-height:29px;color:#34302A;margin-bottom:2px}
-.s p{font-size:21.5px;line-height:25.5px}
-.s ul{margin:5px 0 0 18px;padding:0;font-size:20.5px;line-height:24.5px;column-count:2;column-gap:44px}
+.s p{font-size:20px;line-height:23.5px}
+.s ul{margin:5px 0 0 18px;padding:0;font-size:19.5px;line-height:23px;column-count:2;column-gap:44px}
 .s li{break-inside:avoid;margin-bottom:3px}
 .ferme{background:#F8E9D2;border-color:#A8662A}
 .ferme i{background:#A8662A}
@@ -33,10 +33,11 @@ body{background:#E6DAB6}
   <div class="h">Printemps</div>
   <div class="s"><i>1</i><b>Ordre du tour</b><p>Celui fixé à l’hiver précédent sur les ovales de Montréal, valable toute l’année.</p></div>
   <div class="s"><i>2</i><b>Départ de La Rochelle</b><p>Chaque navire en rade de La Rochelle peut partir si son propriétaire le souhaite ; les navires non joueurs partent d’office. Chaque navire lance un dé : sur 4 ou plus, cercle 1 mois ; sinon, cercle 2 mois.</p></div>
-  <div class="s"><i>3</i><b>Lacs</b><p>Chaque tuile sèche restée au lac passe côté gras. Puis chaque lieu ouvert reçoit 1 tuile visible ; fort : +2 tuiles visibles et +1 jeton caché ; mission : +1 tuile visible. Au plus 4 tuiles visibles et 2 jetons cachés par lac.</p></div>
+  <div class="s"><i>3</i><b>Lacs</b><p>Chaque tuile sèche restée au lac passe côté gras. Puis chaque zone avec un fort ou une mission, et chaque Pays, reçoit 1 tuile visible (un campement n’en reçoit pas) ; fort : +2 tuiles visibles et +1 jeton caché ; mission : +1 tuile visible. Au plus 4 tuiles visibles et 2 jetons cachés par lac.</p></div>
   <div class="s"><i>4</i><b>Soupçon</b><p>Chaque joueur peut piocher autant de cartes Manigance que la moitié de son soupçon, arrondie au supérieur.</p></div>
   <div class="s ferme"><i>5</i><b>Ferme du castor</b><p>Le fermier fixe le prix du castor à Québec pour l’année et choisit la politique d’achat : prix fixe, quantitatif, qualitatif ou commerce libre.</p></div>
-  <div class="s"><i>6</i><b>Partis (dès l’année II)</b><p>Chaque joueur mise des&nbsp;₶ en main fermée et annonce son parti ; les mises vont à la caisse de la colonie. Les pions se posent par mise décroissante, case 1 en tête (égalité : ordre du tour). Le fermier est Palais d’office, en dernière case.</p></div>
+  <div class="s"><i>6</i><b>Partis (dès l’année I)</b><p>Chaque joueur mise des&nbsp;₶ en main fermée et annonce son parti ; les mises vont à la caisse de la colonie. Les pions se posent par mise décroissante, case 1 en tête (égalité : ordre du tour). Le fermier est du Parti de l’Intendant d’office, en dernière case.</p></div>
+  <div class="s"><i>7</i><b>Grand événement (dès l’année II)</b><p>Une fois les partis formés, piochez 1 carte Grands événements, qui s’applique.</p></div>
  </div>
  <div class="col hiv" style="flex:1">
   <div class="h">Hiver</div>
@@ -49,20 +50,21 @@ body{background:#E6DAB6}
       <li>Avance : si la Caisse ne suffit pas, la banque avance 10&nbsp;₶ (Dette +1). Remboursement d’un cran au choix, obligatoire à Dette 2.</li>
       <li>Dividende au fermier (rien à Dette 2).</li>
       <li>Prospérité : +1 si tout est payé sans Dette, 0 avec une Dette, −1 si la banque a avancé ; le fermier marque autant de VP.</li>
-      <li>Prix FR : tuiles sèches arrivées comparées à 4 par joueur (± 2 par joueur) : au-dessus −1, en dessous +1 ; puis ▲ +1 et ▼ −1 des cartes de la Rivière. Bornes 2 et 10.</li>
+      <li>Prix FR : tuiles sèches arrivées comparées à 4 par joueur (± 2 au total) : au-dessus −1, en dessous +1 ; puis ▲ +1 et ▼ −1 des cartes de la Rivière. Bornes 2 et 10.</li>
       <li>Prospérité à 0 : faillite, la Ferme devient Compagnie.</li>
       <li>Bail : enchère en&nbsp;₶, le plus offrant est fermier 2 ans.</li>
      </ul></div>
   <div class="flow">
     <div class="s"><i>2</i><b>Entretien</b><p>3&nbsp;₶ par navire qui hiverne à Québec ; 1&nbsp;₶ par canot resté sur la carte. La caisse de la colonie paie l’entretien des forts et des missions ; un lieu non payé est fermé (fort et mission retirés).</p></div>
-    <div class="s"><i>3</i><b>Crédit</b><p>Chacun paie d’abord ses congés « à payer ». Puis il rembourse ce qu’il veut de son crédit, au prix d’une case (valeur de la case + intérêts selon le rang ; le plus soupçonné paie +1). On peut céder une distillerie ou un navire contre 1 case. Puis : zone rayée, le marqueur recule d’une case ; zone rouge, de deux.</p></div>
-    <div class="s"><i>4</i><b>Ravages</b><p>−1. Puis, pour chaque zone ravagée, lancez un dé : supérieur ou égal au ravage général, retirez le marqueur Ravagé ; inférieur, la zone est détruite (marqueur tête de mort, elle sort du jeu). Retirez les marqueurs Raid : les portages rouvrent.</p></div>
-    <div class="s"><i>5</i><b>Lacs</b><p>1 tuile de chaque mission part chez les Anglais. Les tuiles visibles et les jetons cachés retirés de la carte retournent dans leur sac.</p></div>
-    <div class="s"><i>6</i><b>Fin de partie</b><p>Année VIII : si la tuile Occasion n’est pas sortie cette année, phase de prestige ; puis la partie s’arrête.</p></div>
-    <div class="s"><i>7</i><b>Rivière et événements</b><p>Faites avancer la rivière. Les tuiles d’événement à flocon retournent dans le sac (toute la défausse si Occasion est sortie cette année).</p></div>
-    <div class="s"><i>8</i><b>Capital circulant</b><p>Chacun calcule son capital ; posez les pions sur les ovales de Montréal, du plus fort au plus faible : ordre du tour de l’année suivante et rang des intérêts (égalité : ordre précédent).</p></div>
-    <div class="s"><i>9</i><b>Commande à La Rochelle</b><p>Les distilleries produisent : 1 baril gratuit par part. Puis chacun débloque des cases de crédit et commande avec leur valeur (marchandise 1&nbsp;₶, baril 2&nbsp;₶) : cases 1-2, 6&nbsp;₶ ; 3-5, 4&nbsp;₶ ; 6-8, 2&nbsp;₶. Le reste est perdu. Les joueurs s’entendent sur les navires et le fret.</p></div>
-    <div class="s"><i>10</i><b>Année et mois</b><p>Le marqueur Année avance d’une case ; le marqueur Mois revient sur Printemps.</p></div>
+    <div class="s"><i>3</i><b>Crédit</b><p>Chacun paie d’abord ses congés « à payer » ; un congé impayé : +1 case de crédit. Puis il rembourse ce qu’il veut de son crédit, au prix d’une case (valeur de la case + intérêts selon le rang ; le plus soupçonné paie +1). On peut céder une distillerie ou un navire contre 1 case. Puis : zone rayée, le marqueur recule d’une case ; zone rouge, de deux.</p></div>
+    <div class="s"><i>4</i><b>Phase de prestige</b><p>Seulement si la tuile Occasion est sortie cette année.</p></div>
+    <div class="s"><i>5</i><b>Ravages</b><p>S’il y a une zone ravagée, ajoutez au sac Événements une tuile Épidémie ou Lac épuisé, au hasard. Pour chaque zone ravagée, lancez un dé : supérieur ou égal au ravage général, retirez le marqueur Ravagé ; inférieur, la zone est détruite (tête de mort). Puis Ravages −1. Retirez les marqueurs Raid : les portages rouvrent.</p></div>
+    <div class="s"><i>6</i><b>Lacs</b><p>1 tuile de chaque mission part chez les Anglais. Les tuiles visibles et les jetons cachés retirés de la carte retournent dans leur sac.</p></div>
+    <div class="s"><i>7</i><b>Fin de partie</b><p>Si c’est le dernier tour, la partie s’arrête.</p></div>
+    <div class="s"><i>8</i><b>Rivière et événements</b><p>Faites avancer la rivière. Les tuiles d’événement à flocon retournent dans le sac (toute la défausse si Occasion est sortie cette année).</p></div>
+    <div class="s"><i>9</i><b>Capital circulant</b><p>Chacun calcule son capital ; posez les pions sur les ovales de Montréal, du plus fort au plus faible : ordre du tour de l’année suivante et rang des intérêts (égalité : ordre précédent).</p></div>
+    <div class="s"><i>10</i><b>Commande à La Rochelle</b><p>Les distilleries produisent : 1 baril gratuit par part. Puis chacun débloque des cases de crédit et commande avec leur valeur (marchandise 1&nbsp;₶, baril 2&nbsp;₶) : cases 1-2, 6&nbsp;₶ ; 3-5, 4&nbsp;₶ ; 6-8, 2&nbsp;₶. Le reste est perdu. Les joueurs s’entendent sur les navires et le fret.</p></div>
+    <div class="s"><i>11</i><b>Année et mois</b><p>Le marqueur Année avance d’une case ; le marqueur Mois revient sur Printemps.</p></div>
   </div>
  </div>
 </div>
