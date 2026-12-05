@@ -1,5 +1,5 @@
 # v3.56 : paquets Rivière (31) et Associés (19), textes du doc « Cartes et tuiles » (src/cartes_v56.json),
-# avec symbole de raid (bas droite) et graphique du prix du castor (bas gauche) → img/v18/deck_riv_v56.png, deck_pers_v56.png (+ dos).
+# avec symbole de raid (bas droite) et triangle du prix du castor (bas gauche) ; v3.57 : sans bord noir → img/v18/deck_riv_v56.png, deck_pers_v56.png (+ dos).
 import json, os, html, math, subprocess
 R = os.path.abspath('.') + '/'; A = R + 'src/assets/'
 F = R + 'src/plateau_hd/node_modules/@fontsource/'
@@ -13,10 +13,10 @@ FONTS = ''.join(f"@font-face{{font-family:'{n}';{st}src:url(file://{F}{p})}}" fo
     ('EN', 'font-style:italic;', 'im-fell-english/files/im-fell-english-latin-400-italic.woff2'),
     ('AS', 'font-weight:400;', 'alegreya-sans/files/alegreya-sans-latin-400-normal.woff2'),
     ('AS', 'font-weight:700;', 'alegreya-sans/files/alegreya-sans-latin-700-normal.woff2')])
-CSS = FONTS + f"""*{{box-sizing:border-box;margin:0;padding:0}}body{{background:#000;font-family:AS;color:{INK}}}
+CSS = FONTS + f"""*{{box-sizing:border-box;margin:0;padding:0}}body{{background:{PAPER};font-family:AS;color:{INK}}}
 .grid{{display:grid;grid-template-columns:repeat(var(--n),{CW}px);grid-auto-rows:{CH}px}}
-.c{{width:{CW}px;height:{CH}px;padding:14px;background:#000}}
-.in{{height:100%;border-radius:26px;background:{PAPER};border:3px solid {EDGE};overflow:hidden;display:flex;flex-direction:column;position:relative}}
+.c{{width:{CW}px;height:{CH}px}}
+.in{{height:100%;background:{PAPER};border:8px solid {EDGE};overflow:hidden;display:flex;flex-direction:column;position:relative}}
 .band{{background:var(--k);color:#F6EFDC;font-size:22px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:16px 26px 14px}}
 .t{{font-family:SC;font-size:42px;line-height:1.05;padding:22px 26px 0}}
 .st{{font-family:EN;font-style:italic;font-size:26px;color:{MUTED};padding:6px 26px 0}}
@@ -24,16 +24,14 @@ CSS = FONTS + f"""*{{box-sizing:border-box;margin:0;padding:0}}body{{background:
 .fx{{font-size:var(--fs);line-height:1.3;padding:10px 26px}}
 .sym{{position:absolute;left:0;right:0;bottom:24px;height:66px}}
 .back .in{{background:var(--k);align-items:center;justify-content:center;text-align:center;color:#F6EFDC;border-color:var(--k)}}
-.back .frame{{position:absolute;inset:18px;border:2px solid rgba(246,239,220,.55);border-radius:18px}}
+.back .frame{{position:absolute;inset:26px;border:2px solid rgba(246,239,220,.55);border-radius:18px}}
 .back .bt{{font-family:SC;font-size:60px;line-height:1.05;padding:0 40px}} .back .bs{{font-size:22px;letter-spacing:.14em;text-transform:uppercase;margin-top:18px;opacity:.85}}
 .back .game{{position:absolute;bottom:46px;font-family:EN;font-style:italic;font-size:24px;opacity:.85;width:100%;text-align:center}}"""
 
 def fleche(sens):
-    pts, tip = (("10,50 22,40 32,44 46,24", "M40 20 L54 16 L49 30 Z") if sens == '▲' else ("10,18 22,30 32,26 46,44", "M38 48 L54 54 L48 39 Z"))
-    return (f"<svg style='position:absolute;left:24px;top:0' width='66' height='66' viewBox='0 0 66 66'>"
-            f"<path d='M5 4 V61 H62' fill='none' stroke='#000' stroke-width='3.5' stroke-linecap='square'/>"
-            f"<polyline points='{pts}' fill='none' stroke='#000' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'/>"
-            f"<path d='{tip}' fill='#000'/></svg>")
+    # prix du castor : simple triangle noir vers le haut ou vers le bas
+    pts = "33,6 62,60 4,60" if sens == '▲' else "4,6 62,6 33,60"
+    return f"<svg style='position:absolute;left:26px;top:0' width='66' height='66' viewBox='0 0 66 66'><polygon points='{pts}' fill='#000'/></svg>"
 
 def raid(s):
     if s in ('Tortue', 'Oniare'):
@@ -68,6 +66,6 @@ for c in D['riv']:
     sub = c['cat'].split(' · ')[-1]
     band = c['cat'].replace(' · ', ' · ') if '·' in c['cat'] else c['cat']
     rc.append(card(band, KCOL[sub], c['title'], c['fx'], c['raid'], c['prix']))
-print('riv', sheet('deck_riv_v56', rc, '#6B4A2A', 'Rivière', 'recrutement'))
+print('riv', sheet('deck_riv_v57', rc, '#6B4A2A', 'Rivière', 'recrutement'))
 pc = [card('Associé', KCOL['Associé'], c['title'], c['fx'], c['raid'], c['prix']) for c in D['pers']]
-print('pers', sheet('deck_pers_v56', pc, KCOL['Associé'], 'Associés', 'piochez 3 · gardez-en 1'))
+print('pers', sheet('deck_pers_v57', pc, KCOL['Associé'], 'Associés', 'piochez 3 · gardez-en 1'))

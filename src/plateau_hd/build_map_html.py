@@ -255,5 +255,12 @@ def page(parts, bg):
     return HEAD + f'<div class="root" style="background:{bg}"><div class="in">' + '\n'.join(parts) + '</div></div></body></html>'
 open('base.html', 'w').write(page(BASE, '#D8C99C'))
 open('hills.html', 'w').write(page([items[2]], 'transparent'))
-open('over.html', 'w').write(polices(page(OVER, 'transparent')))
+# ---- v3.57 (validé par T le 5 déc.) : bandeaux des Régions à 38 %, liaisons 4,4 px avec liseré clair, noms des Pays à l'encre
+def v357(h):
+    h = _re.sub(r'color-mix\(in srgb, (#[0-9A-Fa-f]{6}) 18%, #F3EEE2\)', r'color-mix(in srgb, \1 38%, #F3EEE2)', h)
+    h = _re.sub(r'<path d="([^"]+)" fill="none" stroke="#2A2418" stroke-width="3.02" stroke-linecap="round"></path>',
+                r'<path d="\1" fill="none" stroke="#F4F0E4" stroke-width="8.4" stroke-linecap="round"></path><path d="\1" fill="none" stroke="#2A2418" stroke-width="4.4" stroke-linecap="round"></path>', h)
+    h = _re.sub(r'(font-size: 30px; line-height: 1.2; color: )#8[aA]5[aA]1[cC](; font-style: italic; letter-spacing: 0.08em">)', r'\1#2A2418\2', h)
+    return h
+open('over.html', 'w').write(v357(polices(page(OVER, 'transparent'))))
 print('base', len(BASE), 'over', len(OVER))
