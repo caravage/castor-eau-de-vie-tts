@@ -104,6 +104,9 @@ for i, d in enumerate(CAPD):
     H.append(f'<div style="position:absolute;left:{cx - 50}px;top:3964px;width:100px;text-align:center;{SANS};font-weight:500;font-size:32px;line-height:38px;color:#8B704A">{d}</div>')
 ARW = ('<svg viewBox="0 0 40 24" style="width:38px;height:23px"><path d="M2 12 H32" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>'
        '<path d="M24 4 L34 12 L24 20" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+ARWL = ARW.replace('<svg ', '<svg style="transform:scaleX(-1);margin-right:4px" ', 1).replace('style="width:38px;height:23px"', '')
+ARWL = ARWL.replace('<svg style="transform:scaleX(-1);margin-right:4px" viewBox="0 0 40 24" ', '<svg viewBox="0 0 40 24" style="width:38px;height:23px;transform:scaleX(-1);margin-right:4px"')
+PW = 236
 def brace(i0, i1, n, col, tc):
     xa = 1046 + pas * i0 + 12; xb = 1046 + pas * (i1 + 1) - 12; xm = (xa + xb) / 2
     y0 = 4006; y1 = 4024
@@ -114,9 +117,9 @@ def brace(i0, i1, n, col, tc):
     if n is None:
         inner = f'<div style="border:3px solid {col};border-radius:12px;background:#EDE2C6;padding:0 16px;height:54px;display:flex;align-items:center;{SANS};font-weight:700;font-size:34px;color:{tc}">—</div>'
     else:
-        inner = (f'<div style="border:3px solid {col};border-radius:12px;background:#EDE2C6;padding:0 10px;height:54px;box-sizing:border-box;display:flex;align-items:center;gap:3px;{SANS};font-weight:700;font-size:32px;color:{tc}">'
-                 f'<img src="img/tok_caisse_t.png" style="height:38px">/<img src="img/tok_bouteille_t.png" style="height:38px"><span>×{n}</span></div>'
-                 f'<div style="border:2.5px dashed {col};border-radius:30px;padding:0 12px;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:6px;{SANS};font-weight:700;font-size:30px;color:{tc}">'
+        inner = (f'<div style="border:3px solid {col};border-radius:12px;background:#EDE2C6;width:{PW}px;height:54px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:3px;{SANS};font-weight:700;font-size:32px;color:{tc}">'
+                 f'{ARWL}<img src="img/tok_caisse_t.png" style="height:38px">/<img src="img/tok_bouteille_t.png" style="height:38px"><span>×{n}</span></div>'
+                 f'<div style="border:2.5px dashed {col};border-radius:30px;width:{PW}px;justify-content:center;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:6px;{SANS};font-weight:700;font-size:30px;color:{tc}">'
                  f'{ARW}<span>{n}&nbsp;₶</span></div>')
     H.append(f'<div style="position:absolute;left:{xm - 300}px;top:4036px;width:600px;display:flex;flex-direction:column;align-items:center;gap:8px">{inner}</div>')
 brace(0, 1, None, '#A3352A', '#7A1F18'); brace(2, 4, 2, '#A3352A', '#7A1F18'); brace(5, 7, 4, '#A3352A', '#7A1F18'); brace(8, 9, 6, INK, INK)
@@ -131,8 +134,8 @@ def col_(top, val, valc, cap):
             f'<div style="{SANS};font-weight:700;font-size:36px;line-height:42px;color:{valc}">{val}</div><div style="{CAPT}">{cap}</div></div>')
 c1 = col_(f'<div style="{SANS};font-weight:700;font-size:62px;color:#7A1F18">+2&nbsp;₶</div>', '', '#7A1F18', 'chaque case')
 c2 = col_(f'<div style="display:flex;align-items:center;gap:8px"><span style="{SC};font-size:34px;color:{INK}">Capital</span>'
-          f'<div style="width:62px;height:84px;box-sizing:border-box;border:3px dashed #6B5B3E;border-radius:50%;display:flex;align-items:center;justify-content:center;'
-          f'font-family:\'IM Fell English\',serif;font-size:40px;color:{INK};background:#F2EAD3">1</div></div>', '−1&nbsp;₶', '#3E5E2A', '1<sup>er</sup> au capital')
+          f'<div style="width:78px;height:84px;box-sizing:border-box;border:3px dashed #6B5B3E;border-radius:50%;display:flex;align-items:center;justify-content:center;'
+          f'font-family:\'IM Fell English\',serif;font-size:36px;color:{INK};background:#F2EAD3">I<sup style="font-size:22px">er</sup></div></div>', '−1&nbsp;₶', '#3E5E2A', '&nbsp;')
 c3 = col_(SOUP, '+1&nbsp;₶', '#7A1F18', 'plus soupçonné')
 box(2330, 3858, 640, 280, f'border:3px solid {INK};border-radius:16px;background:#EDE2C6',
     f'<div style="position:absolute;left:24px;top:12px;display:flex;align-items:center;gap:10px;{SC};font-size:38px;color:{INK}">{ARW}<span>Intérêts par case</span></div>'
