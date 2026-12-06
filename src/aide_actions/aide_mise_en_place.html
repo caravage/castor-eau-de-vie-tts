@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aide de jeu — Mise en place</title>
+<!-- Aide de mise en place (brouillon), texte tiré du livret, section Mise en place. -->
+<link rel="stylesheet" href="../plateau_hd/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#E6DAB6}
+.page{position:relative;width:700px;height:560px;background:#E6DAB6;color:#2A2418;font-family:'Alegreya Sans',sans-serif;padding:27px;display:flex;gap:13px}
+.page::before{content:'';position:absolute;left:10px;top:10px;right:10px;bottom:10px;border:3px solid #2A2418;border-radius:22px;pointer-events:none}
+.col{background:#EFE6CC;border:2px solid #B7A675;border-radius:14px;padding:8px 16px 16px;display:flex;flex-direction:column;gap:9px}
+.h{display:flex;align-items:center;gap:16px;font-family:'IM Fell English SC',serif;font-size:32px;line-height:35px;margin-bottom:4px}
+.h::before,.h::after{content:'';flex:1;height:1.5px;background:#B7A675}
+.spr .h{color:#4E6B2E}.hiv .h{color:#2F4E6E}
+.flow{column-count:2;column-gap:12px;column-fill:balance}.flow .s{break-inside:avoid;margin-bottom:9px}
+.stack{display:flex;flex-direction:column;gap:9px;flex:1}
+.s{background:#FBF7EA;border:2px solid #34302A;border-radius:12px;padding:9px 12px 10px 50px;position:relative}
+.s i{position:absolute;left:11px;top:10px;width:28px;height:28px;border-radius:50%;background:#22332E;color:#F1E7C9;font-style:normal;font-weight:700;font-size:17px;line-height:28px;text-align:center}
+.s b{display:block;font-family:'IM Fell English SC',serif;font-weight:400;font-size:26px;line-height:29px;color:#34302A;margin-bottom:2px}
+.s p{font-size:20px;line-height:23.5px}
+.s ul{margin:5px 0 0 18px;padding:0;font-size:19.5px;line-height:23px;column-count:2;column-gap:44px}
+.s li{break-inside:avoid;margin-bottom:3px}
+.ferme{background:#F8E9D2;border-color:#A8662A}
+.ferme i{background:#A8662A}
+.tb{width:100%;border-collapse:collapse;font-size:19px;line-height:22px;margin-top:6px}
+.tb td,.tb th{border-top:1px solid #B7A675;padding:3px 6px;text-align:left;vertical-align:top}
+.tb th{font-weight:700;border-top:none}
+.tb td:first-child{width:34px;text-align:center;font-weight:700}
+.joueurs .h{color:#6B3E1E}.plat .h{color:#2F4E6E}
+.zt td:first-child{width:auto;text-align:left;font-weight:400}
+.zt{font-size:18px}.zt td,.zt th{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="col joueurs" style="flex:1">
+  <div class="h">Les joueurs</div>
+  <div class="s"><i>1</i><b>Associé</b><p>Chacun pioche 3 cartes du paquet Associés de départ (12 cartes) et en garde 1, face visible.</p></div>
+  <div class="s"><i>2</i><b>Matériel de départ</b><p>Mélangez les 9 petites cartes, 3 par joueur. Chacun en donne 1 à son voisin de gauche, prend ce que donnent ses 3 cartes, les défausse et règle son capital circulant : ce classement donne l’ordre du tour de l’année I (ovales de Montréal).</p></div>
+  <div class="s ferme"><i>3</i><b>Achat express</b><p>Le navire de la compagnie est en rade de Québec. Chacun débloque 1 ou 2 cases de crédit (au moins 1) et achète des charges : 6&nbsp;₶ par case ; marchandise 1&nbsp;₶, baril 2&nbsp;₶. Le reste est perdu. Les charges sont livrées aussitôt à Québec.</p></div>
+ </div>
+</div>
+</body>
+</html>
