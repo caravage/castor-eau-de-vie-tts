@@ -9,10 +9,11 @@ def text(x, y, s, st, anchor='left', w=None):
         H.append(f'<div style="position:absolute;left:{x - 400}px;top:{y}px;width:800px;text-align:center;transform:translateY(-50%);white-space:nowrap;{st}">{s}</div>')
     else:
         H.append(f'<div style="position:absolute;left:{x}px;top:{y}px;transform:translateY(-50%);white-space:nowrap;{st}">{s}</div>')
-# fond
-box(0, 0, 5600, 4133, 'background:#22332F')
-box(0, 0, 657, 4133, 'background:#22332F')   # v3.53 : un seul ton sombre (vert de la case Hiver)
-box(678, 20, 5100, 4094, f'background:{BG};border-radius:50px')
+# fond (v3.64 : plateau agrandi de 84 px vers le bas, HT = 4217 ; le haut ne bouge pas)
+HT = 4217
+box(0, 0, 5600, HT, 'background:#22332F')
+box(0, 0, 657, HT, 'background:#22332F')   # v3.53 : un seul ton sombre (vert de la case Hiver)
+box(678, 20, 5100, HT - 39, f'background:{BG};border-radius:50px')
 # ---------- Rivière
 text(36, 527, 'Rivière', f'{SC};font-size:62px;color:#EFE6D0')
 DASH = ""
@@ -117,7 +118,7 @@ def brace(i0, i1, n, col, tc):
                  f'<img src="img/tok_caisse_t.png" style="height:38px">/<img src="img/tok_bouteille_t.png" style="height:38px"><span>×{n}</span></div>'
                  f'<div style="border:2.5px dashed {col};border-radius:30px;padding:0 12px;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:6px;{SANS};font-weight:700;font-size:30px;color:{tc}">'
                  f'{ARW}<span>{n}&nbsp;₶</span></div>')
-    H.append(f'<div style="position:absolute;left:{xm - 300}px;top:4036px;width:600px;display:flex;justify-content:center;align-items:center;gap:10px">{inner}</div>')
+    H.append(f'<div style="position:absolute;left:{xm - 300}px;top:4036px;width:600px;display:flex;flex-direction:column;align-items:center;gap:8px">{inner}</div>')
 brace(0, 1, None, '#A3352A', '#7A1F18'); brace(2, 4, 2, '#A3352A', '#7A1F18'); brace(5, 7, 4, '#A3352A', '#7A1F18'); brace(8, 9, 6, INK, INK)
 # encart « Intérêts par case »
 SOUP = ("<svg viewBox='0 0 70 44' style='width:84px;height:53px'><path d='M4 22 Q35 -6 66 22 Q35 50 4 22 Z' fill='#F7F0DC' stroke='#2A2418' stroke-width='4'/>"
@@ -133,9 +134,9 @@ c2 = col_(f'<div style="display:flex;align-items:center;gap:8px"><span style="{S
           f'<div style="width:62px;height:84px;box-sizing:border-box;border:3px dashed #6B5B3E;border-radius:50%;display:flex;align-items:center;justify-content:center;'
           f'font-family:\'IM Fell English\',serif;font-size:40px;color:{INK};background:#F2EAD3">1</div></div>', '−1&nbsp;₶', '#3E5E2A', '1<sup>er</sup> au capital')
 c3 = col_(SOUP, '+1&nbsp;₶', '#7A1F18', 'plus soupçonné')
-box(2330, 3850, 640, 248, f'border:3px solid {INK};border-radius:16px;background:#EDE2C6',
+box(2330, 3858, 640, 280, f'border:3px solid {INK};border-radius:16px;background:#EDE2C6',
     f'<div style="position:absolute;left:24px;top:12px;display:flex;align-items:center;gap:10px;{SC};font-size:38px;color:{INK}">{ARW}<span>Intérêts par case</span></div>'
     f'<div style="position:absolute;left:14px;right:14px;top:62px;bottom:12px;display:flex;align-items:stretch;justify-content:space-around">{c1}{SEP}{c2}{SEP}{c3}</div>')
 open('board.html', 'w').write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>html,body{margin:0}'
-                              '.r{position:relative;width:5600px;height:4133px;overflow:hidden}</style></head><body><div class="r">' + '\n'.join(H) + '</div></body></html>')
+                              '.r{position:relative;width:5600px;height:' + str(HT) + 'px;overflow:hidden}</style></head><body><div class="r">' + '\n'.join(H) + '</div></body></html>')
 print('ok', len(H))

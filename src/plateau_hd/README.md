@@ -6,7 +6,7 @@
 - `bloc_v3.py` : cartouche unique Montréal – Québec – partis (v3.39), inséré par `build_map_html.py` à la place de la capsule Montréal, des encarts Congés et rade de Québec ; Domaine du Roi décalé à gauche, La Rochelle et Antilles descendus de 30 px. Gravure : `img/gravure_montreal.png`.
 - Pour modifier : changer la source ou le générateur, puis relancer la chaîne ci-dessous. `npm install` installe les polices (package.json).
 
-Plateau 8000 × 5904 px, mêmes positions que table_v3_32 (l'objet TTS garde sa taille).
+Plateau 8000 × 6024 px depuis v3.64 (repère 5600 × 4217, agrandi de 84 px vers le bas ; mêmes positions que table_v3_32 au-dessus).
 
 0. `python3 prep_carte.py` (si la carte source a changé)
 1. `python3 build_map_html.py` : à partir de `carte_src.html` (carte_etendue_tts.dc.html sans le runtime, images locales dans `img/`), produit `base.html` (fond, collines, étendues, eau), `over.html` (cartouches, liaisons, portages, textes, encarts, rose, légende) et `hills.html`.
