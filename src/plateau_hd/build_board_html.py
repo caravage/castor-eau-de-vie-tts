@@ -122,7 +122,7 @@ def brace(i0, i1, n, col, tc):
                  f'<div style="border:2.5px dashed {col};border-radius:30px;width:{PW}px;justify-content:center;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:6px;{SANS};font-weight:700;font-size:30px;color:{tc}">'
                  f'{ARW}<span>{n}&nbsp;₶</span></div>')
     H.append(f'<div style="position:absolute;left:{xm - 300}px;top:4036px;width:600px;display:flex;flex-direction:column;align-items:center;gap:8px">{inner}</div>')
-brace(0, 1, None, '#A3352A', '#7A1F18'); brace(2, 4, 2, '#A3352A', '#7A1F18'); brace(5, 7, 4, '#A3352A', '#7A1F18'); brace(8, 9, 6, INK, INK)
+brace(0, 1, None, '#A3352A', '#7A1F18'); brace(2, 4, 2, '#A3352A', '#7A1F18'); brace(5, 7, 4, '#A3352A', '#7A1F18'); brace(8, 10, 6, INK, INK)
 # encart « Intérêts par case »
 SOUP = ("<svg viewBox='0 0 70 44' style='width:84px;height:53px'><path d='M4 22 Q35 -6 66 22 Q35 50 4 22 Z' fill='#F7F0DC' stroke='#2A2418' stroke-width='4'/>"
         "<circle cx='35' cy='22' r='10' fill='#2A2418'/></svg>")
