@@ -1,0 +1,343 @@
+[
+ {
+  "deck": "riv",
+  "card": "Charles Aubert",
+  "img": "riv_la_chesnaye.jpg",
+  "iy": "35%"
+ },
+ {
+  "deck": "riv",
+  "card": "Chabert",
+  "img": "riv_joncaire.jpg",
+  "ix": "5%",
+  "iy": "88%",
+  "bs": "190%"
+ },
+ {
+  "deck": "riv",
+  "card": "Lamothe",
+  "img": "riv_cadillac.jpg",
+  "ix": "60%",
+  "iy": "62%"
+ },
+ {
+  "deck": "riv",
+  "card": "Père Étienne",
+  "img": "riv_carheil.jpg",
+  "iy": "45%"
+ },
+ {
+  "deck": "riv",
+  "card": "Kinongé",
+  "img": "riv_kinonge.jpg",
+  "iy": "40%"
+ },
+ {
+  "deck": "riv",
+  "card": "Les Anishinaabeg",
+  "img": "riv_sault_codex.jpg",
+  "iy": "40%",
+  "ix": "50%",
+  "bs": "cover"
+ },
+ {
+  "deck": "riv",
+  "card": "Cabaret",
+  "img": "riv_cabaret.jpg",
+  "iy": "22%",
+  "bs": "130%"
+ },
+ {
+  "deck": "riv",
+  "card": "Navire",
+  "img": "riv_navire.jpg",
+  "iy": "55%"
+ },
+ {
+  "deck": "pers",
+  "card": "Daniel Greysolon",
+  "img": "pers_dulhut.jpg",
+  "iy": "30%"
+ },
+ {
+  "deck": "pers",
+  "card": "Tonty",
+  "img": "pers_tonty.jpg",
+  "ix": "50%",
+  "iy": "72%",
+  "bs": "190%"
+ },
+ {
+  "deck": "pers",
+  "card": "Louis Jolliet",
+  "img": "pers_jolliet.jpg",
+  "ix": "45%",
+  "iy": "62%",
+  "bs": "190%"
+ },
+ {
+  "deck": "riv",
+  "card": "Hivernants",
+  "img": "riv_hivernants.jpg",
+  "iy": "45%"
+ },
+ {
+  "deck": "riv",
+  "card": "Compagnie du Nord",
+  "img": "riv_compagnie_nord.jpg",
+  "iy": "30%"
+ },
+ {
+  "deck": "riv",
+  "card": "Brigade",
+  "img": "riv_brigade.jpg",
+  "iy": "60%",
+  "bs": "125%",
+  "ix": "40%"
+ },
+ {
+  "deck": "pers",
+  "card": "Coureur des bois aguerri",
+  "img": "pers_coureur_aguerri.jpg",
+  "iy": "38%"
+ },
+ {
+  "deck": "pers",
+  "card": "Interprète wendat",
+  "img": "pers_interprete_wendat.jpg",
+  "iy": "15%",
+  "ix": "50%",
+  "bs": "cover"
+ },
+ {
+  "deck": "riv",
+  "card": "Créance",
+  "img": "riv_creance.jpg",
+  "iy": "38%"
+ },
+ {
+  "deck": "riv",
+  "card": "Vente après",
+  "img": "riv_vente_deces.jpg",
+  "ix": "30%",
+  "iy": "38%",
+  "bs": "150%"
+ },
+ {
+  "deck": "riv",
+  "card": "Passeurs",
+  "img": "riv_kahnawake.jpg",
+  "iy": "28%",
+  "bs": "140%"
+ },
+ {
+  "deck": "pers",
+  "card": "Martin de Lino",
+  "img": "pers_lino.jpg",
+  "ix": "0%",
+  "iy": "3%",
+  "bs": "190%"
+ },
+ {
+  "deck": "pers",
+  "card": "Jean-Jérôme",
+  "img": "pers_patron.jpg",
+  "ix": "60%",
+  "iy": "55%",
+  "bs": "140%"
+ },
+ {
+  "deck": "pers",
+  "card": "Bouchard",
+  "img": "pers_bouchard.jpg",
+  "ix": "95%",
+  "iy": "68%",
+  "bs": "180%"
+ },
+ {
+  "deck": "pers",
+  "card": "Pierre Lestage",
+  "img": "pers_lestage.jpg",
+  "iy": "50%"
+ },
+ {
+  "deck": "pers",
+  "card": "Engagés",
+  "img": "pers_engages_lachine.jpg",
+  "iy": "35%"
+ },
+ {
+  "deck": "pers",
+  "card": "Charles Juchereau",
+  "img": "pers_juchereau.jpg",
+  "ix": "55%",
+  "iy": "45%",
+  "bs": "140%"
+ },
+ {
+  "deck": "pers",
+  "card": "Jean-Baptiste Migeon",
+  "img": "pers_migeon.jpg",
+  "ix": "55%",
+  "iy": "40%",
+  "bs": "150%"
+ },
+ {
+  "deck": "riv",
+  "card": "Actions",
+  "img": "riv_actions.jpg",
+  "iy": "30%"
+ },
+ {
+  "deck": "riv",
+  "card": "Pierre Bisaillon",
+  "img": "riv_bisaillon.jpg",
+  "ix": "45%",
+  "iy": "30%",
+  "bs": "150%"
+ },
+ {
+  "deck": "riv",
+  "card": "Louis de Louvigny",
+  "img": "riv_louvigny.jpg",
+  "ix": "47%",
+  "iy": "18%",
+  "bs": "260%"
+ },
+ {
+  "deck": "pers",
+  "card": "Jacques de Noyon",
+  "img": "pers_noyon.jpg",
+  "iy": "3%"
+ },
+ {
+  "deck": "pers",
+  "card": "Pierre Le Sueur",
+  "img": "pers_le_sueur.jpg",
+  "ix": "52%",
+  "iy": "70%",
+  "bs": "300%"
+ },
+ {
+  "deck": "pers",
+  "card": "Pierre You",
+  "img": "pers_you.jpg",
+  "ix": "62%",
+  "iy": "68%",
+  "bs": "230%"
+ },
+ {
+  "deck": "riv",
+  "card": "Protection",
+  "img": "riv_protection.jpg",
+  "ix": "60%",
+  "iy": "25%",
+  "bs": "115%"
+ },
+ {
+  "deck": "riv",
+  "card": "Prêt à la grosse",
+  "img": "riv_pret_grosse.jpg",
+  "ix": "55%",
+  "iy": "75%",
+  "bs": "130%"
+ },
+ {
+  "deck": "riv",
+  "card": "Rumeurs",
+  "img": "riv_rumeurs.jpg",
+  "ix": "50%",
+  "iy": "50%",
+  "bs": "110%"
+ },
+ {
+  "deck": "riv",
+  "card": "Robert Sanders",
+  "img": "riv_sanders.jpg",
+  "ix": "50%",
+  "iy": "44%",
+  "bs": "cover"
+ },
+ {
+  "deck": "riv",
+  "card": "Josias",
+  "img": "riv_boisseau.jpg",
+  "ix": "50%",
+  "iy": "38%",
+  "bs": "cover"
+ },
+ {
+  "deck": "riv",
+  "card": "Atermoiement",
+  "img": "riv_atermoiement.jpg",
+  "ix": "50%",
+  "iy": "50%",
+  "bs": "160%"
+ },
+ {
+  "deck": "pers",
+  "card": "François Hazeur",
+  "img": "pers_hazeur.jpg",
+  "ix": "50%",
+  "iy": "10%",
+  "bs": "115%"
+ },
+ {
+  "deck": "riv",
+  "card": "Le chevalier",
+  "img": "riv_troyes.jpg",
+  "iy": "25%"
+ },
+ {
+  "deck": "riv",
+  "card": "Agathe",
+  "img": "riv_agathe.jpg",
+  "ix": "50%",
+  "iy": "30%",
+  "bs": "130%"
+ },
+ {
+  "deck": "riv",
+  "card": "Guides wendat",
+  "img": "riv_lorette.jpg",
+  "iy": "18%"
+ },
+ {
+  "deck": "riv",
+  "card": "Louis Rouer",
+  "img": "riv_villeray.jpg",
+  "iy": "30%"
+ },
+ {
+  "deck": "pers",
+  "card": "Madame Montour",
+  "img": "pers_montour.jpg",
+  "iy": "22%"
+ },
+ {
+  "deck": "riv",
+  "card": "Jacques Le Ber",
+  "img": "riv_le_ber.jpg",
+  "iy": "55%"
+ },
+ {
+  "deck": "riv",
+  "card": "Morel",
+  "img": "riv_durantaye.jpg",
+  "iy": "22%"
+ },
+ {
+  "deck": "pers",
+  "card": "Madeleine",
+  "img": "pers_roybon.jpg",
+  "iy": "25%"
+ },
+ {
+  "deck": "pers",
+  "card": "Pilote",
+  "img": "pers_pilote.jpg",
+  "ix": "35%",
+  "iy": "38%",
+  "bs": "170%"
+ }
+]
