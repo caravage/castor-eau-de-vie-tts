@@ -95,14 +95,47 @@ for i, v in enumerate(range(10, -1, -1)):
     bgs = 'background:repeating-linear-gradient(-45deg,#F2E3D6 0 11px,#D88F80 11px 13.5px)' if bgc == 'H' else f'background:{bgc}'
     box(x, 3860, w, 100, f'{bgs};border:3px solid {bd};border-radius:12px',
         f'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;{SANS};font-weight:700;font-size:38px;color:{tc}">{v}</div>')
-def brace(i0, i1, lab, col, tc):
+# v3.64 : ligne « capital » (dette), charges par case, remboursement, encart des intérêts
+text(752, 3982, 'capital', f'{SANS};font-style:italic;font-size:34px;color:#8B704A')
+CAPD = ['—', '—', '−17', '−14', '−11', '−8', '−6', '−4', '−2', '−1', '0']
+for i, d in enumerate(CAPD):
+    cx = 1046 + pas * (i + 0.5)
+    H.append(f'<div style="position:absolute;left:{cx - 50}px;top:3964px;width:100px;text-align:center;{SANS};font-weight:500;font-size:32px;line-height:38px;color:#8B704A">{d}</div>')
+ARW = ('<svg viewBox="0 0 40 24" style="width:38px;height:23px"><path d="M2 12 H32" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>'
+       '<path d="M24 4 L34 12 L24 20" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+def brace(i0, i1, n, col, tc):
     xa = 1046 + pas * i0 + 12; xb = 1046 + pas * (i1 + 1) - 12; xm = (xa + xb) / 2
+    y0 = 4006; y1 = 4024
     H.append(f'<svg style="position:absolute;left:0;top:0;width:5600px;height:4133px;overflow:visible" viewBox="0 0 5600 4133">'
-             f'<path d="M{xa} 3966 Q{xa} 3986 {xa + 18} 3986 L{xm - 18} 3986 Q{xm} 3986 {xm} 4003 Q{xm} 3986 {xm + 18} 3986 L{xb - 18} 3986 Q{xb} 3986 {xb} 3966" '
-             f'fill="none" stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>')
-    H.append(f'<div style="position:absolute;left:{xm - 52}px;top:4003px;width:104px;height:54px;box-sizing:border-box;border:3px solid {col};border-radius:12px;background:#EDE2C6;'
-             f'display:flex;align-items:center;justify-content:center;{SANS};font-weight:700;font-size:34px;color:{tc}">{lab}</div>')
-brace(0, 1, '—', '#A3352A', '#A3352A'); brace(2, 4, '2 ₶', '#A3352A', '#A3352A'); brace(5, 7, '4 ₶', '#A3352A', '#A3352A'); brace(8, 9, '6 ₶', INK, INK)
+             f'<path d="M{xa} {y0} Q{xa} {y1} {xa + 16} {y1} L{xb - 16} {y1} Q{xb} {y1} {xb} {y0}" '
+             f'fill="none" stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'
+             f'<path d="M{xm} {y1} L{xm} {y1 + 10}" stroke="{INK}" stroke-width="4" stroke-linecap="round"/></svg>')
+    if n is None:
+        inner = f'<div style="border:3px solid {col};border-radius:12px;background:#EDE2C6;padding:0 16px;height:54px;display:flex;align-items:center;{SANS};font-weight:700;font-size:34px;color:{tc}">—</div>'
+    else:
+        inner = (f'<div style="border:3px solid {col};border-radius:12px;background:#EDE2C6;padding:0 10px;height:54px;box-sizing:border-box;display:flex;align-items:center;gap:3px;{SANS};font-weight:700;font-size:32px;color:{tc}">'
+                 f'<img src="img/tok_caisse_t.png" style="height:38px">/<img src="img/tok_bouteille_t.png" style="height:38px"><span>×{n}</span></div>'
+                 f'<div style="border:2.5px dashed {col};border-radius:30px;padding:0 12px;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:6px;{SANS};font-weight:700;font-size:30px;color:{tc}">'
+                 f'{ARW}<span>{n}&nbsp;₶</span></div>')
+    H.append(f'<div style="position:absolute;left:{xm - 300}px;top:4036px;width:600px;display:flex;justify-content:center;align-items:center;gap:10px">{inner}</div>')
+brace(0, 1, None, '#A3352A', '#7A1F18'); brace(2, 4, 2, '#A3352A', '#7A1F18'); brace(5, 7, 4, '#A3352A', '#7A1F18'); brace(8, 9, 6, INK, INK)
+# encart « Intérêts par case »
+SOUP = ("<svg viewBox='0 0 70 44' style='width:84px;height:53px'><path d='M4 22 Q35 -6 66 22 Q35 50 4 22 Z' fill='#F7F0DC' stroke='#2A2418' stroke-width='4'/>"
+        "<circle cx='35' cy='22' r='10' fill='#2A2418'/></svg>")
+SEP = '<div style="width:2px;align-self:stretch;background:#B7A675;margin:0 4px"></div>'
+CAPT = f'{SANS};font-style:italic;font-size:26px;color:#4A3F2C;white-space:nowrap'
+def col_(top, val, valc, cap):
+    return (f'<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:150px">'
+            f'<div style="height:96px;display:flex;align-items:center">{top}</div>'
+            f'<div style="{SANS};font-weight:700;font-size:36px;line-height:42px;color:{valc}">{val}</div><div style="{CAPT}">{cap}</div></div>')
+c1 = col_(f'<div style="{SANS};font-weight:700;font-size:62px;color:#7A1F18">+2&nbsp;₶</div>', '', '#7A1F18', 'chaque case')
+c2 = col_(f'<div style="display:flex;align-items:center;gap:8px"><span style="{SC};font-size:34px;color:{INK}">Capital</span>'
+          f'<div style="width:62px;height:84px;box-sizing:border-box;border:3px dashed #6B5B3E;border-radius:50%;display:flex;align-items:center;justify-content:center;'
+          f'font-family:\'IM Fell English\',serif;font-size:40px;color:{INK};background:#F2EAD3">1</div></div>', '−1&nbsp;₶', '#3E5E2A', '1<sup>er</sup> au capital')
+c3 = col_(SOUP, '+1&nbsp;₶', '#7A1F18', 'plus soupçonné')
+box(2330, 3850, 640, 248, f'border:3px solid {INK};border-radius:16px;background:#EDE2C6',
+    f'<div style="position:absolute;left:24px;top:12px;display:flex;align-items:center;gap:10px;{SC};font-size:38px;color:{INK}">{ARW}<span>Intérêts par case</span></div>'
+    f'<div style="position:absolute;left:14px;right:14px;top:62px;bottom:12px;display:flex;align-items:stretch;justify-content:space-around">{c1}{SEP}{c2}{SEP}{c3}</div>')
 open('board.html', 'w').write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>html,body{margin:0}'
                               '.r{position:relative;width:5600px;height:4133px;overflow:hidden}</style></head><body><div class="r">' + '\n'.join(H) + '</div></body></html>')
 print('ok', len(H))
