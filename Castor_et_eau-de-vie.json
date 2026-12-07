@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.64",
+  "SaveName": "Castor et eau-de-vie v3.65",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -12809,7 +12809,7 @@
       "HideWhenFaceDown": false,
       "CustomImage": {
         "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v56.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v64.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v65.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -12849,7 +12849,7 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v64.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v65.png",
         "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v56.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
@@ -25276,6 +25276,47 @@
         "WidthScale": 0.0,
         "CustomTile": {
           "Type": 3,
+          "Thickness": 0.05,
+          "Stackable": false,
+          "Stretch": false
+        }
+      }
+    },
+    {
+      "GUID": "a3e65c",
+      "Name": "Custom_Tile",
+      "Transform": {
+        "posX": 34.0,
+        "posY": 2.0,
+        "posZ": -2.8,
+        "rotX": 0,
+        "rotY": 180,
+        "rotZ": 0,
+        "scaleX": 1.75,
+        "scaleY": 1.0,
+        "scaleZ": 1.75
+      },
+      "Nickname": "Aide de jeu (mise en place)",
+      "Description": "",
+      "GMNotes": "{\"w\": 3.5, \"x\": 34.0, \"z\": -2.8, \"h\": 0.5, \"d\": 4.9}",
+      "ColorDiffuse": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
+      },
+      "Locked": true,
+      "Grid": false,
+      "Snap": false,
+      "Tooltip": true,
+      "Hands": false,
+      "HideWhenFaceDown": false,
+      "CustomImage": {
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_mep_carte.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_mep_carte.png",
+        "ImageScalar": 1.0,
+        "WidthScale": 0.0,
+        "CustomTile": {
+          "Type": 0,
           "Thickness": 0.05,
           "Stackable": false,
           "Stretch": false
