@@ -210,7 +210,7 @@
       },
       "Nickname": "Table du castor",
       "Description": "",
-      "GMNotes": "{\"w\": 59.558, \"x\": -2.96, \"z\": 6.721, \"h\": 0.1, \"lock\": true, \"d\": 43.961}",
+      "GMNotes": "{\"w\": 59.558, \"x\": -2.96, \"z\": 6.2743, \"h\": 0.1, \"lock\": true, \"d\": 44.855}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -12809,7 +12809,7 @@
       "HideWhenFaceDown": false,
       "CustomImage": {
         "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v56.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v63.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v64.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -12849,7 +12849,7 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v63.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v64.png",
         "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v56.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
