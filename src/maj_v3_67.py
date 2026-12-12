@@ -24,3 +24,4 @@ assert 'voy53_' not in s, 'reste voy53'
 assert '"Pilotes"' not in s and '"Forgerons"' not in s
 open(F, 'w', encoding='utf-8').write(s)
 print('ok')
+# Infobulles des jetons et sacs mises à jour à la main ensuite (Guide 2 ₶ + rapides sans jet ; Milicien 2 ₶ + réparation).
