@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Menu des actions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E6DAB6}
+.page{position:relative;width:1500px;background:#E6DAB6;color:#2A2418;font-family:'Alegreya Sans',sans-serif;font-size:20px;line-height:23px;padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px}
+.page::before{content:'';position:absolute;inset:8px;border:3px solid #2A2418;border-radius:22px;pointer-events:none}
+.top{background:#22332E;color:#F1E7C9;border-radius:12px 12px 0 0;text-align:center;padding:8px 20px}
+.top h1{font-family:'IM Fell English SC',serif;font-weight:400;font-size:44px;letter-spacing:7px}
+.sec{display:flex;align-items:center;gap:12px;font-family:'IM Fell English SC',serif;font-size:30px;color:#5A4A2A;margin-top:6px}
+.sec::after{content:'';flex:1;height:1.5px;background:#B7A675}
+.group{border:2px solid #34302A;border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:220px 1fr;border-top:2px solid #34302A}
+.row:first-child{border-top:0}
+.row:nth-child(odd) .cells,.row:nth-child(odd) .tab p{background:#FFFFFF}
+.row:nth-child(even) .cells,.row:nth-child(even) .tab p{background:#EADFC0}
+.tab{border-right:2px solid #34302A;display:flex;flex-direction:column}
+.tab .nm{display:flex;align-items:center;gap:8px;background:#22332E;color:#F1E7C9;padding:6px 12px;font-family:'IM Fell English SC',serif;font-size:26px;line-height:28px}
+.tab .nm img{height:28px;filter:invert(92%) sepia(12%) saturate(300%)}
+.tab p{flex:1;padding:8px 12px;font-size:19px;line-height:22px}
+.cells{display:flex;min-width:0}
+.cells.col{flex-direction:column}
+.c{padding:8px 12px;border-right:1.5px solid #B7A675;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.c:last-child{border-right:0}
+.w1{flex:1}.w15{flex:1.5}.w2{flex:2}.w3{flex:3}
+.c .k{font-family:'IM Fell English SC',serif;font-size:21px;color:#5A4A2A;line-height:22px}
+.sm{font-size:17.5px;line-height:20px}
+.i2{padding-left:48px;font-style:italic;color:#5A4A2A}
+.ics{display:flex;gap:8px;align-items:center}
+.ics img{height:36px;object-fit:contain}
+.ok{color:#3F5A22;font-weight:700}.ko{color:#8E2A1E;font-weight:700}.mid{color:#5A4A2A;font-weight:700}.fe{color:#8A6A2E}
+.gl{display:inline-flex;align-items:center;gap:4px;font-size:17px;font-style:italic;font-weight:400}
+.gd{height:26px;vertical-align:middle;border-radius:3px}
+.dg{display:flex;gap:12px}
+.dt{flex:1;min-width:0}
+.dh{display:flex;align-items:center;gap:6px;font-size:18px;line-height:20px;margin-bottom:4px;min-height:44px}
+.dh img{height:36px}
+table{border-collapse:collapse;width:100%}
+table.r th{font-weight:400;font-style:italic;font-size:17px;text-align:left;padding:0 6px;border-bottom:1.5px solid #34302A}
+table.r td{padding:2px 6px;font-size:19px}
+table.r td.v{width:52px;font-size:22px;font-weight:700}
+table.r tr.a td,table.res tr.a td{background:rgba(160,140,90,.16)}
+table.r i{font-size:16.5px}
+table.m td{padding:1px 4px;border-top:1px solid #D9CCA4;font-size:18.5px;line-height:21px;vertical-align:middle}
+table.m tr:first-child td{border-top:0}
+table.m td.i{width:44px;text-align:center}
+table.m td.i img{height:26px;max-width:40px;object-fit:contain;vertical-align:middle}
+table.m td.n{width:34px;text-align:right;font-weight:700}
+table.res td{padding:4px 6px;border-top:1px solid #D9CCA4;font-size:19px;line-height:22px;vertical-align:middle}
+table.res tr:first-child td{border-top:0}
+table.res td.v{white-space:nowrap;width:1%;font-weight:700}
+table.res td.kw{font-family:'IM Fell English SC',serif;font-size:22px;width:1%;white-space:nowrap;font-weight:400}
+.dice{display:inline-flex;gap:3px;vertical-align:middle}
+.die{vertical-align:middle}
+.sub{display:flex;align-items:center;gap:14px;border-top:1.5px solid #B7A675;background:rgba(160,140,90,.18);padding:7px 12px;font-size:19px;line-height:22px}
+.sub b.t{font-family:'IM Fell English SC',serif;font-weight:400;font-size:23px;white-space:nowrap}
+.sub img{height:18px}
+.badge{flex:0 0 130px;background:rgba(160,140,90,.18);text-align:center;font-size:17px;line-height:20px;align-items:center}
+.g{font-family:'IM Fell English SC',serif;font-weight:400;font-size:21px}
+.gd{height:36px}
+.dh{min-height:58px;align-items:flex-end}
+.dt{display:flex;flex-direction:column;justify-content:flex-end}
+table.r th .gl{margin-left:6px}table.r th .gd{height:30px}table.r th{white-space:nowrap;vertical-align:bottom}
+.no{display:inline-block;align-self:flex-start;background:#F2D2CB;color:#7A2418;border-left:4px solid #8E2A1E;padding:1px 8px;font-size:17.5px;line-height:21px;font-weight:700;border-radius:3px}
+.ics img{height:44px}
+.dh img{height:46px}
+.gd{height:48px}
+table.r th .gd{height:40px}
+table.m td.i{width:50px}
+table.m td.i img{height:32px;max-width:46px}
+table.res td.q{white-space:nowrap;width:1%;font-weight:700;text-align:right;padding-right:2px}
+.bot{display:flex;gap:16px;align-items:stretch}
+.mcol{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mcol .group{flex:1;display:flex;flex-direction:column}.mcol .row{flex:1}
+.gcol{width:330px;display:flex;flex-direction:column;gap:8px}
+.gg{flex:1;display:flex;flex-direction:column;background:#FFFFFF}
+.gh{background:#22332E;color:#F1E7C9;font-family:'IM Fell English SC',serif;font-size:21px;line-height:24px;padding:7px 12px}
+.gi{flex:1;display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1.5px solid #B7A675;font-size:18.5px;line-height:21px}
+.gi:nth-child(odd){background:#EADFC0}
+.gi img{width:44px;height:40px;object-fit:contain;flex:0 0 44px}
+.sub .ics img{height:22px}
+.gi img{width:56px;height:52px;flex:0 0 56px}
+.ics img[src*="canot_bleu"]{height:24px}
+/* v6 : police lisible */
+.top h1,.sec,.tab .nm,.c .k,table.res td.kw,.sub b.t,.g,.gh{font-family:'Alegreya Sans',sans-serif!important;font-weight:700!important;font-variant:normal}
+.top h1{font-size:40px;letter-spacing:2px}
+.sec{font-size:28px;color:#2A2418}
+.tab .nm{font-size:25px;line-height:28px;padding:8px 12px;flex:1;align-items:flex-start}
+.tab .nm img{height:30px}
+.tab{background:#22332E}
+.c .k{font-size:17px;letter-spacing:.5px;text-transform:uppercase;color:#6A5A3A}
+table.res td.kw{font-size:21px}
+.sub b.t{font-size:22px}
+.g{font-size:19px}
+.gh{font-size:19px}
+.dh{min-height:74px;align-items:center;gap:10px}
+.dh img{height:64px}
+.dn{font-size:24px}
+.gd{height:64px}
+.gl.big .gd{height:88px}
+.gl.big{font-size:24px;font-style:normal;font-weight:700;gap:6px}
+.ics img{height:52px}
+table.m td.i{width:56px}
+table.m td.i img{height:38px;max-width:52px}
+.gi img{width:62px;height:58px;flex:0 0 62px}
+.sub .ics img{height:26px}
+.gl{font-size:20px;font-style:normal;font-weight:700}
+
+.row:nth-child(odd){background:#FFFFFF}.row:nth-child(even){background:#EADFC0}
+.tab{background:transparent!important}.tab .nm{flex:0 0 auto!important}
+</style>
+</helmet>
+<div class="page" style="width: 1500px; min-height: 1375px">
+<div class="top"><h1>Menu des actions</h1></div>
+
+<div class="sec">En expédition</div>
+<div class="group">
+
+ <div class="row"><div class="tab"><div class="nm"><img src="/_blob/3758858efe7c318f6d33b8ee036047d0">Voyager</div></div>
+  <div class="cells">
+   <div class="c w1"><span class="k">où…</span><div>vers un lieu adjacent : portage ou zone de traite</div></div>
+   <div class="c w3"><span class="k">dangers…</span>
+    <div class="dg">
+     <div class="dt"><div class="dh"><img src="/_blob/e401d72f73d76b1cba7e4b43af446fb2"><b class="dn">Rapides</b><span class="gl"><img class="gd" src="/_blob/790173cee44afd08d71521c3e1857601"> sans jet</span></div>
+      <table class="r"><tr><th>1d6</th><th>résultat</th></tr><tr class="a"><td class="v">2-6</td><td><b>passe</b></td></tr><tr><td class="v">1</td><td><b>passe</b> <i>canot abîmé</i></td></tr></table></div>
+     <div class="dt"><div class="dh"><img src="/_blob/cda91354cf35433539e1f073c9ba1519" style="width:70px"><b class="dn">Raccourci</b><span class="gl"><img class="gd" src="/_blob/790173cee44afd08d71521c3e1857601"> +1</span></div>
+      <table class="r"><tr><th>1d6</th><th>résultat</th></tr><tr class="a"><td class="v">3-6</td><td><b>passe</b></td></tr><tr><td class="v">1-2</td><td><b>reste</b> <i>sur place</i></td></tr></table></div>
+     <div class="dt"><div class="dh"><img src="/_blob/b9b06d198316768ffd91f5af8a13baa1"><b class="dn">Frasil</b></div>
+      <table class="r"><tr><th>1d6</th><th>résultat</th></tr><tr class="a"><td class="v">2-6</td><td><b>passe</b></td></tr><tr><td class="v">1</td><td><b>reste</b> <i>canot abîmé</i></td></tr></table></div>
+    </div></div>
+  </div></div>
+
+ <div class="row"><div class="tab"><div class="nm"><img src="/_blob/1b52182130dc625bb74cd0c9f13b5e4a">Traverser</div></div>
+  <div class="cells">
+   <div class="c w1"><span class="k">où…</span><div>vers une zone de traite de même couleur</div></div>
+   <div class="c w2"><div class="ics"><table class="r" style="width:300px"><tr><th>1d6</th><th>résultat</th></tr><tr class="a"><td class="v">2-6</td><td><b>passe</b></td></tr><tr><td class="v">1</td><td><b>passe</b> <i>canot abîmé</i></td></tr></table><span class="gl big"><img class="gd" src="/_blob/790173cee44afd08d71521c3e1857601"> +1</span></div></div>
+  </div></div>
+
+ <div class="row"><div class="tab"><div class="nm"><img src="/_blob/81821ac9ff8514e4eddf4031e5aaf6b7">Troquer</div></div>
+  <div class="cells col">
+   <div class="cells">
+    <div class="c w1"><span class="k">où…</span><div class="ics"><img src="/_blob/83b102416b47d4cff21af8c7b08ac41a"><img src="/_blob/5ebf42a0555e7556ab42ab18dc3dbee8"><img src="/_blob/3d5407493e7dee06618a6e747fbe89db" style="height:46px"></div><div>dans une zone de traite avec un fort, une mission, ou dans un Pays, avec des tuiles de peaux</div><div class="no">Mission : coureurs des bois interdits</div></div>
+    <div class="c w15"><span class="k">comptez vos dés…</span>
+     <table class="m">
+      <tr><td class="i"></td><td>Base <i>(surenchérisseur : 1)</i></td><td class="n">2</td></tr>
+      <tr><td class="i"><img src="/_blob/0a89113d477dbab351627972e91b1e58"></td><td>Nation alliée</td><td class="n ok">+1</td></tr>
+      <tr><td class="i"><img src="/_blob/83b102416b47d4cff21af8c7b08ac41a"></td><td>Fort dans la zone</td><td class="n ok">+1</td></tr>
+      <tr><td class="i"><img src="/_blob/77bfa92cbcb5a017a4a37cfee138f807"></td><td>Interprète</td><td class="n ok">+1</td></tr>
+      <tr><td class="i"><img src="/_blob/666e83d5591a447dbf1ffaeb6822ea39"></td><td>par eau-de-vie offerte</td><td class="n ok">+1</td></tr>
+      <tr><td class="i"><img src="/_blob/5ebf42a0555e7556ab42ab18dc3dbee8"></td><td>Mission dans la zone</td><td class="n ko">−1</td></tr>
+      <tr><td class="i"><img src="/_blob/4e81cfed6b39e693a525b52d928352ee" style="width:34px"></td><td>par rival sans surenchère</td><td class="n ko">−1</td></tr>
+     </table><div class="sm i2">Jamais moins de 1 dé.</div></div>
+    <div class="c w2"><span class="k">lancez une fois, regardez le meilleur dé…</span>
+     <table class="res">
+      <tr class="a"><td class="v"><span class="dice"><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="6" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="12" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="18" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="18" r="2.1" fill="#F1E7C9"></circle></svg><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="6" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="18" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="18" r="2.1" fill="#F1E7C9"></circle></svg></span></td><td class="kw ok">Accord</td><td>1 charge contre 1 tuile, au choix</td></tr>
+      <tr><td class="v"><span class="dice"><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="6" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="12" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="18" r="2.1" fill="#F1E7C9"></circle></svg><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="6" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="18" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="18" r="2.1" fill="#F1E7C9"></circle></svg></span></td><td class="kw mid">Impasse</td><td>Pas d’échange</td></tr>
+      <tr class="a"><td class="v"><span class="dice"><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="12" cy="12" r="2.1" fill="#F1E7C9"></circle></svg><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="6" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="18" r="2.1" fill="#F1E7C9"></circle></svg></span></td><td class="kw ko">Affront</td><td>Impasse, la nation rompt l’alliance Si neutre : peaux à Albany</td></tr>
+     </table></div>
+    <div class="c w1"><span class="k">après…</span>
+     <div><span>Si un joueur a obtenu au moins un <span style="color: rgb(138, 106, 46)"><b>festin</b></span></span> <span class="dice"><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="6" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="18" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="18" r="2.1" fill="#F1E7C9"></circle></svg><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="6" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="6" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="12" r="2.1" fill="#F1E7C9"></circle><circle cx="6" cy="18" r="2.1" fill="#F1E7C9"></circle><circle cx="18" cy="18" r="2.1" fill="#F1E7C9"></circle></svg></span> <span>: la nation devient alliée. <br><br>Si déjà alliée, +1 tuile de castor gras à la zone avant l’échange.</span></div>
+     <div><span><b>Par eau-de-vie utilisée :</b> <br>- 1 dé, sur</span> <svg class="die" width="22" height="22" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="12" cy="12" r="2.1" fill="#F1E7C9"></circle></svg> <span>ravage +1</span></div>
+     <div><b>- </b>dans une <b>Mission :</b> +1 soupçon par eau-de-vie</div></div>
+   </div>
+   <div class="sub"><span class="ics"><img src="/_blob/99cc8465e43b7725202842461e23062d"><img src="/_blob/4e81cfed6b39e693a525b52d928352ee"></span><b class="t">Surenchérir</b><span>Un rival avec un canot debout dans la zone doit se prononcer : il couche son canot et lance ses dés avec le joueur actif.<br>Les joueurs ayant eu un accord prennent une tuile dans l’ordre décroissant des dés des joueurs, l’actif prioritaire si égalité.</span></div>
+  </div></div>
+
+ <div class="row"><div class="tab"><div class="nm"><img src="/_blob/0f1355c741d390fe0e9d59d2a1a47fea">Trafiquer</div></div>
+  <div class="cells">
+   <div class="c w1"><span class="k">où…</span><div>zone de traite non ravagée ou Pays</div><div class="no">Mission : interdit</div></div>
+   <div class="c w1"><span class="k">par essai…</span><div class="ics"><img src="/_blob/666e83d5591a447dbf1ffaeb6822ea39">1 eau-de-vie</div><div>1 dé, puis +1 dé à chaque nouvel essai</div></div>
+   <div class="c w2"><span class="k">résultats…</span><table class="res">
+     <tr class="a"><td class="q">aucun</td><td class="v"><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="12" cy="12" r="2.1" fill="#F1E7C9"></circle></svg></td><td class="kw ok">Accord</td><td>piochez autant de tuiles de castor sec que de dés lancés</td></tr>
+     <tr><td class="q">au moins un</td><td class="v"><svg class="die" width="24" height="24" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"></rect><circle cx="12" cy="12" r="2.1" fill="#F1E7C9"></circle></svg></td><td class="kw ko">Affront</td><td>fin et soupçon +1 par dé lancés, ravage +1 ; <br>si dés lancés &gt; voyageurs : expédition perdue</td></tr></table></div>
+  </div></div>
+</div>
+
+<div class="bot"><div class="mcol"><div class="sec">À Montréal</div>
+<div class="group">
+ <div class="row"><div class="tab"><div class="nm">Monter une expédition</div><p>Jusqu’à deux expéditions.</p></div>
+  <div class="cells">
+   <div class="c w1"><span class="k">avec…</span><div class="ics"><img src="/_blob/c7ad970e95b392c0081850520115bcf5" style="height:46px"><span>un congé, ou des coureurs des bois</span></div></div>
+   <div class="c w1"><span class="k">chargez…</span><div>canot, charges et voyageurs</div></div>
+   <div class="c w1"><span class="k">payez…</span><div>puis posez le canot sur un portage adjacent à Montréal</div></div>
+  </div></div>
+ <div class="row"><div class="tab"><div class="nm">Vendre des fourrures</div></div>
+  <div class="cells">
+   <div class="c w1"><span class="k">à la Ferme…</span><div class="ics"><img src="/_blob/75733d746f2fa2aecaac30e95a92e124"><span>lettre de change, payée à l’hiver au prix du castor (gras +2)&nbsp;</span></div></div>
+   <div class="c w15"><span class="k">à Albany…</span><div>Au prix du castor +1. Lancez 1 dé, +1 par membre du Parti de l’Intendant : un dé ≤ votre soupçon, les peaux sont confisquées</div></div>
+  </div></div>
+ <div class="row"><div class="tab"><div class="nm">Investir</div></div>
+  <div class="cells">
+   <div class="c w1"><div class="ics"><img src="/_blob/81398829abd1325a8257f532ce60b69c"><img src="/_blob/fd8df3fdfa75a7e784270e35b9c87d4e"><span>1 part de navire ou de distillerie : 1 ₶</span></div></div>
+   <div class="c w1"><div class="ics"><img src="/_blob/4e81cfed6b39e693a525b52d928352ee" style="height:22px"><span>moyen canot 2 ₶, grand canot 4 ₶</span></div></div>
+  </div></div>
+ <div class="row"><div class="tab"><div class="nm">Recruter</div></div>
+  <div class="cells">
+   <div class="c w1"><div class="ics"><img src="/_blob/c3ff881521922def95042fec364a9403" style="height:48px"><span>3, 2 ou 1 ₶ selon la case</span></div></div>
+  </div></div>
+</div>
+
+</div><div class="gcol"><div class="sec">Actions gratuites</div>
+<div class="group gg"><div class="gh">Une par tour, avant ou après votre action</div>
+ <div class="gi"><img src="/_blob/efab2d7e923ebfe05a439837d142c8f2"><div><b class="g">Jouer une carte</b><br>de votre main, selon sa condition</div></div>
+ <div class="gi"><img src="/_blob/8b7f46faef0f77bfb2c8281088c23047"><div><b class="g">Faire partir votre navire</b><br>de Québec avant octobre : 2 ₶ de faux fret par place vide</div></div>
+ <div class="gi"><img src="/_blob/30d487a2b1a2396a047400f6ba483690"><div><b class="g">Échanger entre joueurs</b><br>à prix négocié : 1 canot, ou jusqu’à 5 charges ou peaux</div></div>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":1375}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

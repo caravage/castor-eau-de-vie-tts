@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.65",
+  "SaveName": "Castor et eau-de-vie v3.66",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -12785,7 +12785,7 @@
       "Transform": {
         "posX": -7.875,
         "posY": 2.0,
-        "posZ": 35.395,
+        "posZ": 36.4532,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -12795,7 +12795,7 @@
       },
       "Nickname": "Aide de jeu (recto)",
       "Description": "",
-      "GMNotes": "{\"w\": 15.05, \"x\": -7.875, \"z\": 35.395, \"h\": 0.5, \"d\": 11.7296}",
+      "GMNotes": "{\"w\": 15.05, \"x\": -7.875, \"z\": 36.4532, \"h\": 0.5, \"d\": 13.846}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -12808,8 +12808,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v56.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v65.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v66.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v66.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -12849,8 +12849,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v65.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v56.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v66.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v66.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
