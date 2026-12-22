@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.68",
+  "SaveName": "Castor et eau-de-vie v3.69",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -40,13 +40,13 @@
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
-        "scaleX": 37.343,
+        "scaleX": 47.34313389569526,
         "scaleY": 1.0,
         "scaleZ": 43.887
       },
       "Nickname": "Tapis de jeu",
       "Description": "",
-      "GMNotes": "{\"w\": 74.685, \"x\": 2.843, \"z\": 1.297, \"h\": -0.2, \"lock\": true, \"d\": 81.795}",
+      "GMNotes": "{\"w\": 94.685, \"x\": 2.843, \"z\": 1.297, \"h\": -0.2, \"lock\": true, \"d\": 81.795}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
