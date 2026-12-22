@@ -71,7 +71,7 @@ LIV = '<div style="font-size:40px;line-height:1;color:#E0D3B2;font-family:\'IM F
 H.append(parti(cL0, cL1, 'Parti du Gouverneur', CH_C, 'l’Épée · le gouverneur', 'Pioche 1 congé de plus et choisit en premier.',
                'Pour 1 ₶, ajoute un officier à son expédition.', '1 congé de plus est émis.', 'Milices', CUBE, '2 ₶ : ajoute une milice dans un fort.'))
 H.append(parti(cR0, cR1, 'Parti de l’Intendant', PA_C, 'la Robe · l’intendant', 'Attribue le budget de la colonie.',
-               'Pour 1 ₶, ajoute un missionnaire à son expédition.', '+1 dé de vérification de la contrebande à Albany.', 'Caisse de la colonie', LIV, ''))
+               'Pour 1 ₶, ajoute un missionnaire à son expédition.', '+1 dé de vérification de la contrebande à Orange.', 'Caisse de la colonie', LIV, ''))
 # ---- rangée 3 : Montréal | Congés
 my = qy + qh + G; mh = Y1 - P - my
 GRAV = '<img src="img/gravure_montreal.png" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0.2;filter:grayscale(1) sepia(0.35)">'

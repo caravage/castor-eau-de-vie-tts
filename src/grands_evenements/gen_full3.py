@@ -64,7 +64,7 @@ L = lambda t: f"<b>{t}</b>"
 ICONES = {
  'incendie': f"Chaque joueur {de(0)} · {de(0)} en plus = 2 {ic('part_lt',26)} · garde le meilleur<br>Le plus bas : − crédit = {de(0)}<br><span style='font-size:.82em'>Égalité : tous perdent</span>",
  'lachine': f"{fi(34)} +3<br>{ic('evt_raid',46)} {FLECHE} rivière des Outaouais",
- 'guerre': (f"{L('1re pioche')} &nbsp;{fi()} +2 &nbsp; {ic('ravage')} +1 &nbsp; {ic('fort_uk')} Albany, pris : −2 {pv()}<br>"
+ 'guerre': (f"{L('1re pioche')} &nbsp;{fi()} +2 &nbsp; {ic('ravage')} +1 &nbsp; {ic('fort_uk')} Orange, pris : −2 {pv()}<br>"
             f"{L('Course')} &nbsp;{ic('navire')} {de(1)} coulé, au chantier · {de(2)}{de(3)} rien · {de(4)}{de(5)}{de(6)} +4 {ic('part_lt',26)}<br>"
             f"{L('2e pioche')} &nbsp;{ic('navire')} traverse : {de(1)}{de(2)} coulé, au chantier<br><span style='font-size:.8em;font-style:italic'>Après la 1re pioche, la carte est remélangée dans le paquet.</span>"),
  'ordonnance': f"{ic('conge_back',46)} <span style='font-size:1.6em;color:#7E2A20;vertical-align:middle'>✕</span><br>{ic('fort_fr',34)} 1 par région, les autres fermés",
@@ -77,7 +77,7 @@ CARTES = [
  dict(id='lachine', f=gauche, img='lachine.jpg', pos='50% 26%', zoom=1.3, w=340, fs=23, ty=150, titre="Massacre de Lachine",
       fx="La Force iroquoise augmente de 3. Un raid frappe immédiatement la rivière des Outaouais."),
  dict(id='guerre', f=haut, img='guerre.jpg', pos='42% 28%', zoom=1.1, h=214, fs=16.2, titre="Guerre avec l'Angleterre",
-      fx="<b>1re pioche</b> · La Force iroquoise augmente de 2 et le Ravage de 1. Un joueur pris lors d'une vente à Albany perd 2 VP. Au lieu de traverser, un navire peut partir en course pendant 2 mois : à son retour, il lance 1 dé ; sur 1, il est coulé et remis au chantier ; sur 2 ou 3, rien ne se passe ; sur 4 à 6, il rapporte 4 ₶. La carte est ensuite remélangée dans le paquet.<br><b>2e pioche et +</b> · Chaque navire qui traverse lance 1 dé ; sur 1 ou 2, il est coulé et remis au chantier."),
+      fx="<b>1re pioche</b> · La Force iroquoise augmente de 2 et le Ravage de 1. Un joueur pris lors d'une vente à Orange perd 2 VP. Au lieu de traverser, un navire peut partir en course pendant 2 mois : à son retour, il lance 1 dé ; sur 1, il est coulé et remis au chantier ; sur 2 ou 3, rien ne se passe ; sur 4 à 6, il rapporte 4 ₶. La carte est ensuite remélangée dans le paquet.<br><b>2e pioche et +</b> · Chaque navire qui traverse lance 1 dé ; sur 1 ou 2, il est coulé et remis au chantier."),
  dict(id='ordonnance', f=gauche, img='ordonnance_lisse.jpg', pos='50% 34%', zoom=1.25, w=320, ty=120, fs=21, titre="Ordonnance royale",
       fx="Cette année, aucun congé n'est émis. Dans chaque région, un seul fort reste ouvert, au choix du chef du Parti du Gouverneur ; les autres sont fermés."),
  dict(id='paix', f=haut, img='paix', h=270, fs=25, titre="Grande Paix de Montréal", fx="La Force iroquoise retombe à 0."),

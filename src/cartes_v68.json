@@ -86,7 +86,7 @@
   },
   {
    "title": "Martin de Lino, interprète des Anglais",
-   "fx": "À Albany, un seul dé de vérification est lancé contre vous au maximum. Sans effet pendant les guerres avec l'Angleterre.",
+   "fx": "À Orange, un seul dé de vérification est lancé contre vous au maximum. Sans effet pendant les guerres avec l'Angleterre.",
    "raid": "Oniare",
    "prix": "▲"
   },
@@ -160,8 +160,8 @@
   },
   {
    "cat": "Société de traite · Recrue",
-   "title": "Robert Sanders, maire d’Albany",
-   "fx": "À Albany, 1 dé de vérification de moins contre vous. La carte est défaussée en cas de guerre contre l'Angleterre.",
+   "title": "Robert Sanders, maire d’Orange",
+   "fx": "À Orange, 1 dé de vérification de moins contre vous. La carte est défaussée en cas de guerre contre l'Angleterre.",
    "raid": "Tortue",
    "prix": "▼"
   },
@@ -203,7 +203,7 @@
   {
    "cat": "Société de traite · Recrue",
    "title": "Pierre Bisaillon, coureur de bois",
-   "fx": "Vos coureurs des bois peuvent vendre à Albany depuis les Lacs d’en bas, sans rentrer à Montréal.",
+   "fx": "Vos coureurs des bois peuvent vendre à Orange depuis les Lacs d’en bas, sans rentrer à Montréal.",
    "raid": "Saint-Laurent",
    "prix": "▼"
   },
@@ -217,7 +217,7 @@
   {
    "cat": "Société de traite · Recrue",
    "title": "Passeurs de Kahnawake",
-   "fx": "Si vous êtes pris à une vente à Albany, défaussez cette carte au lieu de perdre vos peaux.",
+   "fx": "Si vous êtes pris à une vente à Orange, défaussez cette carte au lieu de perdre vos peaux.",
    "raid": "Tortue",
    "prix": "▼"
   },

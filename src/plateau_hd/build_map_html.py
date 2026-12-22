@@ -240,11 +240,11 @@ def polices(h):
                   "font-family: 'IM Fell English', serif; font-size: 27px; line-height: 1.2; color: #2a2418; font-style: italic; letter-spacing: 0.08em; font-weight: 400")
     h = _re.sub(r"font-size: ([0-9.]+)px; line-height: 1.2; color: #2F5961; font-style: italic",
                 lambda m: f"font-family: 'IM Fell English', serif; font-size: {float(m.group(1)) * 1.12:.1f}px; line-height: 1.2; color: #2F5961; font-style: italic", h)
-    # v3.53 : « Bas du fleuve » comme les autres passages, « Albany » en IM Fell petites capitales, « Baie d'Hudson » au corps des lacs
+    # v3.53 : « Bas du fleuve » comme les autres passages, « Orange » en IM Fell petites capitales, « Baie d'Hudson » au corps des lacs
     h = h.replace('font-size: 16.4px; line-height: 1.15; color: #2A2418; padding: 7.6px">Bas du fleuve',
                   "font-family: 'IM Fell English', serif; font-style: italic; font-size: 19px; line-height: 1.15; color: #2A2418; padding: 7.6px\">Bas du fleuve")
     h = h.replace("font-size: 24px; letter-spacing: 0.08em; font-variant: small-caps; color: #7A2A1D",
-                  "font-family: 'IM Fell English SC', serif; font-size: 28px; letter-spacing: 0.06em; color: #7A2A1D")
+                  "font-family: 'IM Fell English SC', serif; font-size: 27px; letter-spacing: 0.02em; color: #7A2A1D")
     h = _re.sub(r"font-size: [0-9.]+px; (line-height: 1.2; color: #2F5961; font-style: italic\">Baie d’Hudson)", r"font-size: 26px; \1", h)
     return h
 # ---- pages

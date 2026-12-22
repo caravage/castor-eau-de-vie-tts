@@ -6,7 +6,7 @@ K = '#5A2A4A'
 MAN = [('Canotée de trop', 'Pendant votre action « Monter une expédition ».', 'Ajoutez un canot de plus à une expédition.'),
  ('Faussaire', 'Après qu’un joueur a choisi un congé et qu’il en reste encore au moins un autre disponible.', 'Prenez à sa place le congé qu’il vient de choisir ; il pioche 1 congé de plus et choisit parmi ceux qui restent. +1 soupçon.'),
  ('Eau-de-vie coupée', 'Pendant l’action Troquer ou Trafiquer d’un rival.', 'Son eau-de-vie est coupée : −1 à chacun de ses dés pour cette action.'),
- ('Société secrète', 'Pendant votre action « Vendre des fourrures ».', 'Vendez à Albany : aucun dé de vérification n’est lancé contre vous.'),
+ ('Société secrète', 'Pendant votre action « Vendre des fourrures ».', 'Vendez à Orange : aucun dé de vérification n’est lancé contre vous.'),
  ('Rafler la traite', 'Au moment où un joueur annonce un troc dans votre zone.', 'Troquez à sa place (hors de votre tour).'),
  ('Détroussement', 'À tout moment.', 'Une expédition adverse dans votre zone perd 2 charges ; vous en gardez 1. +1 soupçon.'),
  ('Commandant complaisant', 'Quand une expédition arrive dans une zone de traite.', 'Dans une zone avec un fort où vous avez une expédition, prenez 1 tuile visible.'),
