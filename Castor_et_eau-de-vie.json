@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.75",
+  "SaveName": "Castor et eau-de-vie v3.76",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -10296,7 +10296,7 @@
             "scaleZ": 1.0
           },
           "Nickname": "Occasion",
-          "Description": "Lancez le dé des régions : chaque joueur défausse les cartes de sa Société de traite au symbole sorti (lac Supérieur : rapides). Plus de cartes à la phase de prestige de l’hiver. À l’hiver, toute la défausse retourne dans le sac.",
+          "Description": "À l’hiver, chaque parti piochera autant de cartes Prestige que de forts + missions. Lancez le dé des régions : chaque joueur défausse les cartes de sa Société de traite au symbole sorti (lac Supérieur : rapides). À l’hiver, remélangez tous les événements du mois.",
           "GMNotes": "{\"w\": 2.0, \"d\": 2.0}",
           "ColorDiffuse": {
             "r": 1.0,
@@ -12884,8 +12884,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v75.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v75.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v76.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v76.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -25238,8 +25238,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v75.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v75.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v76.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v76.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
