@@ -32,15 +32,26 @@ for i, r in enumerate(['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']):
     box(1352 + i * 123.4, 60, 106, 103, f'background:{PAR};border:3px solid #C0B081;border-radius:14px',
         f'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;{SANS};font-weight:700;font-size:42px;color:{INK}">{r}</div>')
 HATCH = 'background:repeating-linear-gradient(45deg,#D2DFE9 0 16px,#A8BCD2 16px 19px,#D2DFE9 19px 29px,#F5F8FA 29px 32px)'
-MONTHS = [('Printemps', ['Départ de', 'La Rochelle'], None, 'background:#E3EBD6;border:4px solid #88A275'),
-          ('Avril', ['Congés sur 3+'], None, HATCH + ';border:5px solid #5D8E98'),
-          ('Mai', ['Congés sur 2+'], None, ''), ('Juin', ['Congés'], None, ''), ('Juillet', [], ['Rivière'], ''),
-          ('Août', [], None, ''), ('Septembre', [], None, ''), ('Octobre', [], ['Départ des', 'vaisseaux'], ''),
+MONTHS = [('Printemps', [], None, 'background:#E3EBD6;border:4px solid #88A275'),
+          ('Avril', [], None, HATCH + ';border:5px solid #5D8E98'),
+          ('Mai', [], None, ''), ('Juin', [], None, ''), ('Juillet', [], None, ''),
+          ('Août', [], None, ''), ('Septembre', [], None, ''), ('Octobre', [], None, ''),
           ('Novembre', [], None, HATCH + ';border:5px solid #5D8E98'), ('Hiver', [], None, 'background:#22332F;border:none')]
+# v3.71 : filigranes (navire, congés, rivière) et dé des congés à la place des textes
+def fil(n, x0, y0, w0, h0, o, f=''):
+    return f'<img src="img/{n}.png" alt="" style="position:absolute;left:{x0}px;top:{y0}px;width:{w0}px;height:{h0}px;object-fit:contain;opacity:{o};{f}">'
+def de(n, x0, y0, t=60):
+    P = {2: ((6, 6), (18, 18)), 3: ((6, 6), (12, 12), (18, 18))}[n]
+    return (f'<svg style="position:absolute;left:{x0}px;top:{y0}px" width="{t}" height="{t}" viewBox="0 0 24 24"><rect x="0.5" y="0.5" width="23" height="23" rx="4.5" fill="#1E1A14"/>'
+            + ''.join(f'<circle cx="{a}" cy="{b}" r="2.5" fill="#F1E7C9"/>' for a, b in P) + '</svg>'
+            f'<div style="position:absolute;left:{x0 + t + 4}px;top:{y0 + t / 2 - 32}px;{SANS};font-weight:800;font-size:56px;line-height:60px;color:#1E1A14">+</div>')
+GRIS = 'filter:grayscale(1) sepia(0.25)'
+FIL = {'Printemps': fil('navire_gravure', 42, 62, 376, 336, 0.32), 'Juillet': fil('riviere_gravure', 8, 210, 440, 194, 0.42), 'Octobre': fil('navire_gravure', 8, 208, 440, 198, 0.42, 'transform:scaleX(-1)'),
+       'Avril': '<div style="position:absolute;left:196px;top:6px;width:184px;height:192px;background:radial-gradient(closest-side,#EDF2F4 0 74%,rgba(237,242,244,0) 100%)"></div>' + fil('embleme_conges', 206, 8, 164, 188, 0.34, GRIS) + de(3, 366, 16, 50), 'Mai': fil('embleme_conges', 206, 8, 164, 188, 0.26, GRIS) + de(2, 366, 16, 50), 'Juin': fil('embleme_conges', 206, 8, 164, 188, 0.26, GRIS)}
 for i, (nm, sub, low, st) in enumerate(MONTHS):
     x = 731 + 482.6 * i; w = 464
     base = f'background:{PAR};border:4px solid {EDGE};border-radius:22px;' + st
-    inner = ''
+    inner = FIL.get(nm, '')
     col = '#EFE6D0' if nm == 'Hiver' else INK
     halo = 'text-shadow:0 0 6px #D2DFE9,0 0 3px #D2DFE9;' if 'repeating' in st else ''
     inner += f'<div style="position:absolute;left:34px;top:44px;{SC};font-size:66px;line-height:1;color:{col};{halo}">{nm}</div>'
@@ -67,6 +78,11 @@ def track(x0, x1, title, cxs, labels, special):
     box(x0, 622, w, 276, 'background:#F3EFE2;border:3px solid #968C78;border-radius:18px', inner)
 track(1700, 2638, 'Ravages', [1833 + 108.7 * i for i in range(7)], [str(i) for i in range(7)],
       {})   # v3.53 : plus de cases cerclées de couleur
+for lab in (2, 4):   # v3.71 : à 2 et à 4, une tuile rouge (Épidémie ou Lac épuisé) entre dans le sac
+    box(1833 + 108.7 * lab - 31, 785 - 31, 62, 62, 'opacity:0.34;border:4px solid #8E2F25;border-radius:10px;overflow:hidden',
+        f'<div style="position:absolute;left:0;right:0;top:0;height:13px;background:#8E2F25"></div><div style="position:absolute;left:0;right:0;top:13px;text-align:center;{SANS};font-weight:800;font-size:36px;line-height:40px;color:#8E2F25">+1</div>')
+for x0 in (2666, 2892):   # les 2 tuiles rouges (Épidémie, Lac épuisé), face cachée
+    H.append(f'<svg style="position:absolute;left:{x0}px;top:657px;width:206px;height:206px;overflow:visible"><rect x="1.5" y="1.5" width="203" height="203" rx="24" fill="#EFE6CC" stroke="#8E2F25" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="16 10"/></svg>')
 track(3560, 4578, 'Prix du castor', [3694 + 108.6 * i for i in range(8)], [str(i) for i in range(1, 9)], {})
 # ---------- Livres / Crédit
 text(753, 3726, 'Livres (₶)', f'{SC};font-size:58px;color:{INK}')
