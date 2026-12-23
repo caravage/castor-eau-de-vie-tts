@@ -81,8 +81,6 @@ track(1700, 2638, 'Ravages', [1833 + 108.7 * i for i in range(7)], [str(i) for i
 for lab in (2, 4):   # v3.71 : à 2 et à 4, une tuile rouge (Épidémie ou Lac épuisé) entre dans le sac
     box(1833 + 108.7 * lab - 31, 785 - 31, 62, 62, 'opacity:0.34;border:4px solid #8E2F25;border-radius:10px;overflow:hidden',
         f'<div style="position:absolute;left:0;right:0;top:0;height:13px;background:#8E2F25"></div><div style="position:absolute;left:0;right:0;top:13px;text-align:center;{SANS};font-weight:800;font-size:36px;line-height:40px;color:#8E2F25">+1</div>')
-for x0 in (2666, 2892):   # les 2 tuiles rouges (Épidémie, Lac épuisé), face cachée
-    H.append(f'<svg style="position:absolute;left:{x0}px;top:657px;width:206px;height:206px;overflow:visible"><rect x="1.5" y="1.5" width="203" height="203" rx="24" fill="#EFE6CC" stroke="#8E2F25" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="16 10"/></svg>')
 track(3560, 4578, 'Prix du castor', [3694 + 108.6 * i for i in range(8)], [str(i) for i in range(1, 9)], {})
 # ---------- Livres / Crédit
 text(753, 3726, 'Livres (₶)', f'{SC};font-size:58px;color:{INK}')

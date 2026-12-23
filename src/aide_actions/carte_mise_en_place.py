@@ -7,7 +7,7 @@ STEPS = [('Associé', 'Piochez 3 Associés de départ ; gardez-en 1, face visibl
          ('Ordre du tour', 'Pions sur les ovales de Montréal, du plus fort capital circulant au plus faible (égalité : le moins de&nbsp;₶ devant).'),
          ('Achat express', 'Chacun peut prendre du crédit pour acheter des charges (marchandise 1&nbsp;₶, baril 1&nbsp;₶), livrées à Québec. Le reste est perdu.'),
          ('Raid iroquois', '1 tuile du sac Raids iroquois, au hasard et sans la regarder, dans le sac Événements du mois.'),
-         ('Ravage', 'Mélangez les tuiles Épidémie et Lac épuisé ; posez-les, face cachée, à droite de la piste Ravages.'),
+         ('Ravage', 'Mettez les tuiles Épidémie et Lac épuisé dans le petit sac, à droite de la piste Ravages.'),
          ('Enchère des partis', 'Misez des&nbsp;₶ en main fermée (caisse de la colonie) et annoncez votre parti. Pions par mise décroissante, case 1 en tête ; égalité : ordre du tour.')]
 CSS2 = CSS + """.t{font-size:38px;padding-top:14px}.rule{margin:8px 26px 4px}.st2{display:flex;gap:12px;padding:3px 22px 3px 20px}.st2 i{flex:none;width:30px;height:30px;border-radius:50%;background:#22332E;color:#F6EFDC;font-style:normal;font-weight:700;font-size:18px;line-height:30px;text-align:center;margin-top:3px}
 .st2 b{display:block;font-family:SC;font-weight:400;font-size:23px;line-height:1.05}.st2 p{font-size:17.6px;line-height:1.16}"""
@@ -15,7 +15,7 @@ body = (f"<div class='c'><div class='in' style='--k:{K}'><div class='band'>Aide 
         + ''.join(f"<div class='st2'><i>{n}</i><div><b>{t}</b><p>{x}</p></div></div>" for n, (t, x) in enumerate(STEPS, 1)) + "</div></div>")
 p = '/tmp/carte_mep.html'
 open(p, 'w').write(f"<!doctype html><meta charset=utf-8><style>{CSS2}</style><body style='width:{CW}px;height:{CH}px'>{body}</body>")
-out = os.path.abspath('img/v18/aide_mep_carte_v71.png')
+out = os.path.abspath('img/v18/aide_mep_carte_v73.png')
 subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--allow-file-access-from-files', f'--window-size={CW},{CH}',
                 '--force-device-scale-factor=2', '--virtual-time-budget=3000', f'--screenshot={out}', 'file://' + p], capture_output=True)
 print(out)
