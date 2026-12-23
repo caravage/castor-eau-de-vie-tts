@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.73",
+  "SaveName": "Castor et eau-de-vie v3.74",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -12849,12 +12849,12 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v72.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v72.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v74.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_a_v74.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
-          "Type": 3,
+          "Type": 0,
           "Thickness": 0.05,
           "Stackable": false,
           "Stretch": false
@@ -12867,7 +12867,7 @@
       "Transform": {
         "posX": 7.875,
         "posY": 2.0,
-        "posZ": 35.395,
+        "posZ": 37.0552,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -12877,7 +12877,7 @@
       },
       "Nickname": "Aide de jeu (verso)",
       "Description": "",
-      "GMNotes": "{\"w\": 15.05, \"x\": 7.875, \"z\": 35.395, \"h\": 0.5, \"d\": 11.7296}",
+      "GMNotes": "{\"w\": 15.05, \"x\": 7.875, \"z\": 37.0552, \"h\": 0.5, \"d\": 15.05}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -12890,12 +12890,12 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v71.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v71.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v74.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_b_v74.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
-          "Type": 3,
+          "Type": 0,
           "Thickness": 0.05,
           "Stackable": false,
           "Stretch": false
@@ -25206,7 +25206,7 @@
       "Transform": {
         "posX": -23.35,
         "posY": 2.0,
-        "posZ": 36.32,
+        "posZ": 37.0552,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -25216,7 +25216,7 @@
       },
       "Nickname": "Aide de jeu (Événements du mois)",
       "Description": "",
-      "GMNotes": "{\"w\": 15.05, \"x\": -23.35, \"z\": 36.32, \"h\": 0.5, \"d\": 9.989}",
+      "GMNotes": "{\"w\": 15.05, \"x\": -23.35, \"z\": 37.0552, \"h\": 0.5, \"d\": 15.05}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -25229,12 +25229,12 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v71.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v71.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v74.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/aide_evt_v74.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
-          "Type": 3,
+          "Type": 0,
           "Thickness": 0.05,
           "Stackable": false,
           "Stretch": false
