@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.74",
+  "SaveName": "Castor et eau-de-vie v3.75",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -12422,7 +12422,7 @@
       "ContainedObjects": [
         {
           "GUID": "78c0f2",
-          "Name": "Custom_Tile",
+          "Name": "Custom_Model",
           "Transform": {
             "posX": 0,
             "posY": 2.0,
@@ -12436,11 +12436,11 @@
           },
           "Nickname": "Fort français",
           "Description": "",
-          "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"face\": \"up\"}",
+          "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"face\": \"up\", \"y3\": true}",
           "ColorDiffuse": {
-            "r": 0.9490196078431372,
-            "g": 0.9176470588235294,
-            "b": 0.8274509803921568
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
           },
           "Locked": false,
           "Grid": false,
@@ -12448,17 +12448,15 @@
           "Tooltip": true,
           "Hands": false,
           "HideWhenFaceDown": false,
-          "CustomImage": {
-            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_hex.png?v41",
-            "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_hex.png?v41",
-            "ImageScalar": 1.0,
-            "WidthScale": 0.0,
-            "CustomTile": {
-              "Type": 1,
-              "Thickness": 0.1,
-              "Stackable": false,
-              "Stretch": false
-            }
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_fort_fr.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 3,
+            "TypeIndex": 0,
+            "CastShadows": true
           }
         }
       ],
@@ -12508,7 +12506,7 @@
       "ContainedObjects": [
         {
           "GUID": "5e3ee1",
-          "Name": "Custom_Tile",
+          "Name": "Custom_Model",
           "Transform": {
             "posX": 0,
             "posY": 2.0,
@@ -12522,11 +12520,11 @@
           },
           "Nickname": "Fort anglais",
           "Description": "",
-          "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"face\": \"up\"}",
+          "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"face\": \"up\", \"y3\": true}",
           "ColorDiffuse": {
-            "r": 0.9490196078431372,
-            "g": 0.9176470588235294,
-            "b": 0.8274509803921568
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
           },
           "Locked": false,
           "Grid": false,
@@ -12534,17 +12532,15 @@
           "Tooltip": true,
           "Hands": false,
           "HideWhenFaceDown": false,
-          "CustomImage": {
-            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_uk_hex.png?v41",
-            "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_uk_hex.png?v41",
-            "ImageScalar": 1.0,
-            "WidthScale": 0.0,
-            "CustomTile": {
-              "Type": 1,
-              "Thickness": 0.1,
-              "Stackable": false,
-              "Stretch": false
-            }
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_fort_uk.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 3,
+            "TypeIndex": 0,
+            "CastShadows": true
           }
         }
       ],
@@ -12594,7 +12590,7 @@
       "ContainedObjects": [
         {
           "GUID": "7904c8",
-          "Name": "Custom_Tile",
+          "Name": "Custom_Model",
           "Transform": {
             "posX": 0,
             "posY": 2.0,
@@ -12608,11 +12604,11 @@
           },
           "Nickname": "Mission",
           "Description": "",
-          "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"face\": \"up\"}",
+          "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"face\": \"up\", \"y3\": true}",
           "ColorDiffuse": {
-            "r": 0.11764705882352941,
-            "g": 0.10196078431372549,
-            "b": 0.0784313725490196
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0
           },
           "Locked": false,
           "Grid": false,
@@ -12620,17 +12616,15 @@
           "Tooltip": true,
           "Hands": false,
           "HideWhenFaceDown": false,
-          "CustomImage": {
-            "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-            "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-            "ImageScalar": 1.0,
-            "WidthScale": 0.0,
-            "CustomTile": {
-              "Type": 1,
-              "Thickness": 0.1,
-              "Stackable": false,
-              "Stretch": false
-            }
+          "CustomMesh": {
+            "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+            "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_mission.png",
+            "NormalURL": "",
+            "ColliderURL": "",
+            "Convex": true,
+            "MaterialIndex": 3,
+            "TypeIndex": 0,
+            "CastShadows": true
           }
         }
       ],
@@ -18444,7 +18438,7 @@
     },
     {
       "GUID": "a80db5",
-      "Name": "Custom_Tile",
+      "Name": "Custom_Model",
       "Transform": {
         "posX": -10.016,
         "posY": 2.0,
@@ -18458,11 +18452,11 @@
       },
       "Nickname": "Fort français",
       "Description": "Mise en place : Michilimackinac.",
-      "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"x\": -10.016, \"z\": 0.921, \"h\": 0.4}",
+      "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"x\": -10.016, \"z\": 0.921, \"h\": 0.4, \"y3\": true}",
       "ColorDiffuse": {
-        "r": 0.9490196078431372,
-        "g": 0.9176470588235294,
-        "b": 0.8274509803921568
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
       },
       "Locked": false,
       "Grid": false,
@@ -18470,22 +18464,20 @@
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
-      "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_hex.png?v41",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_hex.png?v41",
-        "ImageScalar": 1.0,
-        "WidthScale": 0.0,
-        "CustomTile": {
-          "Type": 1,
-          "Thickness": 0.1,
-          "Stackable": false,
-          "Stretch": false
-        }
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_fort_fr.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 3,
+        "TypeIndex": 0,
+        "CastShadows": true
       }
     },
     {
       "GUID": "95d715",
-      "Name": "Custom_Tile",
+      "Name": "Custom_Model",
       "Transform": {
         "posX": -8.976,
         "posY": 2.0,
@@ -18499,11 +18491,11 @@
       },
       "Nickname": "Mission",
       "Description": "Mise en place : Michilimackinac.",
-      "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"x\": -8.976, \"z\": 0.921, \"h\": 0.4}",
+      "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"x\": -8.976, \"z\": 0.921, \"h\": 0.4, \"y3\": true}",
       "ColorDiffuse": {
-        "r": 0.11764705882352941,
-        "g": 0.10196078431372549,
-        "b": 0.0784313725490196
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
       },
       "Locked": false,
       "Grid": false,
@@ -18511,22 +18503,20 @@
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
-      "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-        "ImageScalar": 1.0,
-        "WidthScale": 0.0,
-        "CustomTile": {
-          "Type": 1,
-          "Thickness": 0.1,
-          "Stackable": false,
-          "Stretch": false
-        }
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_mission.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 3,
+        "TypeIndex": 0,
+        "CastShadows": true
       }
     },
     {
       "GUID": "56dd72",
-      "Name": "Custom_Tile",
+      "Name": "Custom_Model",
       "Transform": {
         "posX": 9.784,
         "posY": 2.0,
@@ -18540,11 +18530,11 @@
       },
       "Nickname": "Fort français",
       "Description": "Mise en place : Fort Frontenac.",
-      "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"x\": 9.784, \"z\": -3.606, \"h\": 0.4}",
+      "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"x\": 9.784, \"z\": -3.606, \"h\": 0.4, \"y3\": true}",
       "ColorDiffuse": {
-        "r": 0.9490196078431372,
-        "g": 0.9176470588235294,
-        "b": 0.8274509803921568
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
       },
       "Locked": false,
       "Grid": false,
@@ -18552,22 +18542,20 @@
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
-      "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_hex.png?v41",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/fort_hex.png?v41",
-        "ImageScalar": 1.0,
-        "WidthScale": 0.0,
-        "CustomTile": {
-          "Type": 1,
-          "Thickness": 0.1,
-          "Stackable": false,
-          "Stretch": false
-        }
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_fort_fr.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 3,
+        "TypeIndex": 0,
+        "CastShadows": true
       }
     },
     {
       "GUID": "39654f",
-      "Name": "Custom_Tile",
+      "Name": "Custom_Model",
       "Transform": {
         "posX": -17.345,
         "posY": 2.0,
@@ -18581,11 +18569,11 @@
       },
       "Nickname": "Mission",
       "Description": "Mise en place : Baie des Puants.",
-      "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"x\": -17.345, \"z\": 0.94, \"h\": 0.4}",
+      "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"x\": -17.345, \"z\": 0.94, \"h\": 0.4, \"y3\": true}",
       "ColorDiffuse": {
-        "r": 0.11764705882352941,
-        "g": 0.10196078431372549,
-        "b": 0.0784313725490196
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
       },
       "Locked": false,
       "Grid": false,
@@ -18593,22 +18581,20 @@
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
-      "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-        "ImageScalar": 1.0,
-        "WidthScale": 0.0,
-        "CustomTile": {
-          "Type": 1,
-          "Thickness": 0.1,
-          "Stackable": false,
-          "Stretch": false
-        }
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_mission.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 3,
+        "TypeIndex": 0,
+        "CastShadows": true
       }
     },
     {
       "GUID": "96e0c1",
-      "Name": "Custom_Tile",
+      "Name": "Custom_Model",
       "Transform": {
         "posX": -23.71,
         "posY": 2.0,
@@ -18622,11 +18608,11 @@
       },
       "Nickname": "Mission",
       "Description": "Mise en place : Chagouamigon.",
-      "GMNotes": "{\"w\": 0.91, \"d\": 0.91, \"x\": -23.71, \"z\": 6.024, \"h\": 0.4}",
+      "GMNotes": "{\"w\": 0.91, \"d\": 1.051, \"x\": -23.71, \"z\": 6.024, \"h\": 0.4, \"y3\": true}",
       "ColorDiffuse": {
-        "r": 0.11764705882352941,
-        "g": 0.10196078431372549,
-        "b": 0.0784313725490196
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0
       },
       "Locked": false,
       "Grid": false,
@@ -18634,17 +18620,15 @@
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
-      "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/mission_hex.png?v41",
-        "ImageScalar": 1.0,
-        "WidthScale": 0.0,
-        "CustomTile": {
-          "Type": 1,
-          "Thickness": 0.1,
-          "Stackable": false,
-          "Stretch": false
-        }
+      "CustomMesh": {
+        "MeshURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton_hex_v75.obj",
+        "DiffuseURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/jeton75_mission.png",
+        "NormalURL": "",
+        "ColliderURL": "",
+        "Convex": true,
+        "MaterialIndex": 3,
+        "TypeIndex": 0,
+        "CastShadows": true
       }
     },
     {
