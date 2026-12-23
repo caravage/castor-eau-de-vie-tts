@@ -13,7 +13,7 @@ MAN = [('Canotée de trop', 'Pendant votre action « Monter une expédition ».'
  ('Fausse dénonciation', 'À tout moment.', 'Un joueur au choix : +2 soupçon.'),
  ('En sous-main', 'Après qu’un joueur a investi dans des parts.', 'Remplacez 3 parts de rivaux par les vôtres sur la ou les cartes financées.'),
  ('Dans le sillage', 'Après qu’un joueur a monté une expédition.', 'Montez une expédition immédiatement.'),
- ('Corruption d’un commis de la Ferme', 'En hiver, avant le paiement des lettres de change.', 'Le quart de toutes les lettres de change vous est versé, au lieu de la colonie.'),
+ ('Corruption d’un commis de la Ferme', 'En hiver, avant le paiement des lettres de change.', 'Le quart de toutes les lettres de change vous est versé, au lieu de la banque.'),
  ('Transfuge', 'À votre tour.', 'Prenez une carte Société de traite à un rival en lui payant 2 ₶ (4 cartes maximum chez vous).'),
  ('Kondiaronk, « le Rat »', 'Quand une tuile Raid sort, avant sa résolution.', 'Vous choisissez vous-même la cible du raid.'),
  ('Rumeur de la Cour', 'Au printemps, avant la pioche du Grand événement.', 'Regardez la carte du dessus et remettez-la dessus ou dessous.'),
