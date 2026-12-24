@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.77",
+  "SaveName": "Castor et eau-de-vie v3.78",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -100,8 +100,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v59_0.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v59_0.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v78_0.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v78_0.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -141,8 +141,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v59_1.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v59_1.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v78_1.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v78_1.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -182,8 +182,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v59_2.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v59_2.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v78_2.png",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v78_2.png",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -223,8 +223,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/table_v3_75_hd.jpg",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/table_v3_75_hd.jpg",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/table_v3_78_hd.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/table_v3_78_hd.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -10532,7 +10532,7 @@
       ],
       "CustomDeck": {
         "59": {
-          "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+          "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
           "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
           "NumWidth": 10,
           "NumHeight": 2,
@@ -10573,7 +10573,7 @@
           "CardID": 5900,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10614,7 +10614,7 @@
           "CardID": 5901,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10655,7 +10655,7 @@
           "CardID": 5902,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10696,7 +10696,7 @@
           "CardID": 5903,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10737,7 +10737,7 @@
           "CardID": 5904,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10778,7 +10778,7 @@
           "CardID": 5905,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10819,7 +10819,7 @@
           "CardID": 5906,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10860,7 +10860,7 @@
           "CardID": 5907,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10901,7 +10901,7 @@
           "CardID": 5908,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10942,7 +10942,7 @@
           "CardID": 5909,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -10983,7 +10983,7 @@
           "CardID": 5910,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -11024,7 +11024,7 @@
           "CardID": 5911,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -11065,7 +11065,7 @@
           "CardID": 5912,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -11106,7 +11106,7 @@
           "CardID": 5913,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -11147,7 +11147,7 @@
           "CardID": 5914,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -11188,7 +11188,7 @@
           "CardID": 5915,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -11229,7 +11229,7 @@
           "CardID": 5916,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,
@@ -11270,7 +11270,7 @@
           "CardID": 5917,
           "CustomDeck": {
             "59": {
-              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v77.png",
+              "FaceURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v78.png",
               "BackURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/deck_man_v59_back.png",
               "NumWidth": 10,
               "NumHeight": 2,

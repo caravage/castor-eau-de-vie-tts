@@ -1,8 +1,8 @@
-# v3.77 : paquet Manigances de 18 cartes (choix et retouches de T, 23 déc. 2026), textes identiques au doc « Cartes et tuiles ». Lancer depuis la racine du dépôt.
+# v3.77, planche refaite en v3.78 (Eau-de-vie coupée : un 0 compte comme un 1) : paquet Manigances de 18 cartes (choix et retouches de T, 23 déc. 2026), textes identiques au doc « Cartes et tuiles ». Lancer depuis la racine du dépôt.
 MAN = [
  ('Canotée de trop', 'Quand vous montez une expédition avec un congé.', 'Ce congé couvre deux de vos canots au lieu d’un. Chaque canot a sa propre carte Expédition.'),
  ('Faussaire', 'Quand un rival vient de choisir un congé.', 'Prenez-lui ce congé. Il en pioche un nouveau, puis choisit parmi tous ceux qui restent.'),
- ('Eau-de-vie coupée', 'Quand un rival utilise de l’eau-de-vie, avant son lancer.', 'Retirez 1 à chacun de ses dés.'),
+ ('Eau-de-vie coupée', 'Quand un rival utilise de l’eau-de-vie, avant son lancer.', 'Retirez 1 à chacun de ses dés. Un 0 compte comme un 1.'),
  ('Société secrète', 'Quand vous vendez à Orange.', 'Aucun dé de vérification n’est lancé contre vous.'),
  ('Rafler la traite', 'Quand un rival annonce un troc là où vous avez un canot debout.', 'Troquez avant lui, puis couchez ce canot. Votre rival peut surenchérir. Sinon, il reprend son tour et peut changer d’action.'),
  ('Détroussement', 'À tout moment, si un de vos canots est au même endroit qu’un canot rival sans milicien.', 'Ce canot rival perd 2 tuiles de peaux. Gardez-en une ; l’autre retourne au sac.'),
@@ -27,5 +27,5 @@ if __name__ == '__main__':
         t = re.sub(r'« ', '«\u00a0', t); t = re.sub(r' ([»:;₶])', '\u00a0\\1', t); t = re.sub(r'(\d) ', '\\1\u00a0', t)
         return re.sub(r"[\w’]+(?:-[\w’]+)+", lambda m: "<span style='white-space:nowrap'>" + m.group(0) + '</span>', E0(t))
     MAN = M
-    b = b.replace("{31 if len(w) < 60 else 28}", '30').replace("{36 if len(fx) < 90 else 32}", '34').replace("'deck_man_v63'", "'deck_man_v77'")
-    exec(b); os.remove('img/v18/deck_man_v77_back.png')  # dos inchangé : deck_man_v59_back.png
+    b = b.replace("{31 if len(w) < 60 else 28}", '30').replace("{36 if len(fx) < 90 else 32}", '34').replace("'deck_man_v63'", "'deck_man_v78'")
+    exec(b); os.remove('img/v18/deck_man_v78_back.png')  # dos inchangé : deck_man_v59_back.png
