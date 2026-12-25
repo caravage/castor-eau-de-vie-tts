@@ -46,8 +46,8 @@ def de(n, x0, y0, t=60):
             + ''.join(f'<circle cx="{a}" cy="{b}" r="2.5" fill="#F1E7C9"/>' for a, b in P) + '</svg>'
             f'<div style="position:absolute;left:{x0 + t + 4}px;top:{y0 + t / 2 - 32}px;{SANS};font-weight:800;font-size:56px;line-height:60px;color:#1E1A14">+</div>')
 GRIS = 'filter:grayscale(1) sepia(0.25)'
-FIL = {'Printemps': fil('navire_gravure', 42, 62, 376, 336, 0.32), 'Juillet': fil('riviere_gravure', 8, 210, 440, 194, 0.42), 'Octobre': fil('navire_gravure', 8, 208, 440, 198, 0.42, 'transform:scaleX(-1)'),
-       'Avril': '<div style="position:absolute;left:196px;top:6px;width:184px;height:192px;background:radial-gradient(closest-side,#EDF2F4 0 74%,rgba(237,242,244,0) 100%)"></div>' + fil('embleme_conges', 206, 8, 164, 188, 0.34, GRIS) + de(3, 366, 16, 50), 'Mai': fil('embleme_conges', 206, 8, 164, 188, 0.26, GRIS) + de(2, 366, 16, 50), 'Juin': fil('embleme_conges', 206, 8, 164, 188, 0.26, GRIS)}
+FIL = {'Printemps': fil('navire_gravure', 42, 62, 376, 336, 0.32), 'Octobre': fil('navire_gravure', 8, 208, 440, 198, 0.42, 'transform:scaleX(-1)'),
+       'Avril': '<div style="position:absolute;left:196px;top:6px;width:184px;height:192px;background:radial-gradient(closest-side,#EDF2F4 0 74%,rgba(237,242,244,0) 100%)"></div>' + fil('embleme_conges', 206, 8, 164, 188, 0.34, GRIS) + de(3, 366, 16, 50), 'Mai': fil('embleme_conges', 206, 8, 164, 188, 0.26, GRIS)}   # v3.79 : congés sur 3+ en avril, d'office en mai ; la Rivière n'avance plus en juillet
 for i, (nm, sub, low, st) in enumerate(MONTHS):
     x = 731 + 482.6 * i; w = 464
     base = f'background:{PAR};border:4px solid {EDGE};border-radius:22px;' + st
@@ -63,8 +63,10 @@ for i, (nm, sub, low, st) in enumerate(MONTHS):
         y0 = 280 if len(low) == 1 else 250
         inner += f'<div style="position:absolute;left:34px;top:{y0 + j * 57}px;{SANS};font-weight:700;font-size:43px;line-height:1.1;color:{BROWN}">{s}</div>'
     box(x, 195, w, 418, base, inner)
-# ---------- pistes Ravages / Prix du castor
-def track(x0, x1, title, cxs, labels, special):
+# ---------- pistes Rivière calme / Ravages / Prix du castor (v3.79 : chacune large de 2 mois)
+MX = lambda i: 731 + 482.6 * i   # bord gauche du mois i
+LP = 482.6 + 464
+def track(x0, x1, title, cxs, labels, special, fond='#F3EFE2'):
     w = x1 - x0; inner = ''
     inner += (f'<div style="position:absolute;left:0;right:0;top:30px;display:flex;align-items:center;justify-content:center;gap:34px">'
               f'<div style="width:{(w - 420) / 2 - 40}px;border-top:2px solid {EDGE}"></div>'
@@ -75,13 +77,17 @@ def track(x0, x1, title, cxs, labels, special):
         inner += (f'<div style="position:absolute;left:{cx - x0 - 50.5}px;top:{785 - 622 - 50.5}px;width:101px;height:101px;box-sizing:border-box;border-radius:50%;'
                   f'background:{PAR};border:{wd}px solid {ring};box-shadow:inset 0 0 0 5px {PAR},inset 0 0 0 6.5px #D8CBA6"></div>'
                   f'<div style="position:absolute;left:{cx - x0 - 40}px;top:{867 - 622 - 20}px;width:80px;text-align:center;{SANS};font-weight:700;font-size:30px;line-height:40px;color:{tc}">{lab}</div>')
-    box(x0, 622, w, 276, 'background:#F3EFE2;border:3px solid #968C78;border-radius:18px', inner)
-track(1700, 2638, 'Ravages', [1833 + 108.7 * i for i in range(7)], [str(i) for i in range(7)],
-      {})   # v3.53 : plus de cases cerclées de couleur
+    box(x0, 622, w, 276, f'background:{fond};border:3px solid #968C78;border-radius:18px', inner)
+box(MX(0), 622, LP, 276, 'background:#F3EFE2;border:3px solid #968C78;border-radius:18px',   # Rivière calme : 4 cases pour les tuiles cachées
+    f'<div style="position:absolute;left:0;right:0;top:9px;display:flex;align-items:center;justify-content:center;gap:34px"><div style="width:210px;border-top:2px solid {EDGE}"></div>'
+    f'<div style="{IT};font-size:52px;line-height:1;color:{INK}">Rivière calme</div><div style="width:210px;border-top:2px solid {EDGE}"></div></div>'
+    + ''.join(f'<div style="position:absolute;left:{30 + 228.2 * i}px;top:66px;width:196px;height:196px;box-sizing:border-box;border:3px solid #C8B98F;border-radius:16px;background:{PAR}"></div>' for i in range(4)))
+RX, PX = MX(4) + LP / 2 - 3 * 108.7, MX(8) + LP / 2 - 3.5 * 108.6   # 1er cercle de chaque piste
+track(MX(4), MX(4) + LP, 'Ravages', [RX + 108.7 * i for i in range(7)], [str(i) for i in range(7)], {}, '#E3AFA5')   # rouge des cases 6 à 8 du Crédit
 for lab in (2, 4):   # v3.71 : à 2 et à 4, une tuile rouge (Épidémie ou Lac épuisé) entre dans le sac
-    box(1833 + 108.7 * lab - 31, 785 - 31, 62, 62, 'opacity:0.34;border:4px solid #8E2F25;border-radius:10px;overflow:hidden',
+    box(RX + 108.7 * lab - 31, 785 - 31, 62, 62, 'opacity:0.34;border:4px solid #8E2F25;border-radius:10px;overflow:hidden',
         f'<div style="position:absolute;left:0;right:0;top:0;height:13px;background:#8E2F25"></div><div style="position:absolute;left:0;right:0;top:13px;text-align:center;{SANS};font-weight:800;font-size:36px;line-height:40px;color:#8E2F25">+1</div>')
-track(3560, 4578, 'Prix du castor', [3694 + 108.6 * i for i in range(8)], [str(i) for i in range(1, 9)], {})
+track(MX(8), MX(8) + LP, 'Prix du castor', [PX + 108.6 * i for i in range(8)], [str(i) for i in range(1, 9)], {})
 # ---------- Livres / Crédit
 text(753, 3726, 'Livres (₶)', f'{SC};font-size:58px;color:{INK}')
 text(752, 3805, 'capital', f'{SANS};font-style:italic;font-size:34px;color:#8B704A')
