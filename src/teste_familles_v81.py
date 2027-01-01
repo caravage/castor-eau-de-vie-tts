@@ -84,5 +84,5 @@ assert not T(c2, b[1]) and not T(E, c2) and not T(enf[1], enf[2]) and T(Dk['Enfa
 n0 = sum(1 for _ in O()); pk = G.obj('zzzzzz', 'Deck', '', '', tab([E.p.x, 1, E.p.z - LH]), tab([0, 180, 0]), lua.table_from([b[1], b[2]]), 2., 2.8); b[1].mort = b[2].mort = True
 lua.eval('function(o) table.insert(OBJ, o) end')(pk); G.onObjectEnterContainer(pk, b[2]); G.avance(); assert pk.mort; eq(rel(b[1]), (0, -LH)); eq(rel(b[2]), (0, -2 * LH))   # paquet accidentel : séparé
 etat = G.onSave(); assert len(json.loads(etat)['lien']) == 7, etat; G.onLoad(etat); E.setPosition(tab([-10, 2, -47])); G.onObjectDrop('Red', E); G.avance(); eq(rel(ti), (0, 2 * LH)); eq(rel(c2), (0, LH))   # après rechargement
-sn = list(G.SNG.values()); assert sum(1 for p in sn if p.tags and p.tags[1] == 'enfant') == 18 and sum(1 for p in sn if p.tags and p.tags[1] == 'possession') == 24
+sn = list(G.SNG.values()); assert sum(1 for p in sn if p.tags and p.tags[1] == 'enfant') == 9 and not any(p.tags and p.tags[1] == 'possession' for p in sn)
 print('tout passe ;', len(sn), 'points d’accroche')
