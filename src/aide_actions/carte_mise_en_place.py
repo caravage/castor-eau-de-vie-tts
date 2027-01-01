@@ -5,7 +5,8 @@ K = '#22332E'
 STEPS = [('Associé', 'Piochez 3 Associés de départ ; gardez-en 1, face visible.'),
          ('Matériel de départ', '3 petites cartes chacun : donnez-en 1 à gauche, prenez ce que donnent vos 3 cartes, défaussez-les.'),
          ('Ordre du tour', 'Pions sur les ovales de Montréal, du plus fort capital circulant au plus faible (égalité : le moins de&nbsp;₶ devant).'),
-         ('Achat express', 'Chacun peut prendre du crédit pour acheter des charges (marchandise 1&nbsp;₶, baril 1&nbsp;₶), livrées à Québec. Le reste est perdu.'),
+         ('Achat express', 'Chacun peut prendre du crédit pour acheter des cargaisons (marchandise 1&nbsp;₶, baril 1&nbsp;₶), livrées à Québec. Le reste est perdu.'),
+         ('Enfants', 'Mélangez les cartes Enfants ; 1 au hasard chacun, face visible.'),
          ('Raid iroquois', '1 tuile du sac Raids iroquois, au hasard et sans la regarder, dans le sac Événements du mois.'),
          ('Ravage', 'Mettez les tuiles Épidémie et Lac épuisé dans le petit sac, à droite de la piste Ravages.'),
          ('Rivière calme', 'Mélangez les 5 tuiles et posez-en 4 face cachée sur la piste ; la 5e reste au sac, sans la regarder.'),
@@ -16,7 +17,7 @@ body = (f"<div class='c'><div class='in' style='--k:{K}'><div class='band'>Aide 
         + ''.join(f"<div class='st2'><i>{n}</i><div><b>{t}</b><p>{x}</p></div></div>" for n, (t, x) in enumerate(STEPS, 1)) + "</div></div>")
 p = '/tmp/carte_mep.html'
 open(p, 'w').write(f"<!doctype html><meta charset=utf-8><style>{CSS2}</style><body style='width:{CW}px;height:{CH}px'>{body}</body>")
-out = os.path.abspath('img/v18/aide_mep_carte_v79.png')
+out = os.path.abspath('img/v18/aide_mep_carte_v80.png')
 subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--allow-file-access-from-files', f'--window-size={CW},{CH}',
                 '--force-device-scale-factor=2', '--virtual-time-budget=3000', f'--screenshot={out}', 'file://' + p], capture_output=True)
 print(out)
