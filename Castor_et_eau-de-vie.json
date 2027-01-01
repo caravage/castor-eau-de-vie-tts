@@ -1,5 +1,5 @@
 {
-  "SaveName": "Castor et eau-de-vie v3.80",
+  "SaveName": "Castor et eau-de-vie v3.82",
   "EpochTime": 0,
   "Date": "12/6/2026 4:00:00 AM",
   "VersionNumber": "v13.2.2",
@@ -26,7 +26,7 @@
       "id": 0
     }
   },
-  "LuaScript": "-- Castor et eau-de-vie : mise en place (une seule fois) et remise à taille des pièces.\n-- Aucune règle n'est automatisée.\nlocal LW, LD = 70.0, 68.25     -- taille du plan, en unités de plan\nlocal F = 1                 -- facteur plan -> table\nlocal DONE = false\nlocal LIEN, NK = {}, 0           -- cartes Prestige rattachées à un enfant (voir Familles)\nlocal SNAP = {{-2.836,20.319},{-1.68,20.319},{-0.524,20.319},{0.632,20.319},{1.788,20.319},{2.944,20.319},{4.1,20.319},{17.12,20.319},{18.275,20.319},{19.43,20.319},{20.585,20.319},{21.74,20.319},{22.895,20.319},{24.05,20.319},{25.205,20.319},{-23.571,20.263},{-21.144,20.263},{-18.717,20.263},{-16.29,20.263},{-17.796,27.515},{-16.484,27.515},{-15.172,27.515},{-13.859,27.515},{-12.547,27.515},{-11.234,27.515},{-9.922,27.515},{-8.61,27.515},{13.017,9.053},{14.122,9.053},{15.227,9.053},{16.332,9.053},{17.436,9.053},{18.541,9.053},{20.017,9.053},{21.122,9.053},{22.227,9.053},{23.331,9.053},{24.436,9.053},{25.541,9.053},{13.017,7.829},{14.122,7.829},{15.227,7.829},{16.332,7.829},{17.436,7.829},{18.541,7.829},{20.017,7.829},{21.122,7.829},{22.227,7.829},{23.331,7.829},{24.436,7.829},{25.541,7.829},{22.472,1.177},{23.848,1.177},{25.142,1.177},{22.472,-0.222},{23.848,-0.222},{25.142,-0.222},{22.472,-1.621},{23.848,-1.621},{25.142,-1.621},{22.472,-3.021},{23.848,-3.021},{25.142,-3.021},{14.625,5.139},{15.719,5.139},{16.813,5.139},{13.187,16.732},{13.187,15.693},{13.187,14.654},{20.308,16.732},{20.308,15.693},{20.308,14.654},{-30.5,19.628},{-30.5,13.427},{-30.5,7.342},{-30.5,1.247},{-30.5,-4.837}}   -- points d'accroche : pistes Ravages, Prix du castor et Rivière calme, cases Tour, rade de Québec, La Rochelle, ovales de Montréal, cases des partis\n\nlocal ENF = {{-28.69,-38.2},{-22.94,-38.2},{-17.19,-38.2},{-28.69,-47.75},{-22.94,-47.75},{-17.19,-47.75},{-7.201,-38.2},{-1.451,-38.2},{4.299,-38.2},{-7.201,-47.75},{-1.451,-47.75},{4.299,-47.75},{14.29,-38.2},{20.04,-38.2},{25.79,-38.2},{14.29,-47.75},{20.04,-47.75},{25.79,-47.75}}   -- places des cartes Enfants, 6 par joueur\nlocal POSS = {{-12.42,-49.95},{-12.42,-48.842},{-12.42,-47.733},{-12.42,-46.625},{-12.42,-45.517},{-12.42,-44.408},{-12.42,-43.3},{-12.42,-42.192},{9.069,-49.95},{9.069,-48.842},{9.069,-47.733},{9.069,-46.625},{9.069,-45.517},{9.069,-44.408},{9.069,-43.3},{9.069,-42.192},{30.56,-49.95},{30.56,-48.842},{30.56,-47.733},{30.56,-46.625},{30.56,-45.517},{30.56,-44.408},{30.56,-43.3},{30.56,-42.192}}   -- possessions de la famille, 8 par joueur, de bas en haut\n\nlocal function snaps(top)\n  local pts = {}\n  for _, p in ipairs(SNAP) do table.insert(pts, {position = {p[1] * F, top + 0.2, p[2] * F}, rotation_snap = false}) end\n  for t, L in pairs({enfant = ENF, possession = POSS}) do\n    for _, p in ipairs(L) do table.insert(pts, {position = {p[1] * F, top + 0.2, p[2] * F}, rotation = {0, 180, 0}, rotation_snap = true, tags = {t}}) end\n  end\n  pcall(function() Global.setSnapPoints(pts) end)\nend\n\nlocal function notes(o)\n  local ok, n = pcall(JSON.decode, o.getGMNotes() or \"\")\n  if ok and type(n) == \"table\" then return n end\nend\n\nlocal function fit(o, n)\n  if not n.w then return end\n  local b = o.getBoundsNormalized().size\n  if b.x <= 0.001 then return end\n  local s = o.getScale()\n  local kx = n.w * F / b.x\n  local kz = kx\n  if n.d and b.z > 0.001 then kz = n.d * F / b.z end   -- profondeur mesurée et corrigée : aucune pièce étirée\n  if n.y3 then o.setScale({s.x * kx, s.y * kx, s.z * kx}) else o.setScale({s.x * kx, s.y, s.z * kz}) end\nend\n\nlocal function tableInfo()\n  local tw, td, top = LW / 0.97, LD / 0.97, 1.0   -- pas de table TTS : le tapis de jeu sert de table, à l'échelle 1\n  local ok, t = pcall(function() return Tables.getTableObject() end)\n  if ok and t then\n    local b = t.getBounds()\n    if b.size.x > 5 then tw, td, top = b.size.x, b.size.z, b.center.y + b.size.y / 2 end\n  end\n  return tw, td, top\nend\n\nlocal function layout()\n  local tw, td, top = tableInfo()\n  F = math.min(tw * 0.97 / LW, td * 0.97 / LD)\n  local moved = {}\n  for _, o in ipairs(getObjects()) do\n    local n = notes(o)\n    if n and n.x then\n      o.setLock(true)\n      o.setRotation({0, n.ry or 180, n.fz or 0})\n      fit(o, n)\n      o.setPosition({n.x * F, top + (n.h or 0.5), n.z * F})\n      table.insert(moved, {o, n})\n    end\n  end\n  local okH, hands = pcall(function() return Hands.getHands() end)\n  if okH and hands then\n    for _, h in ipairs(hands) do\n      local n = notes(h)\n      if n and n.hand then\n        h.setPosition({n.x * F, top + 2.5, n.z * F})\n        h.setScale({n.hw * F, 5, 4 * F})\n        h.setRotation({0, 0, 0})\n      else\n        h.destruct()                -- mains par défaut de la table : retirées\n      end\n    end\n  end\n  snaps(top)\n  Wait.time(function()\n    for _, m in ipairs(moved) do\n      if not m[1].isDestroyed() and (not m[2].lock or m[2].drop) then m[1].setLock(false) end\n    end\n    Wait.time(function()\n      for _, m2 in ipairs(moved) do if m2[2].drop and not m2[1].isDestroyed() then m2[1].setLock(true) end end\n    end, 3)\n    for _, m in ipairs({}) do\n    end\n    DONE = true\n    broadcastToAll(\"Castor et eau-de-vie : table en place.\", {0.9, 0.8, 0.5})\n  end, 1.5)\nend\n\nlocal function allLoaded()\n  for _, o in ipairs(getObjects()) do\n    if o.loading_custom or o.spawning then return false end\n  end\n  return true\nend\n\nfunction onLoad(state)\n  if state and state ~= \"\" then\n    local ok, d = pcall(JSON.decode, state)\n    if ok and d and d.done then DONE = true; F = d.F or 1; LIEN = d.lien or {}; NK = d.nk or 0; local _, _, top = tableInfo(); snaps(top); return end\n  end\n  Wait.condition(layout, allLoaded, 30, layout)\nend\n\n\n\nfunction onSave()\n  return JSON.encode({done = DONE, F = F, lien = LIEN, nk = NK})\nend\n\n-- Une pièce qui sort d'un sac ou d'un paquet reprend sa taille.\nfunction onObjectLeaveContainer(container, o)\n  local n = notes(o)\n  if not (n and n.w) then return end\n  if n.face == \"down\" then o.setRotation({0, 180, 180}) elseif n.face == \"up\" then o.setRotation({0, 180, 0}) end\n  Wait.condition(function() if not o.isDestroyed() then fit(o, n) end end,\n    function() return o.isDestroyed() or (not o.spawning and not o.loading_custom) end, 10)\nend\n\n-- Capital circulant (livret) : valeur « capital » de la piste Livres + cargaisons (10 au plus) + parts − valeur sous la case du marqueur Crédit.\n-- Ce qui est en expédition ne compte pas. Les sacs d'entrepôt affichent leur contenu à chaque entrée / sortie ;\n-- le capital se recalcule avec le bouton « Calculer le capital » (haut droite de l'écran) ou clic droit sur le compteur.\nlocal LIV0, PRIX4, PAS = -21.073, 20.585, 1.155\nlocal COUL = {[\"rouge\"] = {0.659, 0.196, 0.165}, [\"bleu\"] = {0.184, 0.369, 0.557}, [\"vert\"] = {0.306, 0.478, 0.173}}\nlocal NOMS = {[\"marchandises\"] = \"Marchandises\", [\"eau-de-vie\"] = \"Eau-de-vie\", [\"moyen canot\"] = \"Moyens canots\", [\"grand canot\"] = \"Grands canots\", [\"castor\"] = \"Fourrures\"}\nlocal CAPL = {0,1,2,3,4,5,6,7,7,8,9,10,10,11,11,12,12,13,13,14,14,14,14,15,15,15,15,15,15,15,15}   -- valeur « capital » imprimée sous chaque case de la piste Livres (0 à 30+)\nlocal function palier(n) if n >= 30 then return 15 end return CAPL[n + 1] or 0 end\nlocal function arrondi(v) return math.floor(v + 0.5) end\nlocal SOUP0, SOUPAS = 0.753, 0.910   -- piste Soupçon du plateau du joueur : case 0, pas\nlocal CRE0 = -9.523                  -- piste Crédit : x de la case 0 (les cases montent vers la gauche, pas PAS)\nlocal DETTE = {0, 1, 2, 4, 6, 8, 11, 14, 17, 17, 17}   -- valeur « capital » retirée, cases 0 à 10\nfunction rien() end\nlocal function sac(o) local g = o.getGMNotes() or \"\" if g:find('\"pm\"', 1, true) then local n = notes(o) if n and n.pm then return n end end end\nlocal function afficheSac(b, n)\n  local q = b.getQuantity()\n  b.setName(\"Entrepôt · \" .. (NOMS[n.k] or n.k) .. \" (\" .. n.pm .. \") : \" .. q)\n  local ok, bs = pcall(function() return b.getButtons() end)\n  if ok and bs and #bs > 0 then b.editButton({index = 0, label = tostring(q)}) return q end\n  local sc = 1 / b.getScale().x\n  b.createButton({click_function = \"rien\", function_owner = Global, label = tostring(q), position = {0, 0.11, 0.77},\n    scale = {sc, sc, sc}, width = 340, height = 300, font_size = 260,\n    color = {0.16, 0.14, 0.09}, font_color = {0.96, 0.92, 0.84}, hover_color = {0.16, 0.14, 0.09}, press_color = {0.16, 0.14, 0.09}})\n  return q\nend\nlocal function capital()\n  local sacs, cpt, parts, cartes, livres, prix, jch, exps, plat, soup, cre = {}, {}, {}, {}, {}, nil, {}, {}, {}, {}, {}\n  for _, o in ipairs(getObjects()) do\n    local nm = o.getName()\n    local n = sac(o)\n    if n then sacs[n.pm] = sacs[n.pm] or {}; sacs[n.pm][n.k] = afficheSac(o, n)\n    elseif nm:find(\"^Capital circulant \") then cpt[nm:sub(19)] = o\n    elseif nm:find(\"^Part \") then table.insert(parts, o)\n    elseif (nm:find(\"^Marchandise \") or nm:find(\"^Eau%-de%-vie \")) and o.getQuantity() == -1 then table.insert(jch, o)\n    elseif nm:find(\"^Expédition \") and o.type == \"Card\" then table.insert(exps, o)\n    elseif nm:find(\"^Carte de navire\") or nm:find(\"^Carte de distillerie\") then table.insert(cartes, o)\n    elseif nm:find(\"^Livres \") then livres[nm:sub(8)] = o\n    elseif nm:find(\"^Plateau du joueur \") then plat[nm:sub(19)] = o\n    elseif nm:find(\"^Soupçon \") then soup[nm:sub(10)] = o\n    elseif nm:find(\"^Crédit \") then cre[nm:sub(9)] = o\n    elseif nm == \"Prix du castor\" then prix = o end\n  end\n  local p = 0\n  if prix then p = math.max(1, math.min(8, 4 + arrondi((prix.getPosition().x - PRIX4 * F) / (PAS * F)))) end\n  for c, ct in pairs(cpt) do\n    local q = sacs[c] or {}\n    local transit = 0   -- cargaisons du joueur hors entrepôt et hors expédition : navires, rades\n    for _, j in ipairs(jch) do\n      local nj = j.getName()\n      if nj == \"Marchandise \" .. c or nj == \"Eau-de-vie \" .. c then\n        local jp, dedans = j.getPosition(), false\n        for _, e in ipairs(exps) do local eb = e.getBounds()\n          if math.abs(jp.x - eb.center.x) <= eb.size.x / 2 and math.abs(jp.z - eb.center.z) <= eb.size.z / 2 then dedans = true break end end\n        if not dedans then transit = transit + 1 end\n      end\n    end\n    local charges = math.min(10, (q[\"marchandises\"] or 0) + (q[\"eau-de-vie\"] or 0) + transit)\n    local np = 0\n    for _, pt in ipairs(parts) do\n      if pt.getName() == \"Part \" .. c then\n        local pp = pt.getPosition()\n        for _, ca in ipairs(cartes) do\n          local bb = ca.getBounds()\n          if math.abs(pp.x - bb.center.x) <= bb.size.x / 2 and math.abs(pp.z - bb.center.z) <= bb.size.z / 2 then np = np + 1 break end\n        end\n      end\n    end\n    local nl = 0\n    if livres[c] then\n      nl = math.max(0, arrondi((livres[c].getPosition().x - LIV0 * F) / (PAS * F)))\n      local rz = livres[c].getRotation().z\n      if rz > 90 and rz < 270 then nl = nl + 30 end   -- face « +30 » : la piste repart de 0, le palier vaut 15\n    end\n    local ns = 0\n    if soup[c] and plat[c] then\n      ns = math.max(0, math.min(6, arrondi(((soup[c].getPosition().x - plat[c].getPosition().x) / F - SOUP0) / SOUPAS)))\n    end\n    local nd = 0\n    if cre[c] then\n      local k = math.max(0, math.min(10, arrondi((CRE0 * F - cre[c].getPosition().x) / (PAS * F))))\n      nd = DETTE[k + 1]\n    end\n    local total = tostring(math.max(0, charges + np + palier(nl) - nd))\n    local cc = COUL[c] or {0.16, 0.14, 0.09}\n    local ok, bs = pcall(function() return ct.getButtons() end)\n    if ok and bs and #bs > 0 then ct.editButton({index = 0, label = total})\n    else\n      local sc = 1 / ct.getScale().x\n      ct.createButton({click_function = \"boutonCapital\", function_owner = Global, label = total, position = {0, 0.11, 0},\n        scale = {sc, sc, sc}, width = 0, height = 0, font_size = 520, tooltip = \"Recalculer le capital\",\n        color = cc, font_color = {1, 1, 1}, hover_color = cc, press_color = cc})\n    end\n  end\nend\nfunction majCapital() pcall(capital) end\nfunction boutonCapital() majCapital() end\nlocal function majSac(c) Wait.frames(function() if c and not c.isDestroyed() then local n = sac(c) if n then afficheSac(c, n) end end end, 1) end\n-- Cartes Expédition : points d'aimantation du congé (ou du coureur) et des voyageurs, posés quand la carte arrive sur la table.\nlocal EXPSNAP = {grand = {{195.0, 283.0}, {493.0, 283.0}, {695.0, 283.0}, {897.0, 283.0}}, moyen = {{195.0, 283.0}, {560.3, 283.0}, {829.7, 283.0}}, coureur = {{191.0, 424.0}}}\nlocal function snapsExp(o)\n  if not o or o.isDestroyed() or o.type ~= \"Card\" then return end\n  local nm = o.getName()\n  if not nm:find(\"^Expédition \") then return end\n  local pts = nm:find(\"Grand canot\") and EXPSNAP.grand or (nm:find(\"Moyen canot\") and EXPSNAP.moyen or EXPSNAP.coureur)\n  local b = o.getBounds(); local sp = {}\n  for _, p in ipairs(pts) do\n    local w = {b.center.x + (p[1] / 1050 - 0.5) * b.size.x, b.center.y + b.size.y / 2, b.center.z - (p[2] / 750 - 0.5) * b.size.z}\n    table.insert(sp, {position = o.positionToLocal(w), rotation_snap = false})\n  end\n  pcall(function() o.setSnapPoints(sp) end)\nend\nlocal function snapsTous() for _, o in ipairs(getObjects()) do pcall(snapsExp, o) end end\nlocal function snapsW()\n  for _, o in ipairs(getObjects()) do\n    local g = o.getGMNotes() or \"\"\n    if g:find('\"snapw\"', 1, true) then\n      local n = notes(o)\n      if n and n.snapw then\n        local p, sp = o.getPosition(), {}\n        local bb = o.getBounds(); local top = bb.center.y + bb.size.y / 2\n        for _, v in ipairs(n.snapw) do\n          local lp = o.positionToLocal({p.x + v[1] * F, top, p.z + v[2] * F})\n          table.insert(sp, {position = lp, rotation = {0, 0, 0}, rotation_snap = v[3] == 1})\n        end\n        pcall(function() o.setSnapPoints(sp) end)\n      end\n    end\n  end\nend\nlocal ancienSortie = onObjectLeaveContainer\nfunction onObjectLeaveContainer(c, o) if ancienSortie then ancienSortie(c, o) end majSac(c)\n  Wait.condition(function() Wait.time(function() pcall(snapsExp, o) end, 0.6) end, function() return o.isDestroyed() or not o.spawning end, 10)\nend\nfunction onObjectEnterContainer(c, o) majSac(c) end\nlocal function menus()\n  for _, o in ipairs(getObjects()) do\n    if o.getName():find(\"^Capital circulant \") then pcall(function() o.addContextMenuItem(\"Recalculer le capital\", function() majCapital() end) end) end\n  end\nend\nWait.time(function() menus(); majCapital(); snapsTous(); snapsW() end, 4)\n\n-- Familles (v3.80) : les cartes Prestige se glissent sous la carte Enfant, seul leur bandeau dépasse. Gauche : Éducation ; haut : Charge puis Titre de noblesse ;\n-- droite : Mariage ou vœux ; bas : Faits d'éclat. LIEN[carte] = {e = enfant, k = ordre d'arrivée} ; les cartes suivent l'enfant quand on le déplace.\nlocal LV, LH = 3.5 * 170 / 600, 4.9 * 190 / 840   -- largeur des bandeaux (côtés, haut et bas)\nlocal DEFAUSSE = {gouverneur = {25.6, 32.7}, intendant = {29.6, 32.7}}   -- ancienne Charge remplacée : sous le paquet de son parti\nlocal function fam(o)\n  if not o or o.isDestroyed() or o.type ~= \"Card\" then return end\n  local n = notes(o)\n  if n and n.pr then return n end\nend\nlocal function enfants()\n  local t = {}\n  for _, o in ipairs(getObjects()) do local n = fam(o) if n and n.pr == \"enfant\" and not o.is_face_down then table.insert(t, {o, n}) end end\n  return t\nend\nlocal function sol(p)   -- hauteur de la table (ou du plateau) sous la famille, sans compter les cartes\n  local y\n  pcall(function()\n    for _, h in ipairs(Physics.cast({origin = {p.x, 12, p.z}, direction = {0, -1, 0}, type = 1, max_distance = 14})) do\n      local t = h.hit_object and h.hit_object.type\n      if t ~= \"Card\" and t ~= \"Deck\" and t ~= \"Hand\" and (not y or h.point.y > y) then y = h.point.y end\n    end\n  end)\n  return y or 1\nend\nlocal function membres(e, sauf)\n  local m = {gauche = {}, droite = {}, charge = {}, titre = {}, bas = {}}\n  for g, l in pairs(LIEN) do\n    if l.e == e.guid and g ~= sauf then\n      local c = getObjectFromGUID(g); local n = fam(c)\n      if not n or not m[n.pr] then LIEN[g] = nil else table.insert(m[n.pr], {c, l.k}) end\n    end\n  end\n  table.sort(m.bas, function(a, b) return a[2] < b[2] end)\n  return m\nend\nlocal function range(e)   -- remet toute la famille en place, bien droite, l'enfant au-dessus\n  if not fam(e) or e.held_by_color then return end\n  local m, L, top = membres(e), {}, 0\n  local function pose(c, dx, dz, niv)\n    if c.held_by_color then return end\n    table.insert(L, {c, dx, dz, niv}); top = math.max(top, niv + 1)\n  end\n  for i, v in ipairs(m.bas) do pose(v[1], 0, -i * LH, #m.bas - i) end\n  for _, v in ipairs(m.titre) do pose(v[1], 0, (#m.charge > 0 and 2 or 1) * LH, 0) end\n  for _, v in ipairs(m.charge) do pose(v[1], 0, LH, #m.titre) end\n  for _, v in ipairs(m.gauche) do pose(v[1], -LV, 0, 0) end\n  for _, v in ipairs(m.droite) do pose(v[1], LV, 0, 0) end\n  if #L == 0 then return end\n  table.insert(L, {e, 0, 0, top})\n  local p = e.getPosition(); local y = sol(p)\n  local ep = math.max(0.01, math.min(0.25, e.getBoundsNormalized().size.y)) + 0.003\n  for _, v in ipairs(L) do\n    v[1].setLock(true)\n    v[1].setRotation({0, 180, v[1].is_face_down and 180 or 0})\n    v[1].setPosition({p.x + v[2] * F, y + (v[4] + 0.5) * ep, p.z + v[3] * F})\n  end\n  Wait.time(function() for _, v in ipairs(L) do if not v[1].isDestroyed() then v[1].setLock(false) end end end, 0.3)\nend\nlocal function cible(c, n)   -- l'enfant sur lequel, ou à côté duquel, la carte est posée\n  local p, best, bd = c.getPosition(), nil, 1e9\n  for _, v in ipairs(enfants()) do\n    local e, ne = v[1], v[2]\n    if (n.sexe == \"deux\" or n.sexe == ne.sexe) and not e.held_by_color then\n      local q = e.getPosition(); local dx, dz = (p.x - q.x) / F, (p.z - q.z) / F\n      local P = {}\n      if n.pr == \"gauche\" then P = {{-LV, 0}} elseif n.pr == \"droite\" then P = {{LV, 0}}\n      elseif n.pr == \"bas\" then for i = 1, #membres(e, c.guid).bas + 1 do P[i] = {0, -i * LH} end\n      else P = {{0, LH}, {0, 2 * LH}} end\n      local pres = math.abs(dx) < 1.75 and math.abs(dz) < 2.45\n      for _, s in ipairs(P) do if (dx - s[1]) ^ 2 + (dz - s[2]) ^ 2 < 1.2 then pres = true end end\n      local d = dx * dx + dz * dz\n      if pres and d < bd then best, bd = e, d end\n    end\n  end\n  return best\nend\nlocal function enfantDe(c) local l = LIEN[c.guid] return l and getObjectFromGUID(l.e) end\nlocal function traite(c)   -- une carte Enfant ou Prestige vient d'être posée\n  local n = fam(c)\n  if not n or c.held_by_color then return end\n  if n.pr == \"enfant\" then range(c) return end\n  if n.pr == \"possession\" then return end\n  local avant, e = enfantDe(c), cible(c, n)\n  if e then\n    local pris = membres(e, c.guid)[n.pr]\n    if n.pr == \"charge\" and pris[1] then   -- une nouvelle Charge remplace l'ancienne, défaussée\n      local v = pris[1][1]; local d = DEFAUSSE[fam(v).parti]; LIEN[v.guid] = nil\n      v.setPosition({d[1] * F, sol({x = d[1] * F, z = d[2] * F}) + 1, d[2] * F})\n      broadcastToAll(v.getName() .. \" : défaussée, remplacée par \" .. c.getName() .. \".\", {0.9, 0.8, 0.5})\n    elseif n.pr ~= \"bas\" and pris[1] then e = nil end   -- côté déjà pris : la carte n'est pas rattachée\n  end\n  if not e then LIEN[c.guid] = nil\n  elseif not (avant and avant.guid == e.guid) then NK = NK + 1; LIEN[c.guid] = {e = e.guid, k = NK} end\n  if avant and avant ~= e then range(avant) end\n  if e then range(e) end\nend\nlocal function snapsFam(o)   -- points d'accroche attachés à la carte Enfant : ils se déplacent avec elle\n  local n = fam(o)\n  if not n or n.pr ~= \"enfant\" then return end\n  local b, sp = o.getBounds(), {}\n  local function pt(dx, dz, t)\n    table.insert(sp, {position = o.positionToLocal({b.center.x + dx * F, b.center.y, b.center.z + dz * F}), rotation = {0, 0, 0}, rotation_snap = true, tags = {t .. \" \" .. n.sexe}})\n  end\n  pt(-LV, 0, \"gauche\"); pt(LV, 0, \"droite\"); pt(0, LH, \"haut\"); pt(0, 2 * LH, \"haut\")\n  for i = 1, 6 do pt(0, -i * LH, \"bas\") end\n  pcall(function() o.setSnapPoints(sp) end)\nend\nfunction onObjectDrop(_, o)\n  if fam(o) then Wait.time(function() if not o.isDestroyed() then traite(o) end end, 0.4) end\nend\n-- Deux cartes d'une même famille (ou deux possessions) ne doivent pas former un paquet.\nlocal function zoneFamilles(o) return o.getPosition().z < -33.5 * F end\nfunction tryObjectEnterContainer(c, o)\n  local a, b = fam(c), fam(o)\n  if not (a and b) then return true end\n  if a.pr == \"enfant\" then return b.pr == \"enfant\" and c.is_face_down end\n  if b.pr == \"enfant\" then return false end\n  return not (LIEN[c.guid] or cible(o, b) or zoneFamilles(c))\nend\nlocal SEPARE = {}\nlocal function separe(c)   -- secours : si le jeu a quand même fait un paquet de 2 cartes, on les sépare\n  if c.isDestroyed() or SEPARE[c.guid] or c.type ~= \"Deck\" or c.getName() ~= \"\" or c.getQuantity() ~= 2 then return end\n  local lie = false\n  for _, i in ipairs(c.getObjects()) do\n    local ok, n = pcall(JSON.decode, i.gm_notes or \"\")\n    if not (ok and type(n) == \"table\" and n.pr) then return end\n    if LIEN[i.guid] or zoneFamilles(c) then lie = true end\n  end\n  if not lie then return end\n  SEPARE[c.guid] = true\n  local p = c.getPosition()\n  local a = c.takeObject({position = {p.x, p.y + 2, p.z}, smooth = false})\n  local b = c.remainder\n  for i, x in ipairs({a, b}) do\n    if x then\n      x.setLock(true)\n      Wait.condition(function() if x.isDestroyed() then return end\n        if fam(x).pr == \"possession\" then x.setPosition({p.x, p.y + 0.1 * i, p.z + (i - 1) * LH * F}) end\n        x.setLock(false); traite(x) end, function() return x.isDestroyed() or not x.spawning end, 5)\n    end\n  end\nend\nlocal entreeAvant, sortieAvant = onObjectEnterContainer, onObjectLeaveContainer\nfunction onObjectEnterContainer(c, o)\n  if entreeAvant then entreeAvant(c, o) end\n  if c.type == \"Deck\" and c.getName() == \"\" then Wait.frames(function() pcall(separe, c) end, 3)\n  else   -- carte défaussée, ou enfant mort remis dans son paquet : plus aucun lien\n    LIEN[o.guid] = nil\n    for g, l in pairs(LIEN) do if l.e == o.guid then LIEN[g] = nil end end\n  end\nend\nfunction onObjectLeaveContainer(c, o)\n  if sortieAvant then sortieAvant(c, o) end\n  Wait.condition(function() Wait.time(function() pcall(snapsFam, o) end, 0.8) end, function() return o.isDestroyed() or not o.spawning end, 10)\nend\nWait.time(function() for _, v in ipairs(enfants()) do snapsFam(v[1]) end end, 4)\n\n-- Mise en place du plateau (bouton en haut à gauche) : seuls les comptoirs avec fort ou mission sont garnis :\n-- 1 tuile visible, +1 par mission, +2 et 1 jeton caché par fort (au plus 4 visibles, 2 cachés) ; le lac Supérieur tire dans Castor gras.\nlocal LIEUX = {{nom = \"Nipigon\", sac = \"gras\", fm = {-12.187, 14.338, 5.9, 4.9}, slots = {{-12.669, 15.024}, {-11.556, 15.024}, {-10.442, 15.024}, {-12.669, 13.911}, {-11.556, 13.911}, {-10.442, 13.911}}},\n  {nom = \"Michipicoten\", sac = \"gras\", fm = {-4.931, 12.296, 5.9, 4.9}, slots = {{-5.414, 12.983}, {-4.3, 12.983}, {-3.187, 12.983}, {-5.414, 11.87}, {-4.3, 11.87}, {-3.187, 11.87}}},\n  {nom = \"Chagouamigon\", sac = \"gras\", fm = {-21.558, 7.694, 5.9, 4.9}, slots = {{-22.04, 8.381}, {-20.927, 8.381}, {-19.813, 8.381}, {-22.04, 7.268}, {-20.927, 7.268}, {-19.813, 7.268}}},\n  {nom = \"Saint-Joseph\", sac = \"sec\", fm = {-12.539, -3.866, 5.9, 4.9}, slots = {{-13.022, -3.18}, {-11.908, -3.18}, {-10.795, -3.18}, {-13.022, -4.293}, {-11.908, -4.293}, {-10.795, -4.293}}},\n  {nom = \"Fort Frontenac\", sac = \"sec\", fm = {11.937, -1.936, 5.9, 4.9}, slots = {{11.454, -1.25}, {12.568, -1.25}, {13.681, -1.25}, {11.454, -2.363}, {12.568, -2.363}, {13.681, -2.363}}},\n  {nom = \"Baie des Puants\", sac = \"sec\", fm = {-15.193, 2.61, 5.9, 4.9}, slots = {{-15.675, 3.297}, {-14.562, 3.297}, {-13.449, 3.297}, {-15.675, 2.183}, {-14.562, 2.183}, {-13.449, 2.183}}},\n  {nom = \"Michilimackinac\", sac = \"sec\", fm = {-7.863, 2.591, 5.9, 4.9}, slots = {{-8.345, 3.278}, {-7.232, 3.278}, {-6.119, 3.278}, {-8.345, 2.165}, {-7.232, 2.165}, {-6.119, 2.165}}},\n  {nom = \"Niagara\", sac = \"sec\", fm = {4.551, -2.011, 5.9, 4.9}, slots = {{4.069, -1.324}, {5.182, -1.324}, {6.296, -1.324}, {4.069, -2.437}, {5.182, -2.437}, {6.296, -2.437}}}}\nlocal SETUP_FAIT = false\nlocal function objNom(n) for _, o in ipairs(getObjects()) do if o.getName() == n then return o end end end\nlocal function presences(l)\n  local f, m = 0, 0\n  if not l.fm then return 0, 0 end\n  for _, o in ipairs(getObjects()) do\n    local nm = o.getName()\n    if nm == \"Fort français\" or nm == \"Mission\" then\n      local p = o.getPosition()\n      if math.abs(p.x - l.fm[1] * F) <= l.fm[3] * F / 2 and math.abs(p.z - l.fm[2] * F) <= l.fm[4] * F / 2 then\n        if nm == \"Fort français\" then f = f + 1 else m = m + 1 end\n      end\n    end\n  end\n  return f, m\nend\nfunction setupPlateau()\n  if SETUP_FAIT then broadcastToAll(\"La mise en place du plateau a déjà été faite.\") return end\n  SETUP_FAIT = true\n  for _, n in ipairs({\"Castor sec\", \"Castor gras\", \"Tuiles secrètes\", \"Événements du mois\", \"Tuiles rouges du ravage\", \"Tuiles Rivière calme\", \"Associés de départ\", \"Rivière de recrutement\", \"Grands événements\", \"Nouvelles de Paris\", \"Prestige · Parti du Gouverneur\", \"Prestige · Parti de l’Intendant\", \"Enfants\", \"Matériel de départ\", \"Manigances\"}) do\n    local o = objNom(n) if o then pcall(function() o.shuffle() end) end\n  end\n  local sec, gras, secr = objNom(\"Castor sec\"), objNom(\"Castor gras\"), objNom(\"Tuiles secrètes\")\n  for _, l in ipairs(LIEUX) do\n    local f, m = presences(l)\n    local vis, cach, i = math.min(4, 1 + m + 2 * f), math.min(2, f), 1\n    if f + m == 0 then vis = 0 end   -- campement : aucune tuile\n    local src = (l.sac == \"gras\") and gras or sec\n    for _ = 1, vis do local s = l.slots[i]; i = i + 1\n      if src and s then src.takeObject({position = {s[1] * F, 3, s[2] * F}, rotation = {0, 180, 0}, smooth = false}) end end\n    for _ = 1, cach do local s = l.slots[i]; i = i + 1\n      if secr and s then secr.takeObject({position = {s[1] * F, 3, s[2] * F}, rotation = {0, 180, 180}, smooth = false}) end end\n  end\n  local calme = objNom(\"Tuiles Rivière calme\")   -- 4 des 5 tuiles, face cachée, sur la piste\n  if calme then for _, x in ipairs({-23.571, -21.144, -18.717, -16.29}) do calme.takeObject({position = {x * F, 3, 20.263 * F}, rotation = {0, 180, 180}, smooth = false}) end end\n  local enf = objNom(\"Enfants\")   -- 1 enfant au hasard par joueur, face visible\n  if enf then for _, p in ipairs({ENF[1], ENF[7], ENF[13]}) do enf.takeObject({position = {p[1] * F, 3, p[2] * F}, rotation = {0, 180, 0}, smooth = false}) end end\n  local asso = objNom(\"Associés de départ\")\n  if asso then Wait.time(function() for _, c in ipairs({\"Red\", \"Blue\", \"Green\"}) do pcall(function() asso.deal(3, c) end) end end, 1) end\n  UI.setAttribute(\"setup\", \"active\", \"false\")\n  broadcastToAll(\"Plateau mis en place : lacs garnis, paquets mélangés, 1 enfant chacun, 3 associés dans chaque main.\")\nend\nWait.time(function()   -- partie déjà mise en place (sac Castor sec entamé) : bouton masqué\n  local sec = objNom(\"Castor sec\")\n  if sec and sec.getQuantity() < 32 then SETUP_FAIT = true; UI.setAttribute(\"setup\", \"active\", \"false\") end\nend, 5)\n",
+  "LuaScript": "-- Castor et eau-de-vie : mise en place (une seule fois) et remise à taille des pièces.\n-- Aucune règle n'est automatisée.\nlocal LW, LD = 70.0, 68.25     -- taille du plan, en unités de plan\nlocal F = 1                 -- facteur plan -> table\nlocal DONE = false\nlocal LIEN, NK = {}, 0           -- cartes Prestige rattachées à un enfant (voir Familles)\nlocal SNAP = {{-2.836,20.319},{-1.68,20.319},{-0.524,20.319},{0.632,20.319},{1.788,20.319},{2.944,20.319},{4.1,20.319},{17.12,20.319},{18.275,20.319},{19.43,20.319},{20.585,20.319},{21.74,20.319},{22.895,20.319},{24.05,20.319},{25.205,20.319},{-23.571,20.263},{-21.144,20.263},{-18.717,20.263},{-16.29,20.263},{-17.796,27.515},{-16.484,27.515},{-15.172,27.515},{-13.859,27.515},{-12.547,27.515},{-11.234,27.515},{-9.922,27.515},{-8.61,27.515},{13.017,9.053},{14.122,9.053},{15.227,9.053},{16.332,9.053},{17.436,9.053},{18.541,9.053},{20.017,9.053},{21.122,9.053},{22.227,9.053},{23.331,9.053},{24.436,9.053},{25.541,9.053},{13.017,7.829},{14.122,7.829},{15.227,7.829},{16.332,7.829},{17.436,7.829},{18.541,7.829},{20.017,7.829},{21.122,7.829},{22.227,7.829},{23.331,7.829},{24.436,7.829},{25.541,7.829},{22.472,1.177},{23.848,1.177},{25.142,1.177},{22.472,-0.222},{23.848,-0.222},{25.142,-0.222},{22.472,-1.621},{23.848,-1.621},{25.142,-1.621},{22.472,-3.021},{23.848,-3.021},{25.142,-3.021},{14.625,5.139},{15.719,5.139},{16.813,5.139},{13.187,16.732},{13.187,15.693},{13.187,14.654},{20.308,16.732},{20.308,15.693},{20.308,14.654},{-30.5,19.628},{-30.5,13.427},{-30.5,7.342},{-30.5,1.247},{-30.5,-4.837}}   -- points d'accroche : pistes Ravages, Prix du castor et Rivière calme, cases Tour, rade de Québec, La Rochelle, ovales de Montréal, cases des partis\n\nlocal ENF = {{-28.69,-38.2},{-22.94,-38.2},{-17.19,-38.2},{-28.69,-47.75},{-22.94,-47.75},{-17.19,-47.75},{-7.201,-38.2},{-1.451,-38.2},{4.299,-38.2},{-7.201,-47.75},{-1.451,-47.75},{4.299,-47.75},{14.29,-38.2},{20.04,-38.2},{25.79,-38.2},{14.29,-47.75},{20.04,-47.75},{25.79,-47.75}}   -- places des cartes Enfants, 6 par joueur\nlocal POSS = {{-12.42,-49.95},{-12.42,-48.842},{-12.42,-47.733},{-12.42,-46.625},{-12.42,-45.517},{-12.42,-44.408},{-12.42,-43.3},{-12.42,-42.192},{9.069,-49.95},{9.069,-48.842},{9.069,-47.733},{9.069,-46.625},{9.069,-45.517},{9.069,-44.408},{9.069,-43.3},{9.069,-42.192},{30.56,-49.95},{30.56,-48.842},{30.56,-47.733},{30.56,-46.625},{30.56,-45.517},{30.56,-44.408},{30.56,-43.3},{30.56,-42.192}}   -- possessions de la famille, 8 par joueur, de bas en haut\n\nlocal function snaps(top)\n  local pts = {}\n  for _, p in ipairs(SNAP) do table.insert(pts, {position = {p[1] * F, top + 0.2, p[2] * F}, rotation_snap = false}) end\n  for t, L in pairs({enfant = ENF, possession = POSS}) do\n    for _, p in ipairs(L) do table.insert(pts, {position = {p[1] * F, top + 0.2, p[2] * F}, rotation = {0, 180, 0}, rotation_snap = true, tags = {t}}) end\n  end\n  pcall(function() Global.setSnapPoints(pts) end)\nend\n\nlocal function notes(o)\n  local ok, n = pcall(JSON.decode, o.getGMNotes() or \"\")\n  if ok and type(n) == \"table\" then return n end\nend\n\nlocal function fit(o, n)\n  if not n.w then return end\n  local b = o.getBoundsNormalized().size\n  if b.x <= 0.001 then return end\n  local s = o.getScale()\n  local kx = n.w * F / b.x\n  local kz = kx\n  if n.d and b.z > 0.001 then kz = n.d * F / b.z end   -- profondeur mesurée et corrigée : aucune pièce étirée\n  if n.y3 then o.setScale({s.x * kx, s.y * kx, s.z * kx}) else o.setScale({s.x * kx, s.y, s.z * kz}) end\nend\n\nlocal function tableInfo()\n  local tw, td, top = LW / 0.97, LD / 0.97, 1.0   -- pas de table TTS : le tapis de jeu sert de table, à l'échelle 1\n  local ok, t = pcall(function() return Tables.getTableObject() end)\n  if ok and t then\n    local b = t.getBounds()\n    if b.size.x > 5 then tw, td, top = b.size.x, b.size.z, b.center.y + b.size.y / 2 end\n  end\n  return tw, td, top\nend\n\nlocal function layout()\n  local tw, td, top = tableInfo()\n  F = math.min(tw * 0.97 / LW, td * 0.97 / LD)\n  local moved = {}\n  for _, o in ipairs(getObjects()) do\n    local n = notes(o)\n    if n and n.x then\n      o.setLock(true)\n      o.setRotation({0, n.ry or 180, n.fz or 0})\n      fit(o, n)\n      o.setPosition({n.x * F, top + (n.h or 0.5), n.z * F})\n      table.insert(moved, {o, n})\n    end\n  end\n  local okH, hands = pcall(function() return Hands.getHands() end)\n  if okH and hands then\n    for _, h in ipairs(hands) do\n      local n = notes(h)\n      if n and n.hand then\n        h.setPosition({n.x * F, top + 2.5, n.z * F})\n        h.setScale({n.hw * F, 5, 4 * F})\n        h.setRotation({0, 0, 0})\n      else\n        h.destruct()                -- mains par défaut de la table : retirées\n      end\n    end\n  end\n  snaps(top)\n  Wait.time(function()\n    for _, m in ipairs(moved) do\n      if not m[1].isDestroyed() and (not m[2].lock or m[2].drop) then m[1].setLock(false) end\n    end\n    Wait.time(function()\n      for _, m2 in ipairs(moved) do if m2[2].drop and not m2[1].isDestroyed() then m2[1].setLock(true) end end\n    end, 3)\n    for _, m in ipairs({}) do\n    end\n    DONE = true\n    broadcastToAll(\"Castor et eau-de-vie : table en place.\", {0.9, 0.8, 0.5})\n  end, 1.5)\nend\n\nlocal function allLoaded()\n  for _, o in ipairs(getObjects()) do\n    if o.loading_custom or o.spawning then return false end\n  end\n  return true\nend\n\nfunction onLoad(state)\n  if state and state ~= \"\" then\n    local ok, d = pcall(JSON.decode, state)\n    if ok and d and d.done then DONE = true; F = d.F or 1; LIEN = d.lien or {}; NK = d.nk or 0; local _, _, top = tableInfo(); snaps(top); return end\n  end\n  Wait.condition(layout, allLoaded, 30, layout)\nend\n\n\n\nfunction onSave()\n  return JSON.encode({done = DONE, F = F, lien = LIEN, nk = NK})\nend\n\n-- Une pièce qui sort d'un sac ou d'un paquet reprend sa taille.\nfunction onObjectLeaveContainer(container, o)\n  local n = notes(o)\n  if not (n and n.w) then return end\n  if n.face == \"down\" then o.setRotation({0, 180, 180}) elseif n.face == \"up\" then o.setRotation({0, 180, 0}) end\n  Wait.condition(function() if not o.isDestroyed() then fit(o, n) end end,\n    function() return o.isDestroyed() or (not o.spawning and not o.loading_custom) end, 10)\nend\n\n-- Capital circulant (livret) : valeur « capital » de la piste Livres + cargaisons (10 au plus) + parts − valeur sous la case du marqueur Crédit.\n-- Ce qui est en expédition ne compte pas. Les sacs d'entrepôt affichent leur contenu à chaque entrée / sortie ;\n-- le capital se recalcule avec le bouton « Calculer le capital » (haut droite de l'écran) ou clic droit sur le compteur.\nlocal LIV0, PRIX4, PAS = -21.073, 20.585, 1.155\nlocal COUL = {[\"rouge\"] = {0.659, 0.196, 0.165}, [\"bleu\"] = {0.184, 0.369, 0.557}, [\"vert\"] = {0.306, 0.478, 0.173}}\nlocal NOMS = {[\"marchandises\"] = \"Marchandises\", [\"eau-de-vie\"] = \"Eau-de-vie\", [\"moyen canot\"] = \"Moyens canots\", [\"grand canot\"] = \"Grands canots\", [\"castor\"] = \"Fourrures\"}\nlocal CAPL = {0,1,2,3,4,5,6,7,7,8,9,10,10,11,11,12,12,13,13,14,14,14,14,15,15,15,15,15,15,15,15}   -- valeur « capital » imprimée sous chaque case de la piste Livres (0 à 30+)\nlocal function palier(n) if n >= 30 then return 15 end return CAPL[n + 1] or 0 end\nlocal function arrondi(v) return math.floor(v + 0.5) end\nlocal SOUP0, SOUPAS = 1.365, 0.665   -- piste Soupçon du plateau du joueur : case 0, pas\nlocal CRE0 = -9.523                  -- piste Crédit : x de la case 0 (les cases montent vers la gauche, pas PAS)\nlocal DETTE = {0, 1, 2, 4, 6, 8, 11, 14, 17, 17, 17}   -- valeur « capital » retirée, cases 0 à 10\nfunction rien() end\nlocal function sac(o) local g = o.getGMNotes() or \"\" if g:find('\"pm\"', 1, true) then local n = notes(o) if n and n.pm then return n end end end\nlocal function afficheSac(b, n)\n  local q = b.getQuantity()\n  b.setName(\"Entrepôt · \" .. (NOMS[n.k] or n.k) .. \" (\" .. n.pm .. \") : \" .. q)\n  local ok, bs = pcall(function() return b.getButtons() end)\n  if ok and bs and #bs > 0 then b.editButton({index = 0, label = tostring(q)}) return q end\n  local sc = 1 / b.getScale().x\n  b.createButton({click_function = \"rien\", function_owner = Global, label = tostring(q), position = {0, 0.11, 0.77},\n    scale = {sc, sc, sc}, width = 340, height = 300, font_size = 260,\n    color = {0.16, 0.14, 0.09}, font_color = {0.96, 0.92, 0.84}, hover_color = {0.16, 0.14, 0.09}, press_color = {0.16, 0.14, 0.09}})\n  return q\nend\nlocal function capital()\n  local sacs, cpt, parts, cartes, livres, prix, jch, exps, plat, soup, cre = {}, {}, {}, {}, {}, nil, {}, {}, {}, {}, {}\n  for _, o in ipairs(getObjects()) do\n    local nm = o.getName()\n    local n = sac(o)\n    if n then sacs[n.pm] = sacs[n.pm] or {}; sacs[n.pm][n.k] = afficheSac(o, n)\n    elseif nm:find(\"^Capital circulant \") then cpt[nm:sub(19)] = o\n    elseif nm:find(\"^Part \") then table.insert(parts, o)\n    elseif (nm:find(\"^Marchandise \") or nm:find(\"^Eau%-de%-vie \")) and o.getQuantity() == -1 then table.insert(jch, o)\n    elseif nm:find(\"^Expédition \") and o.type == \"Card\" then table.insert(exps, o)\n    elseif nm:find(\"^Carte de navire\") or nm:find(\"^Carte de distillerie\") then table.insert(cartes, o)\n    elseif nm:find(\"^Livres \") then livres[nm:sub(8)] = o\n    elseif nm:find(\"^Plateau du joueur \") then plat[nm:sub(19)] = o\n    elseif nm:find(\"^Soupçon \") then soup[nm:sub(10)] = o\n    elseif nm:find(\"^Crédit \") then cre[nm:sub(9)] = o\n    elseif nm == \"Prix du castor\" then prix = o end\n  end\n  local p = 0\n  if prix then p = math.max(1, math.min(8, 4 + arrondi((prix.getPosition().x - PRIX4 * F) / (PAS * F)))) end\n  for c, ct in pairs(cpt) do\n    local q = sacs[c] or {}\n    local transit = 0   -- cargaisons du joueur hors entrepôt et hors expédition : navires, rades\n    for _, j in ipairs(jch) do\n      local nj = j.getName()\n      if nj == \"Marchandise \" .. c or nj == \"Eau-de-vie \" .. c then\n        local jp, dedans = j.getPosition(), false\n        for _, e in ipairs(exps) do local eb = e.getBounds()\n          if math.abs(jp.x - eb.center.x) <= eb.size.x / 2 and math.abs(jp.z - eb.center.z) <= eb.size.z / 2 then dedans = true break end end\n        if not dedans then transit = transit + 1 end\n      end\n    end\n    local charges = math.min(10, (q[\"marchandises\"] or 0) + (q[\"eau-de-vie\"] or 0) + transit)\n    local np = 0\n    for _, pt in ipairs(parts) do\n      if pt.getName() == \"Part \" .. c then\n        local pp = pt.getPosition()\n        for _, ca in ipairs(cartes) do\n          local bb = ca.getBounds()\n          if math.abs(pp.x - bb.center.x) <= bb.size.x / 2 and math.abs(pp.z - bb.center.z) <= bb.size.z / 2 then np = np + 1 break end\n        end\n      end\n    end\n    local nl = 0\n    if livres[c] then\n      nl = math.max(0, arrondi((livres[c].getPosition().x - LIV0 * F) / (PAS * F)))\n      local rz = livres[c].getRotation().z\n      if rz > 90 and rz < 270 then nl = nl + 30 end   -- face « +30 » : la piste repart de 0, le palier vaut 15\n    end\n    local ns = 0\n    if soup[c] and plat[c] then\n      ns = math.max(0, math.min(6, arrondi(((soup[c].getPosition().x - plat[c].getPosition().x) / F - SOUP0) / SOUPAS)))\n    end\n    local nd = 0\n    if cre[c] then\n      local k = math.max(0, math.min(10, arrondi((CRE0 * F - cre[c].getPosition().x) / (PAS * F))))\n      nd = DETTE[k + 1]\n    end\n    local total = tostring(math.max(0, charges + np + palier(nl) - nd))\n    local cc = COUL[c] or {0.16, 0.14, 0.09}\n    local ok, bs = pcall(function() return ct.getButtons() end)\n    if ok and bs and #bs > 0 then ct.editButton({index = 0, label = total})\n    else\n      local sc = 1 / ct.getScale().x\n      ct.createButton({click_function = \"boutonCapital\", function_owner = Global, label = total, position = {0, 0.11, 0},\n        scale = {sc, sc, sc}, width = 0, height = 0, font_size = 520, tooltip = \"Recalculer le capital\",\n        color = cc, font_color = {1, 1, 1}, hover_color = cc, press_color = cc})\n    end\n  end\nend\nfunction majCapital() pcall(capital) end\nfunction boutonCapital() majCapital() end\nlocal function majSac(c) Wait.frames(function() if c and not c.isDestroyed() then local n = sac(c) if n then afficheSac(c, n) end end end, 1) end\n-- Cartes Expédition : points d'aimantation du congé (ou du coureur) et des voyageurs, posés quand la carte arrive sur la table.\nlocal EXPSNAP = {grand = {{195.0, 283.0}, {493.0, 283.0}, {695.0, 283.0}, {897.0, 283.0}}, moyen = {{195.0, 283.0}, {560.3, 283.0}, {829.7, 283.0}}, coureur = {{191.0, 424.0}}}\nlocal function snapsExp(o)\n  if not o or o.isDestroyed() or o.type ~= \"Card\" then return end\n  local nm = o.getName()\n  if not nm:find(\"^Expédition \") then return end\n  local pts = nm:find(\"Grand canot\") and EXPSNAP.grand or (nm:find(\"Moyen canot\") and EXPSNAP.moyen or EXPSNAP.coureur)\n  local b = o.getBounds(); local sp = {}\n  for _, p in ipairs(pts) do\n    local w = {b.center.x + (p[1] / 1050 - 0.5) * b.size.x, b.center.y + b.size.y / 2, b.center.z - (p[2] / 750 - 0.5) * b.size.z}\n    table.insert(sp, {position = o.positionToLocal(w), rotation_snap = false})\n  end\n  pcall(function() o.setSnapPoints(sp) end)\nend\nlocal function snapsTous() for _, o in ipairs(getObjects()) do pcall(snapsExp, o) end end\nlocal function snapsW()\n  for _, o in ipairs(getObjects()) do\n    local g = o.getGMNotes() or \"\"\n    if g:find('\"snapw\"', 1, true) then\n      local n = notes(o)\n      if n and n.snapw then\n        local p, sp = o.getPosition(), {}\n        local bb = o.getBounds(); local top = bb.center.y + bb.size.y / 2\n        for _, v in ipairs(n.snapw) do\n          local lp = o.positionToLocal({p.x + v[1] * F, top, p.z + v[2] * F})\n          table.insert(sp, {position = lp, rotation = {0, 0, 0}, rotation_snap = v[3] == 1})\n        end\n        pcall(function() o.setSnapPoints(sp) end)\n      end\n    end\n  end\nend\nlocal ancienSortie = onObjectLeaveContainer\nfunction onObjectLeaveContainer(c, o) if ancienSortie then ancienSortie(c, o) end majSac(c)\n  Wait.condition(function() Wait.time(function() pcall(snapsExp, o) end, 0.6) end, function() return o.isDestroyed() or not o.spawning end, 10)\nend\nfunction onObjectEnterContainer(c, o) majSac(c) end\nlocal function menus()\n  for _, o in ipairs(getObjects()) do\n    if o.getName():find(\"^Capital circulant \") then pcall(function() o.addContextMenuItem(\"Recalculer le capital\", function() majCapital() end) end) end\n  end\nend\nWait.time(function() menus(); majCapital(); snapsTous(); snapsW() end, 4)\nWait.condition(function() Wait.time(snapsW, 4) end, allLoaded, 60, function() snapsW() end)   -- images lentes : points d’accroche reposés après la mise à l’échelle\n\n-- Familles (v3.81) : les cartes Prestige se glissent sous la carte Enfant, seul leur bandeau dépasse. Gauche : Éducation ; haut : Charge puis Titre de noblesse ;\n-- droite : Mariage ou vœux ; bas : Faits d'éclat. LIEN[carte] = {e = enfant, k = ordre d'arrivée} ; les cartes suivent l'enfant quand on le déplace.\nlocal LV, LH = 3.5 * 170 / 600, 4.9 * 190 / 840   -- largeur des bandeaux (côtés, haut et bas)\nlocal function fam(o)\n  if not o or o.isDestroyed() or o.type ~= \"Card\" then return end\n  local n = notes(o)\n  if n and n.pr then return n end\nend\nlocal function enfants()\n  local t = {}\n  for _, o in ipairs(getObjects()) do local n = fam(o) if n and n.pr == \"enfant\" and not o.is_face_down then table.insert(t, {o, n}) end end\n  return t\nend\nlocal function sol(p)   -- hauteur de la table (ou du plateau) sous la famille, sans compter les cartes\n  local y\n  pcall(function()\n    for _, h in ipairs(Physics.cast({origin = {p.x, 12, p.z}, direction = {0, -1, 0}, type = 1, max_distance = 14})) do\n      local t = h.hit_object and h.hit_object.type\n      if t ~= \"Card\" and t ~= \"Deck\" and t ~= \"Hand\" and (not y or h.point.y > y) then y = h.point.y end\n    end\n  end)\n  return y or 1\nend\nlocal function membres(e, sauf)\n  local m = {gauche = {}, droite = {}, charge = {}, titre = {}, bas = {}}\n  for g, l in pairs(LIEN) do\n    if l.e == e.guid and g ~= sauf then\n      local c = getObjectFromGUID(g); local n = fam(c)\n      if not n or not m[n.pr] then LIEN[g] = nil else table.insert(m[n.pr], {c, l.k}) end\n    end\n  end\n  table.sort(m.bas, function(a, b) return a[2] < b[2] end)\n  return m\nend\nlocal function range(e)   -- remet toute la famille en place, bien droite, l'enfant au-dessus\n  if not fam(e) or e.held_by_color then return end\n  local m, L, top = membres(e), {}, 0\n  local function pose(c, dx, dz, niv)\n    if c.held_by_color then return end\n    table.insert(L, {c, dx, dz, niv}); top = math.max(top, niv + 1)\n  end\n  for i, v in ipairs(m.bas) do pose(v[1], 0, -i * LH, #m.bas - i) end\n  for _, v in ipairs(m.titre) do pose(v[1], 0, (#m.charge > 0 and 2 or 1) * LH, 0) end\n  for _, v in ipairs(m.charge) do pose(v[1], 0, LH, #m.titre) end\n  for _, v in ipairs(m.gauche) do pose(v[1], -LV, 0, 0) end\n  for _, v in ipairs(m.droite) do pose(v[1], LV, 0, 0) end\n  if #L == 0 then return end\n  table.insert(L, {e, 0, 0, top})\n  local p = e.getPosition(); local y = sol(p)\n  local ep = math.max(0.01, math.min(0.25, e.getBoundsNormalized().size.y)) + 0.003\n  for _, v in ipairs(L) do\n    v[1].setLock(true)\n    v[1].setRotation({0, 180, v[1].is_face_down and 180 or 0})\n    v[1].setPosition({p.x + v[2] * F, y + (v[4] + 0.5) * ep, p.z + v[3] * F})\n  end\n  Wait.time(function() for _, v in ipairs(L) do if not v[1].isDestroyed() then v[1].setLock(false) end end end, 0.3)\nend\nlocal function cible(c, n)   -- l'enfant sur lequel, ou à côté duquel, la carte est posée\n  local p, best, bd = c.getPosition(), nil, 1e9\n  for _, v in ipairs(enfants()) do\n    local e, ne = v[1], v[2]\n    if (n.sexe == \"deux\" or n.sexe == ne.sexe) and not e.held_by_color then\n      local q = e.getPosition(); local dx, dz = (p.x - q.x) / F, (p.z - q.z) / F\n      local P = {}\n      if n.pr == \"gauche\" then P = {{-LV, 0}} elseif n.pr == \"droite\" then P = {{LV, 0}}\n      elseif n.pr == \"bas\" then for i = 1, #membres(e, c.guid).bas + 1 do P[i] = {0, -i * LH} end\n      else P = {{0, LH}, {0, 2 * LH}} end\n      local pres = math.abs(dx) < 1.75 and math.abs(dz) < 2.45\n      for _, s in ipairs(P) do if (dx - s[1]) ^ 2 + (dz - s[2]) ^ 2 < 1.2 then pres = true end end\n      local d = dx * dx + dz * dz\n      if pres and d < bd then best, bd = e, d end\n    end\n  end\n  return best\nend\nlocal function enfantDe(c) local l = LIEN[c.guid] return l and getObjectFromGUID(l.e) end\nlocal traite\nlocal function reprend(e, pr)   -- la place se libère : la carte du même côté déjà posée sur l'enfant la prend\n  if not fam(e) or pr == \"bas\" then return end\n  for _, o in ipairs(getObjects()) do\n    local n = fam(o)\n    if n and n.pr == pr and not LIEN[o.guid] and not o.held_by_color and cible(o, n) == e then traite(o) return end\n  end\nend\nfunction traite(c)   -- une carte Enfant ou Prestige vient d'être posée\n  local n = fam(c)\n  if not n or c.held_by_color then return end\n  if n.pr == \"enfant\" then range(c) return end\n  if n.pr == \"possession\" then return end\n  local avant, e = enfantDe(c), cible(c, n)\n  if e then\n    local pris = membres(e, c.guid)[n.pr]\n    if n.pr ~= \"bas\" and pris[1] then e = nil end   -- côté déjà pris : la carte n'est pas rattachée\n  end\n  if not e then LIEN[c.guid] = nil\n  elseif not (avant and avant.guid == e.guid) then NK = NK + 1; LIEN[c.guid] = {e = e.guid, k = NK} end\n  if avant and avant ~= e then range(avant); reprend(avant, n.pr) end\n  if e then range(e) end\nend\nlocal function snapsFam(o)   -- points d'accroche attachés à la carte Enfant : ils se déplacent avec elle\n  local n = fam(o)\n  if not n or n.pr ~= \"enfant\" then return end\n  local b, sp = o.getBounds(), {}\n  local function pt(dx, dz, t)\n    table.insert(sp, {position = o.positionToLocal({b.center.x + dx * F, b.center.y, b.center.z + dz * F}), rotation = {0, 0, 0}, rotation_snap = true, tags = {t .. \" \" .. n.sexe}})\n  end\n  pt(-LV, 0, \"gauche\"); pt(LV, 0, \"droite\"); pt(0, LH, \"haut\"); pt(0, 2 * LH, \"haut\")\n  for i = 1, 6 do pt(0, -i * LH, \"bas\") end\n  pcall(function() o.setSnapPoints(sp) end)\nend\nfunction onObjectDrop(_, o)\n  if fam(o) then Wait.time(function() if not o.isDestroyed() then traite(o) end end, 0.4) end\nend\n-- Deux cartes d'une même famille (ou deux possessions) ne doivent pas former un paquet.\nlocal function zoneFamilles(o) return o.getPosition().z < -33.5 * F end\nfunction tryObjectEnterContainer(c, o)\n  local a, b = fam(c), fam(o)\n  if not (a and b) then return true end\n  if a.pr == \"enfant\" then return b.pr == \"enfant\" and c.is_face_down end\n  if b.pr == \"enfant\" then return false end\n  return not (LIEN[c.guid] or cible(o, b) or zoneFamilles(c))\nend\nlocal SEPARE = {}\nlocal function separe(c)   -- secours : si le jeu a quand même fait un paquet de 2 cartes, on les sépare\n  if c.isDestroyed() or SEPARE[c.guid] or c.type ~= \"Deck\" or c.getName() ~= \"\" or c.getQuantity() ~= 2 then return end\n  local lie = false\n  for _, i in ipairs(c.getObjects()) do\n    local ok, n = pcall(JSON.decode, i.gm_notes or \"\")\n    if not (ok and type(n) == \"table\" and n.pr) then return end\n    if LIEN[i.guid] or zoneFamilles(c) then lie = true end\n  end\n  if not lie then return end\n  SEPARE[c.guid] = true\n  local p = c.getPosition()\n  local a = c.takeObject({position = {p.x, p.y + 2, p.z}, smooth = false})\n  local b = c.remainder\n  for i, x in ipairs({a, b}) do\n    if x then\n      x.setLock(true)\n      Wait.condition(function() if x.isDestroyed() then return end\n        if fam(x).pr == \"possession\" then x.setPosition({p.x, p.y + 0.1 * i, p.z + (i - 1) * LH * F}) end\n        x.setLock(false); traite(x) end, function() return x.isDestroyed() or not x.spawning end, 5)\n    end\n  end\nend\nlocal entreeAvant, sortieAvant = onObjectEnterContainer, onObjectLeaveContainer\nfunction onObjectEnterContainer(c, o)\n  if entreeAvant then entreeAvant(c, o) end\n  if c.type == \"Deck\" and c.getName() == \"\" then Wait.frames(function() pcall(separe, c) end, 3)\n  else   -- carte défaussée, ou enfant mort remis dans son paquet : plus aucun lien\n    local n, e = notes(o), enfantDe(o)\n    LIEN[o.guid] = nil\n    if e and n and n.pr then Wait.time(function() range(e); reprend(e, n.pr) end, 0.2) end\n    for g, l in pairs(LIEN) do if l.e == o.guid then LIEN[g] = nil end end\n  end\nend\nfunction onObjectLeaveContainer(c, o)\n  if sortieAvant then sortieAvant(c, o) end\n  Wait.condition(function() Wait.time(function() pcall(snapsFam, o) end, 0.8) end, function() return o.isDestroyed() or not o.spawning end, 10)\nend\nWait.time(function() for _, v in ipairs(enfants()) do snapsFam(v[1]) end end, 4)\n\n-- Mise en place du plateau (bouton en haut à gauche) : seuls les comptoirs avec fort ou mission sont garnis :\n-- 1 tuile visible, +1 par mission, +2 et 1 jeton caché par fort (au plus 4 visibles, 2 cachés) ; le lac Supérieur tire dans Castor gras.\nlocal LIEUX = {{nom = \"Nipigon\", sac = \"gras\", fm = {-12.187, 14.338, 5.9, 4.9}, slots = {{-12.669, 15.024}, {-11.556, 15.024}, {-10.442, 15.024}, {-12.669, 13.911}, {-11.556, 13.911}, {-10.442, 13.911}}},\n  {nom = \"Michipicoten\", sac = \"gras\", fm = {-4.931, 12.296, 5.9, 4.9}, slots = {{-5.414, 12.983}, {-4.3, 12.983}, {-3.187, 12.983}, {-5.414, 11.87}, {-4.3, 11.87}, {-3.187, 11.87}}},\n  {nom = \"Chagouamigon\", sac = \"gras\", fm = {-21.558, 7.694, 5.9, 4.9}, slots = {{-22.04, 8.381}, {-20.927, 8.381}, {-19.813, 8.381}, {-22.04, 7.268}, {-20.927, 7.268}, {-19.813, 7.268}}},\n  {nom = \"Saint-Joseph\", sac = \"sec\", fm = {-12.539, -3.866, 5.9, 4.9}, slots = {{-13.022, -3.18}, {-11.908, -3.18}, {-10.795, -3.18}, {-13.022, -4.293}, {-11.908, -4.293}, {-10.795, -4.293}}},\n  {nom = \"Fort Frontenac\", sac = \"sec\", fm = {11.937, -1.936, 5.9, 4.9}, slots = {{11.454, -1.25}, {12.568, -1.25}, {13.681, -1.25}, {11.454, -2.363}, {12.568, -2.363}, {13.681, -2.363}}},\n  {nom = \"Baie des Puants\", sac = \"sec\", fm = {-15.193, 2.61, 5.9, 4.9}, slots = {{-15.675, 3.297}, {-14.562, 3.297}, {-13.449, 3.297}, {-15.675, 2.183}, {-14.562, 2.183}, {-13.449, 2.183}}},\n  {nom = \"Michilimackinac\", sac = \"sec\", fm = {-7.863, 2.591, 5.9, 4.9}, slots = {{-8.345, 3.278}, {-7.232, 3.278}, {-6.119, 3.278}, {-8.345, 2.165}, {-7.232, 2.165}, {-6.119, 2.165}}},\n  {nom = \"Niagara\", sac = \"sec\", fm = {4.551, -2.011, 5.9, 4.9}, slots = {{4.069, -1.324}, {5.182, -1.324}, {6.296, -1.324}, {4.069, -2.437}, {5.182, -2.437}, {6.296, -2.437}}}}\nlocal SETUP_FAIT = false\nlocal function objNom(n) for _, o in ipairs(getObjects()) do if o.getName() == n then return o end end end\nlocal function presences(l)\n  local f, m = 0, 0\n  if not l.fm then return 0, 0 end\n  for _, o in ipairs(getObjects()) do\n    local nm = o.getName()\n    if nm == \"Fort français\" or nm == \"Mission\" then\n      local p = o.getPosition()\n      if math.abs(p.x - l.fm[1] * F) <= l.fm[3] * F / 2 and math.abs(p.z - l.fm[2] * F) <= l.fm[4] * F / 2 then\n        if nm == \"Fort français\" then f = f + 1 else m = m + 1 end\n      end\n    end\n  end\n  return f, m\nend\nfunction setupPlateau()\n  if SETUP_FAIT then broadcastToAll(\"La mise en place du plateau a déjà été faite.\") return end\n  SETUP_FAIT = true\n  for _, n in ipairs({\"Castor sec\", \"Castor gras\", \"Tuiles secrètes\", \"Événements du mois\", \"Tuiles rouges du ravage\", \"Tuiles Rivière calme\", \"Associés de départ\", \"Rivière de recrutement\", \"Grands événements\", \"Nouvelles de Paris\", \"Prestige · Parti du Gouverneur\", \"Prestige · Parti de l’Intendant\", \"Enfants\", \"Matériel de départ\", \"Manigances\"}) do\n    local o = objNom(n) if o then pcall(function() o.shuffle() end) end\n  end\n  local sec, gras, secr = objNom(\"Castor sec\"), objNom(\"Castor gras\"), objNom(\"Tuiles secrètes\")\n  for _, l in ipairs(LIEUX) do\n    local f, m = presences(l)\n    local vis, cach, i = math.min(4, 1 + m + 2 * f), math.min(2, f), 1\n    if f + m == 0 then vis = 0 end   -- campement : aucune tuile\n    local src = (l.sac == \"gras\") and gras or sec\n    for _ = 1, vis do local s = l.slots[i]; i = i + 1\n      if src and s then src.takeObject({position = {s[1] * F, 3, s[2] * F}, rotation = {0, 180, 0}, smooth = false}) end end\n    for _ = 1, cach do local s = l.slots[i]; i = i + 1\n      if secr and s then secr.takeObject({position = {s[1] * F, 3, s[2] * F}, rotation = {0, 180, 180}, smooth = false}) end end\n  end\n  local calme = objNom(\"Tuiles Rivière calme\")   -- 4 des 5 tuiles, face cachée, sur la piste\n  if calme then for _, x in ipairs({-23.571, -21.144, -18.717, -16.29}) do calme.takeObject({position = {x * F, 3, 20.263 * F}, rotation = {0, 180, 180}, smooth = false}) end end\n  local asso = objNom(\"Associés de départ\")\n  if asso then Wait.time(function() for _, c in ipairs({\"Red\", \"Blue\", \"Green\"}) do pcall(function() asso.deal(3, c) end) end end, 1) end\n  UI.setAttribute(\"setup\", \"active\", \"false\")\n  broadcastToAll(\"Plateau mis en place : lacs garnis, paquets mélangés, 3 associés dans chaque main.\")\nend\nWait.time(function()   -- partie déjà mise en place (sac Castor sec entamé) : bouton masqué\n  local sec = objNom(\"Castor sec\")\n  if sec and sec.getQuantity() < 32 then SETUP_FAIT = true; UI.setAttribute(\"setup\", \"active\", \"false\") end\nend, 5)\n",
   "LuaScriptState": "",
   "XmlUI": "<Button id=\"setup\" onClick=\"setupPlateau\" rectAlignment=\"UpperLeft\" offsetXY=\"20 -70\" width=\"200\" height=\"40\" fontSize=\"18\" color=\"#2A2418\" textColor=\"#F4EBD6\">Set up du plateau</Button><Button id=\"capital\" onClick=\"boutonCapital\" rectAlignment=\"UpperRight\" offsetXY=\"-20 -70\" width=\"200\" height=\"40\" fontSize=\"18\" color=\"#2A2418\" textColor=\"#F4EBD6\">Calculer le capital</Button>",
   "ObjectStates": [
@@ -81,13 +81,13 @@
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
-        "scaleX": 8.1375,
+        "scaleX": 6.16,
         "scaleY": 1.0,
-        "scaleZ": 8.1375
+        "scaleZ": 6.16
       },
       "Nickname": "Plateau du joueur rouge",
       "Description": "",
-      "GMNotes": "{\"w\": 16.275, \"x\": -20.86, \"z\": -27.825, \"h\": 0.15, \"d\": 10.5, \"cap\": \"rouge\", \"snapw\": [[-5.933, 1.199, 1], [-1.977, 1.199, 1], [1.977, 1.199, 1], [5.933, 1.199, 1], [3.062, 4.694, 0], [3.78, 4.694, 0], [4.497, 4.694, 0], [5.215, 4.694, 0], [5.933, 4.694, 0], [6.65, 4.694, 0], [7.367, 4.694, 0]], \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 12.32, \"x\": -20.86, \"z\": -27.825, \"h\": 0.15, \"d\": 10.5, \"cap\": \"rouge\", \"snapw\": [[-3.92, 0.884, 1], [0.0, 0.884, 1], [3.92, 0.884, 1], [1.365, 4.567, 0], [2.03, 4.567, 0], [2.695, 4.567, 0], [3.36, 4.567, 0], [4.025, 4.567, 0], [4.69, 4.567, 0], [5.355, 4.567, 0]], \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -100,8 +100,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v80_0.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v80_0.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v82_0.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v82_0.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -122,13 +122,13 @@
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
-        "scaleX": 8.1375,
+        "scaleX": 6.16,
         "scaleY": 1.0,
-        "scaleZ": 8.1375
+        "scaleZ": 6.16
       },
       "Nickname": "Plateau du joueur bleu",
       "Description": "",
-      "GMNotes": "{\"w\": 16.275, \"x\": 0.629, \"z\": -27.825, \"h\": 0.15, \"d\": 10.5, \"cap\": \"bleu\", \"snapw\": [[-5.933, 1.199, 1], [-1.977, 1.199, 1], [1.977, 1.199, 1], [5.933, 1.199, 1], [3.062, 4.694, 0], [3.78, 4.694, 0], [4.497, 4.694, 0], [5.215, 4.694, 0], [5.933, 4.694, 0], [6.65, 4.694, 0], [7.367, 4.694, 0]], \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 12.32, \"x\": 0.629, \"z\": -27.825, \"h\": 0.15, \"d\": 10.5, \"cap\": \"bleu\", \"snapw\": [[-3.92, 0.884, 1], [0.0, 0.884, 1], [3.92, 0.884, 1], [1.365, 4.567, 0], [2.03, 4.567, 0], [2.695, 4.567, 0], [3.36, 4.567, 0], [4.025, 4.567, 0], [4.69, 4.567, 0], [5.355, 4.567, 0]], \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -141,8 +141,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v80_1.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v80_1.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v82_1.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v82_1.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -163,13 +163,13 @@
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
-        "scaleX": 8.1375,
+        "scaleX": 6.16,
         "scaleY": 1.0,
-        "scaleZ": 8.1375
+        "scaleZ": 6.16
       },
       "Nickname": "Plateau du joueur vert",
       "Description": "",
-      "GMNotes": "{\"w\": 16.275, \"x\": 22.12, \"z\": -27.825, \"h\": 0.15, \"d\": 10.5, \"cap\": \"vert\", \"snapw\": [[-5.933, 1.199, 1], [-1.977, 1.199, 1], [1.977, 1.199, 1], [5.933, 1.199, 1], [3.062, 4.694, 0], [3.78, 4.694, 0], [4.497, 4.694, 0], [5.215, 4.694, 0], [5.933, 4.694, 0], [6.65, 4.694, 0], [7.367, 4.694, 0]], \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 12.32, \"x\": 22.12, \"z\": -27.825, \"h\": 0.15, \"d\": 10.5, \"cap\": \"vert\", \"snapw\": [[-3.92, 0.884, 1], [0.0, 0.884, 1], [3.92, 0.884, 1], [1.365, 4.567, 0], [2.03, 4.567, 0], [2.695, 4.567, 0], [3.36, 4.567, 0], [4.025, 4.567, 0], [4.69, 4.567, 0], [5.355, 4.567, 0]], \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -182,8 +182,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v80_2.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v80_2.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v82_2.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/pmat_v82_2.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -6717,7 +6717,7 @@
       },
       "Nickname": "Carte de navire · L’Aigle d’Or",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 10.675, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.269, -0.042, 0], [0.199, -0.042, 0], [0.669, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 10.675, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.266, -0.042, 0], [0.203, -0.042, 0], [0.672, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -6730,8 +6730,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_1.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_1.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_1.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_1.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -6746,9 +6746,9 @@
       "GUID": "c9bf04",
       "Name": "Custom_Tile",
       "Transform": {
-        "posX": 29.79,
+        "posX": 29.783,
         "posY": 2.0,
-        "posZ": 10.57,
+        "posZ": 10.626,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -6758,7 +6758,7 @@
       },
       "Nickname": "Navire · L’Aigle d’Or",
       "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-      "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+      "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
       "ColorDiffuse": {
         "r": 0.2901960784313726,
         "g": 0.2,
@@ -6787,9 +6787,9 @@
           "GUID": "09a2c9",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 10.57,
+            "posZ": 10.626,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -6799,7 +6799,7 @@
           },
           "Nickname": "Navire · L’Aigle d’Or",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -6828,9 +6828,9 @@
           "GUID": "64c71c",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 10.57,
+            "posZ": 10.626,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -6840,7 +6840,7 @@
           },
           "Nickname": "Navire · L’Aigle d’Or",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -6869,9 +6869,9 @@
           "GUID": "5a62e8",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 10.57,
+            "posZ": 10.626,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -6881,7 +6881,7 @@
           },
           "Nickname": "Navire · L’Aigle d’Or",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -6924,7 +6924,7 @@
       },
       "Nickname": "Carte de navire · Le Courageux",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 10.675, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.269, -0.042, 0], [0.199, -0.042, 0], [0.669, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 10.675, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.266, -0.042, 0], [0.203, -0.042, 0], [0.672, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -6937,8 +6937,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_2.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_2.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_2.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_2.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -6953,9 +6953,9 @@
       "GUID": "d1ce16",
       "Name": "Custom_Tile",
       "Transform": {
-        "posX": 34.69,
+        "posX": 34.683,
         "posY": 2.0,
-        "posZ": 10.57,
+        "posZ": 10.626,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -6965,7 +6965,7 @@
       },
       "Nickname": "Navire · Le Courageux",
       "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-      "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+      "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
       "ColorDiffuse": {
         "r": 0.2901960784313726,
         "g": 0.2,
@@ -6994,9 +6994,9 @@
           "GUID": "b878cf",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 10.57,
+            "posZ": 10.626,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7006,7 +7006,7 @@
           },
           "Nickname": "Navire · Le Courageux",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7035,9 +7035,9 @@
           "GUID": "59c41c",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 10.57,
+            "posZ": 10.626,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7047,7 +7047,7 @@
           },
           "Nickname": "Navire · Le Courageux",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7076,9 +7076,9 @@
           "GUID": "c94847",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 10.57,
+            "posZ": 10.626,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7088,7 +7088,7 @@
           },
           "Nickname": "Navire · Le Courageux",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 10.57, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 10.626, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7131,7 +7131,7 @@
       },
       "Nickname": "Carte de navire · Le Jardin de Hollande",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 8.225, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.269, -0.042, 0], [0.199, -0.042, 0], [0.669, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 8.225, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.266, -0.042, 0], [0.203, -0.042, 0], [0.672, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -7144,8 +7144,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_3.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_3.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_3.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_3.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -7160,9 +7160,9 @@
       "GUID": "c58810",
       "Name": "Custom_Tile",
       "Transform": {
-        "posX": 29.79,
+        "posX": 29.783,
         "posY": 2.0,
-        "posZ": 8.12,
+        "posZ": 8.176,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -7172,7 +7172,7 @@
       },
       "Nickname": "Navire · Le Jardin de Hollande",
       "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-      "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+      "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
       "ColorDiffuse": {
         "r": 0.2901960784313726,
         "g": 0.2,
@@ -7201,9 +7201,9 @@
           "GUID": "ec27bc",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 8.12,
+            "posZ": 8.176,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7213,7 +7213,7 @@
           },
           "Nickname": "Navire · Le Jardin de Hollande",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7242,9 +7242,9 @@
           "GUID": "fd0e0e",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 8.12,
+            "posZ": 8.176,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7254,7 +7254,7 @@
           },
           "Nickname": "Navire · Le Jardin de Hollande",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7283,9 +7283,9 @@
           "GUID": "bb59d7",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 8.12,
+            "posZ": 8.176,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7295,7 +7295,7 @@
           },
           "Nickname": "Navire · Le Jardin de Hollande",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7338,7 +7338,7 @@
       },
       "Nickname": "Carte de navire · Le Saint-Jean-Baptiste",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 8.225, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.269, -0.042, 0], [0.199, -0.042, 0], [0.669, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 8.225, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.266, -0.042, 0], [0.203, -0.042, 0], [0.672, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -7351,8 +7351,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_4.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_4.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_4.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_4.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -7367,9 +7367,9 @@
       "GUID": "99e8b5",
       "Name": "Custom_Tile",
       "Transform": {
-        "posX": 34.69,
+        "posX": 34.683,
         "posY": 2.0,
-        "posZ": 8.12,
+        "posZ": 8.176,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -7379,7 +7379,7 @@
       },
       "Nickname": "Navire · Le Saint-Jean-Baptiste",
       "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-      "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+      "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
       "ColorDiffuse": {
         "r": 0.2901960784313726,
         "g": 0.2,
@@ -7408,9 +7408,9 @@
           "GUID": "cb9cdd",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 8.12,
+            "posZ": 8.176,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7420,7 +7420,7 @@
           },
           "Nickname": "Navire · Le Saint-Jean-Baptiste",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7449,9 +7449,9 @@
           "GUID": "ce30e2",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 8.12,
+            "posZ": 8.176,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7461,7 +7461,7 @@
           },
           "Nickname": "Navire · Le Saint-Jean-Baptiste",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7490,9 +7490,9 @@
           "GUID": "be47b3",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 8.12,
+            "posZ": 8.176,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7502,7 +7502,7 @@
           },
           "Nickname": "Navire · Le Saint-Jean-Baptiste",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 8.12, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 8.176, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7545,7 +7545,7 @@
       },
       "Nickname": "Carte de navire · La Famille",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 5.775, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.269, -0.042, 0], [0.199, -0.042, 0], [0.669, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 5.775, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.266, -0.042, 0], [0.203, -0.042, 0], [0.672, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -7558,8 +7558,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_5.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_5.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_5.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_5.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -7574,9 +7574,9 @@
       "GUID": "d0d6f3",
       "Name": "Custom_Tile",
       "Transform": {
-        "posX": 29.79,
+        "posX": 29.783,
         "posY": 2.0,
-        "posZ": 5.67,
+        "posZ": 5.726,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -7586,7 +7586,7 @@
       },
       "Nickname": "Navire · La Famille",
       "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-      "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+      "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
       "ColorDiffuse": {
         "r": 0.2901960784313726,
         "g": 0.2,
@@ -7615,9 +7615,9 @@
           "GUID": "b46b4e",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 5.67,
+            "posZ": 5.726,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7627,7 +7627,7 @@
           },
           "Nickname": "Navire · La Famille",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7656,9 +7656,9 @@
           "GUID": "2b3ae4",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 5.67,
+            "posZ": 5.726,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7668,7 +7668,7 @@
           },
           "Nickname": "Navire · La Famille",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7697,9 +7697,9 @@
           "GUID": "2db969",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 29.79,
+            "posX": 29.783,
             "posY": 2.0,
-            "posZ": 5.67,
+            "posZ": 5.726,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7709,7 +7709,7 @@
           },
           "Nickname": "Navire · La Famille",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 29.79, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 29.783, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7752,7 +7752,7 @@
       },
       "Nickname": "Carte de navire · Le Vieux Siméon",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 5.775, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.269, -0.042, 0], [0.199, -0.042, 0], [0.669, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 5.775, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.049, 1], [-0.266, -0.042, 0], [0.203, -0.042, 0], [0.672, -0.042, 0], [1.141, -0.042, 0], [1.61, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -7765,8 +7765,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_6.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire53_6.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_6.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_navire82_6.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -7781,9 +7781,9 @@
       "GUID": "dd0b92",
       "Name": "Custom_Tile",
       "Transform": {
-        "posX": 34.69,
+        "posX": 34.683,
         "posY": 2.0,
-        "posZ": 5.67,
+        "posZ": 5.726,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -7793,7 +7793,7 @@
       },
       "Nickname": "Navire · Le Vieux Siméon",
       "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-      "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+      "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
       "ColorDiffuse": {
         "r": 0.2901960784313726,
         "g": 0.2,
@@ -7822,9 +7822,9 @@
           "GUID": "296a08",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 5.67,
+            "posZ": 5.726,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7834,7 +7834,7 @@
           },
           "Nickname": "Navire · Le Vieux Siméon",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7863,9 +7863,9 @@
           "GUID": "bee56e",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 5.67,
+            "posZ": 5.726,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7875,7 +7875,7 @@
           },
           "Nickname": "Navire · Le Vieux Siméon",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -7904,9 +7904,9 @@
           "GUID": "38f002",
           "Name": "Custom_Tile",
           "Transform": {
-            "posX": 34.69,
+            "posX": 34.683,
             "posY": 2.0,
-            "posZ": 5.67,
+            "posZ": 5.726,
             "rotX": 0,
             "rotY": 180,
             "rotZ": 0,
@@ -7916,7 +7916,7 @@
           },
           "Nickname": "Navire · Le Vieux Siméon",
           "Description": "Changer d’état (touches 1 à 4) : neutre, rouge, bleu, vert, selon le premier armateur.",
-          "GMNotes": "{\"w\": 1.19, \"x\": 34.69, \"z\": 5.67, \"h\": 0.7, \"d\": 1.0413}",
+          "GMNotes": "{\"w\": 1.19, \"x\": 34.683, \"z\": 5.726, \"h\": 0.7, \"d\": 1.0413}",
           "ColorDiffuse": {
             "r": 0.2901960784313726,
             "g": 0.2,
@@ -13352,7 +13352,7 @@
       "GUID": "8ca35d",
       "Name": "Custom_Model_Infinite_Bag",
       "Transform": {
-        "posX": -28.227,
+        "posX": -26.32,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -13364,7 +13364,7 @@
       },
       "Nickname": "Marchandises rouge",
       "Description": "Marchandises en nombre illimité",
-      "GMNotes": "{\"w\": 1.4, \"x\": -28.227, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.2698, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.4, \"x\": -26.32, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.2698, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.6588235294117647,
         "g": 0.19607843137254902,
@@ -13438,7 +13438,7 @@
       "GUID": "565e7f",
       "Name": "Custom_Model_Infinite_Bag",
       "Transform": {
-        "posX": -26.828,
+        "posX": -24.73,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -13450,7 +13450,7 @@
       },
       "Nickname": "Eau-de-vie rouge",
       "Description": "Eau-de-vie en nombre illimité",
-      "GMNotes": "{\"w\": 0.98, \"x\": -26.828, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.6878, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 0.98, \"x\": -24.73, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.6878, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.6588235294117647,
         "g": 0.19607843137254902,
@@ -13524,7 +13524,7 @@
       "GUID": "2a33e3",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -24.797,
+        "posX": -22.44,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -13536,7 +13536,7 @@
       },
       "Nickname": "Grand canot rouge",
       "Description": "Grand canot A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 2.8, \"x\": -24.797, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.6069, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.8, \"x\": -22.44, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.6069, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -13815,7 +13815,7 @@
       "GUID": "c95749",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -21.822,
+        "posX": -19.725,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -13827,7 +13827,7 @@
       },
       "Nickname": "Moyen canot rouge",
       "Description": "Moyen canot A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 1.8305, \"x\": -21.822, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.4698, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.8305, \"x\": -19.725, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.4698, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -14106,7 +14106,7 @@
       "GUID": "fd0b04",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -19.548,
+        "posX": -17.74,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -14118,7 +14118,7 @@
       },
       "Nickname": "Petit canot (coureurs des bois) rouge",
       "Description": "Petit canot (coureurs des bois) A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 1.344, \"x\": -19.548, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.3724, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.344, \"x\": -17.74, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.3724, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -14397,7 +14397,7 @@
       "GUID": "3b09f4",
       "Name": "Custom_Model",
       "Transform": {
-        "posX": -15.978,
+        "posX": -16.26,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -14409,7 +14409,7 @@
       },
       "Nickname": "Pion rouge",
       "Description": "",
-      "GMNotes": "{\"x\": -15.978, \"z\": -21.525, \"h\": 0.6}",
+      "GMNotes": "{\"x\": -16.26, \"z\": -21.525, \"h\": 0.6}",
       "AltLookAngle": {
         "x": 0.0,
         "y": 0.0,
@@ -14453,9 +14453,9 @@
       "GUID": "b17ac8",
       "Name": "Custom_Token",
       "Transform": {
-        "posX": -20.107,
+        "posX": -19.495,
         "posY": 2.0,
-        "posZ": -23.24,
+        "posZ": -23.258,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -14465,7 +14465,7 @@
       },
       "Nickname": "Soupçon rouge",
       "Description": "",
-      "GMNotes": "{\"w\": 0.63, \"x\": -20.107, \"z\": -23.24, \"h\": 0.5, \"d\": 0.63}",
+      "GMNotes": "{\"w\": 0.63, \"x\": -19.495, \"z\": -23.258, \"h\": 0.5, \"d\": 0.63}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -14494,7 +14494,7 @@
       "GUID": "c2976b",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -10.762,
+        "posX": -12.74,
         "posY": 2.0,
         "posZ": -23.905,
         "rotX": 0,
@@ -14506,7 +14506,7 @@
       },
       "Nickname": "Expéditions · Grand canot (rouge)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": -10.762, \"z\": -23.905, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": -12.74, \"z\": -23.905, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -14665,7 +14665,7 @@
       "GUID": "603186",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -10.762,
+        "posX": -12.74,
         "posY": 2.0,
         "posZ": -26.285,
         "rotX": 0,
@@ -14677,7 +14677,7 @@
       },
       "Nickname": "Expéditions · Moyen canot (rouge)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": -10.762, \"z\": -26.285, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": -12.74, \"z\": -26.285, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -14836,7 +14836,7 @@
       "GUID": "295e8c",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -10.762,
+        "posX": -12.74,
         "posY": 2.0,
         "posZ": -28.665,
         "rotX": 0,
@@ -14848,7 +14848,7 @@
       },
       "Nickname": "Expéditions · Coureurs des bois (rouge)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": -10.762, \"z\": -28.665, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": -12.74, \"z\": -28.665, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -15032,7 +15032,7 @@
       "GUID": "46dd10",
       "Name": "Custom_Model_Infinite_Bag",
       "Transform": {
-        "posX": -6.737,
+        "posX": -4.831,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -15044,7 +15044,7 @@
       },
       "Nickname": "Marchandises bleu",
       "Description": "Marchandises en nombre illimité",
-      "GMNotes": "{\"w\": 1.4, \"x\": -6.737, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.2698, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.4, \"x\": -4.831, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.2698, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.1843137254901961,
         "g": 0.3686274509803922,
@@ -15118,7 +15118,7 @@
       "GUID": "419826",
       "Name": "Custom_Model_Infinite_Bag",
       "Transform": {
-        "posX": -5.338,
+        "posX": -3.241,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -15130,7 +15130,7 @@
       },
       "Nickname": "Eau-de-vie bleu",
       "Description": "Eau-de-vie en nombre illimité",
-      "GMNotes": "{\"w\": 0.98, \"x\": -5.338, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.6878, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 0.98, \"x\": -3.241, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.6878, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.1843137254901961,
         "g": 0.3686274509803922,
@@ -15204,7 +15204,7 @@
       "GUID": "09b9ed",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -3.308,
+        "posX": -0.951,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -15216,7 +15216,7 @@
       },
       "Nickname": "Grand canot bleu",
       "Description": "Grand canot A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 2.8, \"x\": -3.308, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.6069, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.8, \"x\": -0.951, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.6069, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -15495,7 +15495,7 @@
       "GUID": "ee565d",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -0.333,
+        "posX": 1.764,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -15507,7 +15507,7 @@
       },
       "Nickname": "Moyen canot bleu",
       "Description": "Moyen canot A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 1.8305, \"x\": -0.333, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.4698, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.8305, \"x\": 1.764, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.4698, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -15786,7 +15786,7 @@
       "GUID": "040b92",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 1.943,
+        "posX": 3.749,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -15798,7 +15798,7 @@
       },
       "Nickname": "Petit canot (coureurs des bois) bleu",
       "Description": "Petit canot (coureurs des bois) A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 1.344, \"x\": 1.943, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.3724, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.344, \"x\": 3.749, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.3724, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -16077,7 +16077,7 @@
       "GUID": "d59692",
       "Name": "Custom_Model",
       "Transform": {
-        "posX": 5.513,
+        "posX": 5.229,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -16089,7 +16089,7 @@
       },
       "Nickname": "Pion bleu",
       "Description": "",
-      "GMNotes": "{\"x\": 5.513, \"z\": -21.525, \"h\": 0.6}",
+      "GMNotes": "{\"x\": 5.229, \"z\": -21.525, \"h\": 0.6}",
       "AltLookAngle": {
         "x": 0.0,
         "y": 0.0,
@@ -16133,9 +16133,9 @@
       "GUID": "1bf4a0",
       "Name": "Custom_Token",
       "Transform": {
-        "posX": 1.383,
+        "posX": 1.994,
         "posY": 2.0,
-        "posZ": -23.24,
+        "posZ": -23.258,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -16145,7 +16145,7 @@
       },
       "Nickname": "Soupçon bleu",
       "Description": "",
-      "GMNotes": "{\"w\": 0.63, \"x\": 1.383, \"z\": -23.24, \"h\": 0.5, \"d\": 0.63}",
+      "GMNotes": "{\"w\": 0.63, \"x\": 1.994, \"z\": -23.258, \"h\": 0.5, \"d\": 0.63}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -16174,7 +16174,7 @@
       "GUID": "63ba36",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 10.728,
+        "posX": 8.749,
         "posY": 2.0,
         "posZ": -23.905,
         "rotX": 0,
@@ -16186,7 +16186,7 @@
       },
       "Nickname": "Expéditions · Grand canot (bleu)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": 10.728, \"z\": -23.905, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": 8.749, \"z\": -23.905, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -16345,7 +16345,7 @@
       "GUID": "6159aa",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 10.728,
+        "posX": 8.749,
         "posY": 2.0,
         "posZ": -26.285,
         "rotX": 0,
@@ -16357,7 +16357,7 @@
       },
       "Nickname": "Expéditions · Moyen canot (bleu)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": 10.728, \"z\": -26.285, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": 8.749, \"z\": -26.285, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -16516,7 +16516,7 @@
       "GUID": "7b943a",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 10.728,
+        "posX": 8.749,
         "posY": 2.0,
         "posZ": -28.665,
         "rotX": 0,
@@ -16528,7 +16528,7 @@
       },
       "Nickname": "Expéditions · Coureurs des bois (bleu)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": 10.728, \"z\": -28.665, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": 8.749, \"z\": -28.665, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -16712,7 +16712,7 @@
       "GUID": "64b6ba",
       "Name": "Custom_Model_Infinite_Bag",
       "Transform": {
-        "posX": 14.753,
+        "posX": 16.66,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -16724,7 +16724,7 @@
       },
       "Nickname": "Marchandises vert",
       "Description": "Marchandises en nombre illimité",
-      "GMNotes": "{\"w\": 1.4, \"x\": 14.753, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.2698, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.4, \"x\": 16.66, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.2698, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.3058823529411765,
         "g": 0.47843137254901963,
@@ -16798,7 +16798,7 @@
       "GUID": "3ac3d2",
       "Name": "Custom_Model_Infinite_Bag",
       "Transform": {
-        "posX": 16.152,
+        "posX": 18.25,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -16810,7 +16810,7 @@
       },
       "Nickname": "Eau-de-vie vert",
       "Description": "Eau-de-vie en nombre illimité",
-      "GMNotes": "{\"w\": 0.98, \"x\": 16.152, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.6878, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 0.98, \"x\": 18.25, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 1.6878, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.3058823529411765,
         "g": 0.47843137254901963,
@@ -16884,7 +16884,7 @@
       "GUID": "a8dc93",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 18.183,
+        "posX": 20.54,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -16896,7 +16896,7 @@
       },
       "Nickname": "Grand canot vert",
       "Description": "Grand canot A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 2.8, \"x\": 18.183, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.6069, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.8, \"x\": 20.54, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.6069, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -17175,7 +17175,7 @@
       "GUID": "01bbd5",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 21.158,
+        "posX": 23.255,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -17187,7 +17187,7 @@
       },
       "Nickname": "Moyen canot vert",
       "Description": "Moyen canot A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 1.8305, \"x\": 21.158, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.4698, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.8305, \"x\": 23.255, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.4698, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -17466,7 +17466,7 @@
       "GUID": "e5a418",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 23.433,
+        "posX": 25.24,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -17478,7 +17478,7 @@
       },
       "Nickname": "Petit canot (coureurs des bois) vert",
       "Description": "Petit canot (coureurs des bois) A, B et C : chacun suit sa carte Expédition. Sortent dans l’ordre A, B, C.",
-      "GMNotes": "{\"w\": 1.344, \"x\": 23.433, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.3724, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 1.344, \"x\": 25.24, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"d\": 0.3724, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -17757,7 +17757,7 @@
       "GUID": "b6b074",
       "Name": "Custom_Model",
       "Transform": {
-        "posX": 27.003,
+        "posX": 26.72,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -17769,7 +17769,7 @@
       },
       "Nickname": "Pion vert",
       "Description": "",
-      "GMNotes": "{\"x\": 27.003, \"z\": -21.525, \"h\": 0.6}",
+      "GMNotes": "{\"x\": 26.72, \"z\": -21.525, \"h\": 0.6}",
       "AltLookAngle": {
         "x": 0.0,
         "y": 0.0,
@@ -17813,9 +17813,9 @@
       "GUID": "5d41a5",
       "Name": "Custom_Token",
       "Transform": {
-        "posX": 22.873,
+        "posX": 23.485,
         "posY": 2.0,
-        "posZ": -23.24,
+        "posZ": -23.258,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -17825,7 +17825,7 @@
       },
       "Nickname": "Soupçon vert",
       "Description": "",
-      "GMNotes": "{\"w\": 0.63, \"x\": 22.873, \"z\": -23.24, \"h\": 0.5, \"d\": 0.63}",
+      "GMNotes": "{\"w\": 0.63, \"x\": 23.485, \"z\": -23.258, \"h\": 0.5, \"d\": 0.63}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -17854,7 +17854,7 @@
       "GUID": "c29cc3",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 32.218,
+        "posX": 30.24,
         "posY": 2.0,
         "posZ": -23.905,
         "rotX": 0,
@@ -17866,7 +17866,7 @@
       },
       "Nickname": "Expéditions · Grand canot (vert)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": 32.218, \"z\": -23.905, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": 30.24, \"z\": -23.905, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18025,7 +18025,7 @@
       "GUID": "5037bb",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 32.218,
+        "posX": 30.24,
         "posY": 2.0,
         "posZ": -26.285,
         "rotX": 0,
@@ -18037,7 +18037,7 @@
       },
       "Nickname": "Expéditions · Moyen canot (vert)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": 32.218, \"z\": -26.285, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": 30.24, \"z\": -26.285, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18196,7 +18196,7 @@
       "GUID": "22f5d0",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 32.218,
+        "posX": 30.24,
         "posY": 2.0,
         "posZ": -28.665,
         "rotX": 0,
@@ -18208,7 +18208,7 @@
       },
       "Nickname": "Expéditions · Coureurs des bois (vert)",
       "Description": "Cartes Expédition A, B, C, dans cet ordre.",
-      "GMNotes": "{\"w\": 2.17, \"x\": 32.218, \"z\": -28.665, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 2.17, \"x\": 30.24, \"z\": -28.665, \"h\": 0.6, \"y3\": true, \"d\": 1.55, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18404,7 +18404,7 @@
       },
       "Nickname": "Carte de distillerie · Fonds-Saint-Jacques",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 3.325, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.144, -0.042, 0], [0.42, -0.042, 0], [0.977, -0.042, 0], [1.54, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 3.325, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.14, -0.042, 0], [0.42, -0.042, 0], [0.98, -0.042, 0], [1.54, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18417,8 +18417,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_1.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_1.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_1.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_1.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -18433,9 +18433,9 @@
       "GUID": "3e8f95",
       "Name": "Custom_Token",
       "Transform": {
-        "posX": 29.79,
+        "posX": 29.783,
         "posY": 2.0,
-        "posZ": 3.22,
+        "posZ": 3.283,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -18445,7 +18445,7 @@
       },
       "Nickname": "Distillerie · Fonds-Saint-Jacques",
       "Description": "",
-      "GMNotes": "{\"w\": 0.77, \"x\": 29.79, \"z\": 3.22, \"h\": 0.7, \"d\": 1.05}",
+      "GMNotes": "{\"w\": 0.77, \"x\": 29.783, \"z\": 3.283, \"h\": 0.7, \"d\": 1.05}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18453,7 +18453,7 @@
       },
       "Locked": true,
       "Grid": false,
-      "Snap": false,
+      "Snap": true,
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
@@ -18486,7 +18486,7 @@
       },
       "Nickname": "Carte de distillerie · La Lise",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 3.325, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.144, -0.042, 0], [0.42, -0.042, 0], [0.977, -0.042, 0], [1.54, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 3.325, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.14, -0.042, 0], [0.42, -0.042, 0], [0.98, -0.042, 0], [1.54, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18499,8 +18499,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_2.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_2.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_2.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_2.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -18515,9 +18515,9 @@
       "GUID": "70b5ef",
       "Name": "Custom_Token",
       "Transform": {
-        "posX": 34.69,
+        "posX": 34.683,
         "posY": 2.0,
-        "posZ": 3.22,
+        "posZ": 3.283,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -18527,7 +18527,7 @@
       },
       "Nickname": "Distillerie · La Lise",
       "Description": "",
-      "GMNotes": "{\"w\": 0.77, \"x\": 34.69, \"z\": 3.22, \"h\": 0.7, \"d\": 1.05}",
+      "GMNotes": "{\"w\": 0.77, \"x\": 34.683, \"z\": 3.283, \"h\": 0.7, \"d\": 1.05}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18535,7 +18535,7 @@
       },
       "Locked": true,
       "Grid": false,
-      "Snap": false,
+      "Snap": true,
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
@@ -18568,7 +18568,7 @@
       },
       "Nickname": "Carte de distillerie · Petit-Goâve",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 0.875, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.144, -0.042, 0], [0.42, -0.042, 0], [0.977, -0.042, 0], [1.54, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 31.085, \"z\": 0.875, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.14, -0.042, 0], [0.42, -0.042, 0], [0.98, -0.042, 0], [1.54, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18581,8 +18581,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_3.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_3.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_3.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_3.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -18597,9 +18597,9 @@
       "GUID": "26c71b",
       "Name": "Custom_Token",
       "Transform": {
-        "posX": 29.79,
+        "posX": 29.783,
         "posY": 2.0,
-        "posZ": 0.77,
+        "posZ": 0.833,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -18609,7 +18609,7 @@
       },
       "Nickname": "Distillerie · Petit-Goâve",
       "Description": "",
-      "GMNotes": "{\"w\": 0.77, \"x\": 29.79, \"z\": 0.77, \"h\": 0.7, \"d\": 1.05}",
+      "GMNotes": "{\"w\": 0.77, \"x\": 29.783, \"z\": 0.833, \"h\": 0.7, \"d\": 1.05}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18617,7 +18617,7 @@
       },
       "Locked": true,
       "Grid": false,
-      "Snap": false,
+      "Snap": true,
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
@@ -18650,7 +18650,7 @@
       },
       "Nickname": "Carte de distillerie · Saint-Louis",
       "Description": "",
-      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 0.875, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.144, -0.042, 0], [0.42, -0.042, 0], [0.977, -0.042, 0], [1.54, -0.042, 0]]}",
+      "GMNotes": "{\"w\": 4.2, \"x\": 35.985, \"z\": 0.875, \"h\": 0.5, \"d\": 2.24, \"snapw\": [[-1.302, -0.042, 1], [-0.14, -0.042, 0], [0.42, -0.042, 0], [0.98, -0.042, 0], [1.54, -0.042, 0]]}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18663,8 +18663,8 @@
       "Hands": false,
       "HideWhenFaceDown": false,
       "CustomImage": {
-        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_4.png",
-        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie53_4.png",
+        "ImageURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_4.jpg",
+        "ImageSecondaryURL": "https://raw.githubusercontent.com/caravage/castor-eau-de-vie-tts/main/img/v18/carte_distillerie82_4.jpg",
         "ImageScalar": 1.0,
         "WidthScale": 0.0,
         "CustomTile": {
@@ -18679,9 +18679,9 @@
       "GUID": "566d21",
       "Name": "Custom_Token",
       "Transform": {
-        "posX": 34.69,
+        "posX": 34.683,
         "posY": 2.0,
-        "posZ": 0.77,
+        "posZ": 0.833,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -18691,7 +18691,7 @@
       },
       "Nickname": "Distillerie · Saint-Louis",
       "Description": "",
-      "GMNotes": "{\"w\": 0.77, \"x\": 34.69, \"z\": 0.77, \"h\": 0.7, \"d\": 1.05}",
+      "GMNotes": "{\"w\": 0.77, \"x\": 34.683, \"z\": 0.833, \"h\": 0.7, \"d\": 1.05}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -18699,7 +18699,7 @@
       },
       "Locked": true,
       "Grid": false,
-      "Snap": false,
+      "Snap": true,
       "Tooltip": true,
       "Hands": false,
       "HideWhenFaceDown": false,
@@ -19001,9 +19001,9 @@
       "GUID": "242ef9",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -27.602,
+        "posX": -25.812,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19013,7 +19013,7 @@
       },
       "Nickname": "Entrepôt · Marchandises (rouge)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": -27.602, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"rouge\", \"k\": \"marchandises\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": -25.812, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"rouge\", \"k\": \"marchandises\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19045,9 +19045,9 @@
       "GUID": "55932d",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -25.983,
+        "posX": -24.552,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19057,7 +19057,7 @@
       },
       "Nickname": "Entrepôt · Eau-de-vie (rouge)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": -25.983, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"rouge\", \"k\": \"eau-de-vie\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": -24.552, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"rouge\", \"k\": \"eau-de-vie\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19089,9 +19089,9 @@
       "GUID": "384fa7",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -18.883,
+        "posX": -19.425,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19101,7 +19101,7 @@
       },
       "Nickname": "Entrepôt · Fourrures (rouge)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": -18.883, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"rouge\", \"k\": \"castor\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": -19.425, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"rouge\", \"k\": \"castor\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19133,9 +19133,9 @@
       "GUID": "d18e13",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -6.113,
+        "posX": -4.323,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19145,7 +19145,7 @@
       },
       "Nickname": "Entrepôt · Marchandises (bleu)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": -6.113, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"bleu\", \"k\": \"marchandises\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": -4.323, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"bleu\", \"k\": \"marchandises\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19177,9 +19177,9 @@
       "GUID": "5306b2",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -4.494,
+        "posX": -3.063,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19189,7 +19189,7 @@
       },
       "Nickname": "Entrepôt · Eau-de-vie (bleu)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": -4.494, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"bleu\", \"k\": \"eau-de-vie\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": -3.063, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"bleu\", \"k\": \"eau-de-vie\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19221,9 +19221,9 @@
       "GUID": "3b1822",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 2.606,
+        "posX": 2.064,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19233,7 +19233,7 @@
       },
       "Nickname": "Entrepôt · Fourrures (bleu)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": 2.606, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"bleu\", \"k\": \"castor\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": 2.064, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"bleu\", \"k\": \"castor\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19265,9 +19265,9 @@
       "GUID": "40403f",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 15.378,
+        "posX": 17.168,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19277,7 +19277,7 @@
       },
       "Nickname": "Entrepôt · Marchandises (vert)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": 15.378, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"vert\", \"k\": \"marchandises\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": 17.168, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"vert\", \"k\": \"marchandises\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19309,9 +19309,9 @@
       "GUID": "ac4655",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 16.997,
+        "posX": 18.428,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19321,7 +19321,7 @@
       },
       "Nickname": "Entrepôt · Eau-de-vie (vert)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": 16.997, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"vert\", \"k\": \"eau-de-vie\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": 18.428, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"vert\", \"k\": \"eau-de-vie\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19353,9 +19353,9 @@
       "GUID": "392f03",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 24.098,
+        "posX": 23.555,
         "posY": 2.0,
-        "posZ": -31.098,
+        "posZ": -31.43,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -19365,7 +19365,7 @@
       },
       "Nickname": "Entrepôt · Fourrures (vert)",
       "Description": "Propriétés du joueur à Québec. Le nombre affiché se met à jour seul.",
-      "GMNotes": "{\"w\": 1.05, \"x\": 24.098, \"z\": -31.098, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"vert\", \"k\": \"castor\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": 23.555, \"z\": -31.43, \"h\": 0.3, \"y3\": true, \"lock\": true, \"pm\": \"vert\", \"k\": \"castor\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 1.0,
         "g": 1.0,
@@ -19397,7 +19397,7 @@
       "GUID": "7205bf",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": -14.857,
+        "posX": -15.11,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -19409,7 +19409,7 @@
       },
       "Nickname": "Parts rouge",
       "Description": "20 parts de navire ou de distillerie.",
-      "GMNotes": "{\"w\": 0.7, \"x\": -14.857, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 0.7, \"x\": -15.11, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.6588235294117647,
         "g": 0.19607843137254902,
@@ -19452,7 +19452,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19493,7 +19493,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19534,7 +19534,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19575,7 +19575,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19616,7 +19616,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19657,7 +19657,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19698,7 +19698,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19739,7 +19739,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19780,7 +19780,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19821,7 +19821,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19862,7 +19862,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19903,7 +19903,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19944,7 +19944,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -19985,7 +19985,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -20026,7 +20026,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -20067,7 +20067,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -20108,7 +20108,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -20149,7 +20149,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -20190,7 +20190,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -20231,7 +20231,7 @@
           },
           "Nickname": "Part rouge",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": -14.857, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": -15.11, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.6588235294117647,
             "g": 0.19607843137254902,
@@ -20262,7 +20262,7 @@
       "GUID": "64a5a4",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 6.633,
+        "posX": 6.379,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -20274,7 +20274,7 @@
       },
       "Nickname": "Parts bleu",
       "Description": "20 parts de navire ou de distillerie.",
-      "GMNotes": "{\"w\": 0.7, \"x\": 6.633, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 0.7, \"x\": 6.379, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.1843137254901961,
         "g": 0.3686274509803922,
@@ -20317,7 +20317,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20358,7 +20358,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20399,7 +20399,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20440,7 +20440,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20481,7 +20481,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20522,7 +20522,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20563,7 +20563,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20604,7 +20604,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20645,7 +20645,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20686,7 +20686,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20727,7 +20727,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20768,7 +20768,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20809,7 +20809,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20850,7 +20850,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20891,7 +20891,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20932,7 +20932,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -20973,7 +20973,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -21014,7 +21014,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -21055,7 +21055,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -21096,7 +21096,7 @@
           },
           "Nickname": "Part bleu",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 6.633, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 6.379, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.1843137254901961,
             "g": 0.3686274509803922,
@@ -21127,7 +21127,7 @@
       "GUID": "f9eb1e",
       "Name": "Custom_Model_Bag",
       "Transform": {
-        "posX": 28.123,
+        "posX": 27.87,
         "posY": 2.0,
         "posZ": -21.525,
         "rotX": 0,
@@ -21139,7 +21139,7 @@
       },
       "Nickname": "Parts vert",
       "Description": "20 parts de navire ou de distillerie.",
-      "GMNotes": "{\"w\": 0.7, \"x\": 28.123, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"lock\": true, \"drop\": true}",
+      "GMNotes": "{\"w\": 0.7, \"x\": 27.87, \"z\": -21.525, \"h\": 0.6, \"y3\": true, \"lock\": true, \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.3058823529411765,
         "g": 0.47843137254901963,
@@ -21182,7 +21182,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21223,7 +21223,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21264,7 +21264,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21305,7 +21305,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21346,7 +21346,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21387,7 +21387,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21428,7 +21428,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21469,7 +21469,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21510,7 +21510,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21551,7 +21551,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21592,7 +21592,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21633,7 +21633,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21674,7 +21674,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21715,7 +21715,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21756,7 +21756,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21797,7 +21797,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21838,7 +21838,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21879,7 +21879,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21920,7 +21920,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21961,7 +21961,7 @@
           },
           "Nickname": "Part vert",
           "Description": "Part de navire ou de distillerie",
-          "GMNotes": "{\"w\": 0.35, \"x\": 28.123, \"z\": -21.525, \"d\": 0.35}",
+          "GMNotes": "{\"w\": 0.35, \"x\": 27.87, \"z\": -21.525, \"d\": 0.35}",
           "ColorDiffuse": {
             "r": 0.3058823529411765,
             "g": 0.47843137254901963,
@@ -21992,9 +21992,9 @@
       "GUID": "4c1c2a",
       "Name": "Custom_Model",
       "Transform": {
-        "posX": -14.927,
+        "posX": -16.765,
         "posY": 2.0,
-        "posZ": -31.841,
+        "posZ": -32.13,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -22004,7 +22004,7 @@
       },
       "Nickname": "Capital circulant rouge",
       "Description": "Capital circulant : valeur « capital » de la piste Livres + cargaisons (10 au plus) + parts − valeur sous la case du marqueur Crédit. Bouton « Calculer le capital » (haut droite) ou clic droit > Recalculer le capital.",
-      "GMNotes": "{\"w\": 1.05, \"x\": -14.927, \"z\": -31.841, \"h\": 0.4, \"y3\": true, \"lock\": true, \"capd\": \"rouge\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": -16.765, \"z\": -32.13, \"h\": 0.4, \"y3\": true, \"lock\": true, \"capd\": \"rouge\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.6588235294117647,
         "g": 0.19607843137254902,
@@ -22032,9 +22032,9 @@
       "GUID": "f2a9f6",
       "Name": "Custom_Model",
       "Transform": {
-        "posX": 6.562,
+        "posX": 4.724,
         "posY": 2.0,
-        "posZ": -31.841,
+        "posZ": -32.13,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -22044,7 +22044,7 @@
       },
       "Nickname": "Capital circulant bleu",
       "Description": "Capital circulant : valeur « capital » de la piste Livres + cargaisons (10 au plus) + parts − valeur sous la case du marqueur Crédit. Bouton « Calculer le capital » (haut droite) ou clic droit > Recalculer le capital.",
-      "GMNotes": "{\"w\": 1.05, \"x\": 6.562, \"z\": -31.841, \"h\": 0.4, \"y3\": true, \"lock\": true, \"capd\": \"bleu\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": 4.724, \"z\": -32.13, \"h\": 0.4, \"y3\": true, \"lock\": true, \"capd\": \"bleu\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.1843137254901961,
         "g": 0.3686274509803922,
@@ -22072,9 +22072,9 @@
       "GUID": "c6303f",
       "Name": "Custom_Model",
       "Transform": {
-        "posX": 28.053,
+        "posX": 26.215,
         "posY": 2.0,
-        "posZ": -31.841,
+        "posZ": -32.13,
         "rotX": 0,
         "rotY": 180,
         "rotZ": 0,
@@ -22084,7 +22084,7 @@
       },
       "Nickname": "Capital circulant vert",
       "Description": "Capital circulant : valeur « capital » de la piste Livres + cargaisons (10 au plus) + parts − valeur sous la case du marqueur Crédit. Bouton « Calculer le capital » (haut droite) ou clic droit > Recalculer le capital.",
-      "GMNotes": "{\"w\": 1.05, \"x\": 28.053, \"z\": -31.841, \"h\": 0.4, \"y3\": true, \"lock\": true, \"capd\": \"vert\", \"drop\": true}",
+      "GMNotes": "{\"w\": 1.05, \"x\": 26.215, \"z\": -32.13, \"h\": 0.4, \"y3\": true, \"lock\": true, \"capd\": \"vert\", \"drop\": true}",
       "ColorDiffuse": {
         "r": 0.3058823529411765,
         "g": 0.47843137254901963,
