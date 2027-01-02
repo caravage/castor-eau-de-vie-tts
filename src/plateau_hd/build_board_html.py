@@ -63,6 +63,7 @@ for i, (nm, sub, low, st) in enumerate(MONTHS):
         y0 = 280 if len(low) == 1 else 250
         inner += f'<div style="position:absolute;left:34px;top:{y0 + j * 57}px;{SANS};font-weight:700;font-size:43px;line-height:1.1;color:{BROWN}">{s}</div>'
     box(x, 195, w, 418, base, inner)
+# v3.85 : Prix du castor de 1 à 4.
 # ---------- pistes Rivière calme / Ravages / Prix du castor (v3.79 : chacune large de 2 mois)
 MX = lambda i: 731 + 482.6 * i   # bord gauche du mois i
 LP = 482.6 + 464
@@ -82,12 +83,12 @@ box(MX(0), 622, LP, 276, 'background:#F3EFE2;border:3px solid #968C78;border-rad
     f'<div style="position:absolute;left:0;right:0;top:9px;display:flex;align-items:center;justify-content:center;gap:34px"><div style="width:210px;border-top:2px solid {EDGE}"></div>'
     f'<div style="{IT};font-size:52px;line-height:1;color:{INK}">Rivière calme</div><div style="width:210px;border-top:2px solid {EDGE}"></div></div>'
     + ''.join(f'<div style="position:absolute;left:{30 + 228.2 * i}px;top:66px;width:196px;height:196px;box-sizing:border-box;border:3px solid #C8B98F;border-radius:16px;background:{PAR}"></div>' for i in range(4)))
-RX, PX = MX(4) + LP / 2 - 3 * 108.7, MX(8) + LP / 2 - 3.5 * 108.6   # 1er cercle de chaque piste
+RX, PX = MX(4) + LP / 2 - 3 * 108.7, MX(8) + LP / 2 - 1.5 * 108.6   # 1er cercle de chaque piste
 track(MX(4), MX(4) + LP, 'Ravages', [RX + 108.7 * i for i in range(7)], [str(i) for i in range(7)], {}, '#E3AFA5')   # rouge des cases 6 à 8 du Crédit
 for lab in (2, 4):   # v3.71 : à 2 et à 4, une tuile rouge (Épidémie ou Lac épuisé) entre dans le sac
     box(RX + 108.7 * lab - 31, 785 - 31, 62, 62, 'opacity:0.34;border:4px solid #8E2F25;border-radius:10px;overflow:hidden',
         f'<div style="position:absolute;left:0;right:0;top:0;height:13px;background:#8E2F25"></div><div style="position:absolute;left:0;right:0;top:13px;text-align:center;{SANS};font-weight:800;font-size:36px;line-height:40px;color:#8E2F25">+1</div>')
-track(MX(8), MX(8) + LP, 'Prix du castor', [PX + 108.6 * i for i in range(8)], [str(i) for i in range(1, 9)], {})
+track(MX(8), MX(8) + LP, 'Prix du castor', [PX + 108.6 * i for i in range(4)], [str(i) for i in range(1, 5)], {})
 # ---------- Livres / Crédit
 text(753, 3726, 'Livres (₶)', f'{SC};font-size:58px;color:{INK}')
 text(752, 3805, 'capital', f'{SANS};font-style:italic;font-size:34px;color:#8B704A')
